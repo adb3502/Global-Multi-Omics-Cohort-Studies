@@ -262,7 +262,8 @@ function tap(e) {
   const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, finger = e.pointerType !== 'mouse', l = dotsAt(x, y, finger ? 24 : 9), into = INDIA || close2(now.k);
   // From the full view a finger can't single out a dot, so a tap goes to the country. Closer in, it opens the nearest dot.
   if (l.length && (into || !finger)) { if (finger && l.length > 1 && l[1][0] - l[0][0] < 4 && now.k < kw * 24) return by(2.2, x, y); return pick(l[0][1].d); }
-  const land = landAt(x, y), c = l.length && (!land || !tot.by.has(land)) ? (INDIA ? l[0][1].d.state : F.country(l[0][1].d)) : land;
+  // Dots in a crowd are moved apart and can sit over a neighbor, so a dot under the finger counts before the land under it.
+  const land = landAt(x, y), c = l.length && (l[0][0] < rad(now.k) + 2 || !land || !tot.by.has(land)) ? (INDIA ? l[0][1].d.state : F.country(l[0][1].d)) : land;
   if (c && S.place.slice(2) !== c) { close(); return place(c); }
   if (picked) return close(); if (l.length) pick(l[0][1].d, true);
 }

@@ -2,7 +2,7 @@
 // It checks how the page answers those events. It can't check the browser's own scrolling, which needs a real phone.
 // Set window.TOUCH = { page, w, h, run } before this script, or use ?page=india.html&w=360&h=740&run=0 in the address.
 const q = new URLSearchParams(location.search), O = { page: q.get('page') || 'index.html', w: +(q.get('w') || 390), h: +(q.get('h') || 780), run: q.get('run') !== '0', ...(window.TOUCH || {}) };
-const still = { matches: false }, f = document.getElementById('f'), out = document.getElementById('out'), log = []; f.width = O.w; f.height = O.h; let bad = 0, n = 0;
+const still = { matches: false }, f = document.getElementById('f'), out = document.getElementById('out'), log = []; f.width = O.w; f.height = O.h; f.ariaHidden = 'true'; let bad = 0, n = 0;
 const say = t => { log.push(t); out.textContent = log.join('\n'); }, ok = (t, v, more = '') => { n++; if (!v) bad++; say(`${v ? 'ok  ' : 'FAIL'} ${t} ${more}`); };
 const root = new URL('../', document.baseURI).href, text = u => fetch(new URL(u, root)).then(r => r.text()), wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
