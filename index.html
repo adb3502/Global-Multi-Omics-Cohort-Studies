@@ -4,10 +4,10 @@
 <meta name="claude:search" content="An interactive world map of cohorts that have published omics data on healthy or population-based volunteers, with a searchable table. Each dot opens a card with people enrolled, omics layers, sources and the date checked. White page, gray land, orange to dark red dots.">
 <link rel="stylesheet" href="assets/map.css"></head>
 <body data-page="world"><div class="wrap"><nav aria-label="Pages"><a href="index.html" aria-current=page>World map</a><a href="india.html">India map</a><a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies" target=_blank rel=noopener>Data on GitHub</a></nav>
-<h1>226 cohorts have published omics on healthy populations. 20 are in South Asia.</h1>
-<p>Of the 226, 136 have two or more kinds of omics on at least 100 people each. Tap a dot for its size, omics layers and sources. Updated December 27, 2026.</p>
+<h1>Omics studies of healthy populations around the world</h1>
+<p>Each dot is a study that measures genes, proteins, metabolites or other molecules in healthy volunteers or the general population. Tap one to see who took part, what was measured and where the numbers come from.</p>
 <div class="controls"><label class="search" for="q">Find a cohort or country<input id="q" type="search" autocomplete="off" placeholder="LASI-DAD, Brazil"></label>
-<label for="f">Show<select id="f"><option value="all">All cohorts</option><option value="multi">2+ layers, incl. planned</option><option value="aging">Aging studies</option><option value="agingmulti">Aging, 2+ layers, incl. planned</option></select></label>
+<label for="f">Show<select id="f"><option value="all">All cohorts</option><option value="multi">2+ layers, incl. planned</option><option value="aging">Aging studies</option><option value="agingmulti">Aging, 2+ layers, incl. planned</option><option value="span">Omics at all adult ages</option></select></label>
 <label for="r">Region<select id="r"><option>World</option><option>North America</option><option>Latin America</option><option>Europe</option><option>Africa</option><option>Middle East</option><option>South Asia</option><option>East Asia</option><option>Southeast Asia</option><option>Oceania</option></select></label></div>
 <div id="stage"><p id="wait">Loading the map</p><svg id="map" role="img" aria-label="World map of omics cohorts. The table below lists the same cohorts."></svg><div id="zoom"><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button><button id="reset" type="button">All</button></div></div>
 <div class="key">
@@ -29,6 +29,7 @@
 <p>People are counted once: a study inside a larger listed cohort isn't counted again. Networks, catalogs and pooled panels that enroll nobody are left out. So are microbiome-only surveys with a single visit.</p></section>
 <section><h2>How to read the numbers</h2>
 <p>"Unverified" means the enrolled total wasn't read in the paper itself, or that none could be confirmed. Omics layers are what each cohort has published. What it plans is shown apart and never counted, by the same rule for every cohort.</p>
+<p>"Omics at all adult ages" means the people behind at least one omics dataset run from 30 or younger to 80 or older. It says nothing about how many sit at each age. Papers often leave those ages out, so the real number is probably higher. The <a href="data/omics_age_ranges.csv">age file</a> lists the 82 cohorts checked for this and what each source says.</p>
 <p>A dot marks the coordinating center or main site. Region counts depend on where a cohort is based: South Asian participants in UK or US cohorts are not in the South Asia figure.</p></section>
 <section><h2>Data files</h2>
 <p><a href="data/cohorts.csv">Cohorts</a>, <a href="data/omics_layers.csv">omics layers</a> and <a href="data/changes_since_paper.csv">changes since the paper</a>, each with sources. The <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/blob/main/CHANGELOG.md" target="_blank" rel="noopener">change log</a> has a summary.</p></section></div>

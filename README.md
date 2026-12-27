@@ -45,6 +45,7 @@ People are counted once. A study inside a larger listed cohort is recorded in th
 - **Multi-omics** means two or more published layers with at least 100 people each. 136 cohorts qualify.
 - **Planned layers** are listed separately and never added to the published count. The same rule applies to every cohort, including BHARAT.
 - **Aging study** means aging, longevity or late-life health is a main aim. 70 cohorts qualify, and 47 of them are multi-omics.
+- **Omics at all adult ages** means the people behind at least one broad omics dataset run from 30 or younger to 80 or older. 28 counted cohorts and one ring show it, seven of them aging studies. 82 likely cohorts were read for this, and 30 of those don't state the ages of the people with omics, so 28 is a minimum. No South Asian cohort could be confirmed. BHARAT is marked as planned.
 - **Region** is where the cohort is based. South Asian participants in cohorts elsewhere aren't in the South Asia count.
 - **Unverified** on the map means the enrolled total wasn't read in the paper itself, or none could be confirmed. The `enrolled_check` column says which.
 
@@ -56,6 +57,7 @@ The paper scored omics coverage from 0 to 5. This version uses the plain count o
 |---|---|
 | `data/cohorts.csv` | Every cohort, with place, size, layers, category, sources and the date checked |
 | `data/omics_layers.csv` | One row per cohort and layer, with people measured and the source |
+| `data/omics_age_ranges.csv` | Ages of the people with omics in the cohorts checked, with layer, people, note and source |
 | `data/changes_since_paper.csv` | The 102 rows of the published table beside their current values |
 | `data/published_table.csv` | The published table as it was |
 | `data/india_aging_studies_without_omics.csv` | Indian aging studies with no published omics found |
