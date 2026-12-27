@@ -59,3 +59,11 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:18px 0 40px;font
 .qt{font-size:12px;fill:var(--soft)}.qa{font-size:13px;fill:var(--ink)}.qq{font-size:13px;fill:var(--soft);font-weight:600}
 #quadinfo{min-height:3.1em;margin-top:10px}
 summary{cursor:pointer;padding:10px 0;min-height:44px}
+th button{border:0;background:none;padding:0;min-height:32px;font-size:14px;font-weight:600;color:var(--soft)}th.n button{text-align:end}
+th[aria-sort] button{color:var(--ink)}th[aria-sort=descending] button::after{content:" \2193"}th[aria-sort=ascending] button::after{content:" \2191"}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--soft)}.chips>span{flex-basis:100%}
+.chips button{font-size:14px;min-height:40px;padding:6px 10px}.chips [aria-pressed=true]{background:var(--l2);border-color:var(--l2);color:light-dark(#fff,#161514)}
+.chips .plain{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.more-row td{background:color-mix(in srgb,var(--land) 35%,var(--bg));padding:12px}.more-row dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 14px;margin:8px 0}.more-row dt{color:var(--soft)}.more-row dd{margin:0;overflow-wrap:anywhere}
+td .go,.go{border:1px solid var(--soft);padding:8px 12px;min-height:44px;text-decoration:none;margin-top:6px}
+@media(max-width:640px){.more-row dl{grid-template-columns:7em minmax(0,1fr)}}

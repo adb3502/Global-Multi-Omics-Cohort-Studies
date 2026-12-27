@@ -43,6 +43,11 @@ function draw() {
   const cur = picked && pts.find(p => p.d.country === picked);
   if (cur) svg.append('circle').attr('class', 'sel').attr('cx', cur.x).attr('cy', cur.y).attr('r', R + 4);
   $('quadinfo').textContent = cur ? `${cur.d.country}: ${pop(cur.d.population)} people, ${fmt(cur.d.n)} measured in ${cur.d[set].cohorts} ${cur.d[set].cohorts === 1 ? 'cohort' : 'cohorts'}, or ${per(cur.d.rate)} per million. Largest: ${cur.d[set].top.join(', ')}.` : 'Tap a dot to see its numbers and largest cohorts.';
+  if (cur) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'List its cohorts'; b.className = 'go';
+    b.onclick = () => { $('r').value = 'World'; $('f').value = set; $('q').value = cur.d.country; $('r').onchange(); $('tablehead').scrollIntoView({ block: 'start' }); };
+    $('quadinfo').append(document.createElement('br'), b);
+  }
   const none = data.countries.filter(c => c.population >= BIG && !c[set].people).map(c => c.country);
   $('quadnote').textContent = `The upright line is at 50 million people. The level line is ${rate ? `the world average, ${fmt(avg)} per million` : `at ${fmt(cut)} people measured`}. Both scales go up in steps of ten. Countries over 50 million with nothing to plot in this view: ${none.join(', ')}. EPIC, which covers ten European countries, and five cohorts that don't state a number are left out. Population: World Bank, 2025; Taiwan, Ministry of the Interior, end of 2025.`;
   const body = $('quadrows'); body.replaceChildren(...rows.sort((a, b) => b.population - a.population).map(d => { const tr = document.createElement('tr'); [d.country, fmt(d.population), fmt(d.n), per(d.rate)].forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i) td.className = 'n'; tr.append(td); }); return tr; }));

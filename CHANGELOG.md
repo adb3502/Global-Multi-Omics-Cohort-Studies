@@ -27,6 +27,7 @@ Every row of the published table was checked against the cohort's own papers or 
 - New filter for cohorts with omics at all adult ages, with the source on each card and in `data/omics_age_ranges.csv`.
 - Plainer page titles. The totals now sit above the table.
 - New chart on the world page: population against people measured, by country, with aging studies and per million views.
+- The cohort table has its own region, type and omics layer filters, tied to the map, sorts by column and opens details in the row.
 - The published version moved to `published-2026/`. The map file itself is unchanged.
 
 ## January 13, 2026
