@@ -154,13 +154,29 @@ function table() {
       : `${c.length} counted ${c.length === 1 ? 'cohort matches' : 'cohorts match'}, ${m.length} of them multi-omics.`;
   }
 }
+const inRegion = (d, r) => r === 'World' || d.region === r;
+const inType = (d, f) => f === 'all' || (f === 'span' ? span(d) : (!f.startsWith('aging') || d.aging_study === 'yes') && (!f.endsWith('multi') || multi(d) || multiPlanned(d)));
+// Counted cohorts only, and for the two-layer views only those with two layers published.
+const tally = (list, f) => fmt(list.filter(d => kind(d) === 'full' && (!f.endsWith('multi') || multi(d))).length);
+function label(ids, count) {
+  const n = {};
+  for (const id of ids) for (const o of $(id).options) { o.dataset.name ??= o.textContent; o.textContent = `${o.dataset.name} (${n[o.value] ??= count(o.value)})`; }
+}
+function chartLabels() {
+  label(['cs'], v => tally(all.filter(d => inType(d, v)), v));
+  label(['cr'], v => tally(all.filter(d => inRegion(d, v) && inType(d, $('cs').value)), $('cs').value));
+}
 function filter() {
   const q = INDIA ? '' : $('q').value.trim().toLowerCase(), f = INDIA ? 'all' : $('f').value, r = INDIA ? 'World' : $('r').value;
   const country = all.some(d => d.country.toLowerCase() === q); // a country's own name lists only its cohorts
-  shown = all.filter(d => (!q || (country ? [d.country] : [d.name, d.acronym, d.country, d.place]).join(' ').toLowerCase().includes(q)) && (r === 'World' || d.region === r) && [...need].every(l => d[l + '_people'] !== '') && (f === 'all' || (f === 'multi' && (multi(d) || multiPlanned(d))) || (f === 'aging' && d.aging_study === 'yes') || (f === 'agingmulti' && d.aging_study === 'yes' && (multi(d) || multiPlanned(d))) || (f === 'span' && span(d))));
+  const found = all.filter(d => (!q || (country ? [d.country] : [d.name, d.acronym, d.country, d.place]).join(' ').toLowerCase().includes(q)) && [...need].every(l => d[l + '_people'] !== ''));
+  shown = found.filter(d => inRegion(d, r) && inType(d, f));
   if (!INDIA) {
     [['q', 'q2'], ['f', 'f2'], ['r', 'r2']].forEach(([a, b]) => { if ($(b).value !== $(a).value) $(b).value = $(a).value; });
     document.querySelectorAll('[data-layer]').forEach(b => b.setAttribute('aria-pressed', String(need.has(b.dataset.layer))));
+    // Each list says what its own options would give with the other filters as they are.
+    label(['r', 'r2'], v => tally(found.filter(d => inRegion(d, v) && inType(d, f)), f));
+    label(['f', 'f2'], v => { const l = found.filter(d => inRegion(d, r) && inType(d, v)), p = l.filter(d => v === 'span' ? d.adult_range === 'planned' : v.endsWith('multi') && multiPlanned(d)).length; return tally(l, v) + (p ? ` + ${p} planned` : ''); });
     $('clear').hidden = !q && f === 'all' && r === 'World' && !need.size;
   }
   if (INDIA && $('w').checked) shown = shown.concat(wider);
@@ -177,6 +193,7 @@ Promise.all([get('data/cohorts.json'), INDIA ? get('boundaries/india_states.geoj
   } else {
     $('q').oninput = filter; $('f').onchange = filter; $('r').onchange = () => { filter(); region($('r').value); };
     $('more').onclick = () => { more = true; table(); };
+    chartLabels(); $('cs').addEventListener('change', chartLabels);
     // The filters over the table and over the map are one set: changing either changes both.
     $('q2').oninput = () => { $('q').value = $('q2').value; filter(); };
     $('f2').onchange = () => { $('f').value = $('f2').value; filter(); };
