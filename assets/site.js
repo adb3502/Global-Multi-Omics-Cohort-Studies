@@ -41,10 +41,10 @@ function settle(c, lit) {
   d3.forceSimulation(l).force('x', d3.forceX(p => p.X).strength(.14)).force('y', d3.forceY(p => p.Y).strength(.14)).force('c', d3.forceCollide(r + .55).iterations(3)).stop().tick(80);
   nodes.forEach(n => { n.to = [0, 0]; n.ta = 0; }); l.forEach(p => { p.n.to = [p.x - p.X, p.y - p.Y]; p.n.ta = 1; });
 }
-let zoomer, anim = null;
+let zoomer, anim = null, goal = now;
 function sync() { cv.__zoom = d3.zoomIdentity.translate(W / 2 - now.x * now.k, box.t + box.h * (box.up ?? .5) - now.y * now.k).scale(now.k); }
 function go(c, lit, dim = 0, ms = 1300) {
-  settle(c, lit); nodes.forEach(n => { if (!n.ta) n.ta = dim; n.fo = n.o; n.fa = n.a; });
+  goal = c; settle(c, lit); nodes.forEach(n => { if (!n.ta) n.ta = dim; n.fo = n.o; n.fa = n.a; });
   if (calm.matches || !ready) ms = 0;
   const f = { ...now }, t1 = step === 2 || (step === 3 && query() === 'india') ? 1 : 0, ft = tint, z = d3.interpolateZoom([f.x, f.y, W / f.k], [c.x, c.y, W / c.k]), t0 = performance.now(), run = anim = {};
   const tick = t => {
@@ -210,9 +210,9 @@ zoomer = d3.zoom().filter(e => step === 3 && !anim && (e.type === 'wheel' ? e.ct
   .on('zoom', e => { if (!e.sourceEvent) return; const t = e.transform; now = { k: t.k, x: (W / 2 - t.x) / t.k, y: (box.t + box.h * (box.up ?? .5) - t.y) / t.k }; draw(); })
   .on('end', e => { if (!e.sourceEvent) return; cv.classList.toggle('free', now.k > kw * 1.2); if (Math.abs(now.k / (end.k || 1) - 1) > .02) go({ ...now }, listed(), .1, 260); });
 const end = {}; zoomer.on('start', () => { end.k = now.k; });
-function by(f, x = W / 2, y = box.t + box.h / 2) { // zooms about a point on screen
-  const k = Math.max(kw, Math.min(kw * 60, now.k * f)), mx = now.x + (x - W / 2) / now.k, my = now.y + (y - sy(now.y)) / now.k;
-  const c = k === kw ? view('World') : { k, x: mx - (x - W / 2) / k, y: my - (y - sy(now.y)) / k }; go(c, listed(), .1, 420); cv.classList.toggle('free', k > kw * 1.2);
+function by(f, x = W / 2, y = null) { // zooms about a point on screen, or the middle; a second press adds to the first
+  const b = anim ? goal : now, mid = box.t + box.h * box.up, k = Math.max(kw, Math.min(kw * 60, b.k * f)), u = x - W / 2, v = (y ?? mid) - mid;
+  const c = k === kw ? view('World') : { k, x: b.x + u / b.k - u / k, y: b.y + v / b.k - v / k }; go(c, listed(), .1, 420); cv.classList.toggle('free', k > kw * 1.2);
 }
 function tap(e) {
   if (step === 0 || anim) return; const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
