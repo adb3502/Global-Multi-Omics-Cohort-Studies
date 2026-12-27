@@ -8,6 +8,9 @@ const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null && k !== '')); return e; };
 const kind = d => d.scope ? 'age' : d.category === 'counted' ? 'full' : d.category.startsWith('counted sep') ? 'ring' : 'open';
 const band = d => d.layers_published >= 4 ? 'l4' : d.layers_published >= 2 ? 'l2' : d.layers_published === 1 ? 'l1' : '';
+const multi = d => d.layers_100_plus >= 2;
+// Under two published layers now, two or more once the planned ones are out.
+const multiPlanned = d => !multi(d) && d.layers_100_plus + d.layers_planned.split(', ').filter(Boolean).length >= 2;
 const people = d => d.scope ? d.people : d.enrolled;
 const web = u => /^https?:\/\//.test(u);
 let all = [], wider = [], shown = [], picked = [], more = false;
@@ -118,18 +121,23 @@ function pick(list, move) {
 function six(d) { const s = el('span', { className: 'six' }); for (const [l, c, n] of LAYERS) { const y = d[l + '_people'] !== '', p = d.layers_planned.includes(l); s.append(el('i', { textContent: c, className: y ? 'y' : p ? 'p' : '', title: n + (y ? ': published' : p ? ': planned' : ': none found') })); } return s; }
 function table() {
   const rows = [...shown].filter(d => !d.scope).sort((a, b) => (b.enrolled === '' ? -1 : b.enrolled) - (a.enrolled === '' ? -1 : a.enrolled));
-  const cut = more || INDIA ? rows : rows.slice(0, 25);
+  const cut = more || INDIA || rows.length <= 60 ? rows : rows.slice(0, 25);
   $('rows').replaceChildren(...cut.map(d => el('tr', {},
     el('td', {}, el('button', { type: 'button', textContent: d.acronym || d.name, onclick: () => { pick([d], true); $('stage').scrollIntoView({ block: 'start' }); } }), el('span', { className: 'sub', textContent: (d.acronym ? d.name + ', ' : '') + d.country + (kind(d) === 'ring' ? '. Counted separately' : kind(d) === 'open' ? '. Listed, not counted' : '') })),
     el('td', { className: 'n' }, d.enrolled === '' ? (kind(d) === 'open' ? 'Not published' : 'Unverified') : fmt(d.enrolled), d.enrolled !== '' && d.enrolled_check !== 'read at the source' ? el('span', { className: 'sub', textContent: 'Unverified' }) : ''),
     el('td', {}, six(d)))));
-  $('more').hidden = INDIA || more || rows.length <= 25; $('more').textContent = `Show all ${rows.length}`;
+  $('more').hidden = INDIA || more || rows.length <= 60; $('more').textContent = `Show all ${rows.length}`;
   $('empty').hidden = rows.length > 0;
-  if ($('count')) { const c = rows.filter(d => kind(d) === 'full'); $('count').textContent = `${c.length} counted cohorts match, ${c.filter(d => d.layers_100_plus >= 2).length} of them multi-omics.`; }
+  if ($('count')) {
+    const c = rows.filter(d => kind(d) === 'full'), m = c.filter(multi), p = rows.filter(multiPlanned);
+    $('count').textContent = $('f').value.endsWith('multi')
+      ? `${m.length} counted ${m.length === 1 ? 'cohort matches' : 'cohorts match'} on published layers.` + (p.length ? ` ${p.length} more ${p.length === 1 ? 'is' : 'are'} shown because of planned layers: ${p.slice(0, 3).map(d => d.acronym || d.name).join(', ')}${p.length > 3 ? ' and others' : ''}.` : '')
+      : `${c.length} counted ${c.length === 1 ? 'cohort matches' : 'cohorts match'}, ${m.length} of them multi-omics.`;
+  }
 }
 function filter() {
   const q = INDIA ? '' : $('q').value.trim().toLowerCase(), f = INDIA ? 'all' : $('f').value, r = INDIA ? 'World' : $('r').value;
-  shown = all.filter(d => (!q || [d.name, d.acronym, d.country, d.place].join(' ').toLowerCase().includes(q)) && (r === 'World' || d.region === r) && (f === 'all' || (f === 'multi' && d.layers_100_plus >= 2) || (f === 'aging' && d.aging_study === 'yes') || (f === 'agingmulti' && d.aging_study === 'yes' && d.layers_100_plus >= 2)));
+  shown = all.filter(d => (!q || [d.name, d.acronym, d.country, d.place].join(' ').toLowerCase().includes(q)) && (r === 'World' || d.region === r) && (f === 'all' || (f === 'multi' && (multi(d) || multiPlanned(d))) || (f === 'aging' && d.aging_study === 'yes') || (f === 'agingmulti' && d.aging_study === 'yes' && (multi(d) || multiPlanned(d)))));
   if (INDIA && $('w').checked) shown = shown.concat(wider);
   place(); table();
 }
