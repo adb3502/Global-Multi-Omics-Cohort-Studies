@@ -17,10 +17,10 @@ nav{display:flex;gap:20px;font-size:15px}nav a{padding:10px 0;text-decoration:no
 #hits button{display:block;width:100%;border:0;border-radius:0;text-align:start;padding:7px 12px;line-height:1.2}#hits button:hover,#hits button:focus-visible{background:var(--land)}
 #hits span{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 label,legend{font-size:14px;color:var(--soft)}label{display:grid;gap:2px}select{width:100%}
-#filters{position:absolute;z-index:5;inset:calc(100% + 2px) var(--pad) auto;display:none;gap:10px;padding:14px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);box-shadow:0 10px 30px #17171722;max-height:calc(100vh - 74px);max-height:calc(100svh - 74px);overflow:auto;overscroll-behavior:contain}
+#filters{position:absolute;z-index:5;inset:calc(100% + 2px) var(--pad) auto;display:none;gap:10px;padding:14px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);box-shadow:0 10px 30px #17171722;max-height:calc(100vh - 144px);max-height:calc(100svh - 144px);overflow:auto;overscroll-behavior:contain}
 #filters.on{display:grid}
 fieldset{border:0;margin:0;padding:0}legend{padding:0 0 2px}.layers{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.layers button{display:flex;justify-content:space-between;gap:6px;padding:6px 9px}.layers i,.seg i{font-style:normal;font-size:14px;color:var(--soft)}
+.layers button{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 9px}.layers i,.seg i{font-style:normal;font-size:14px;color:var(--soft)}
 .seg{display:flex}.seg button{flex:1 1 auto;border-radius:0;margin-inline-start:-1px;padding:4px 6px;white-space:nowrap}.seg button:first-child{border-radius:6px 0 0 6px;margin:0}.seg button:last-child{border-radius:0 6px 6px 0}
 [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);position:relative;z-index:1}[aria-pressed=true] i{color:#ddd3bf}
 .end{display:flex;gap:8px;position:sticky;bottom:-14px;margin:0 -14px -14px;padding:10px 14px;background:var(--bg);border-top:1px solid var(--line)}.end button{flex:1}#done{background:var(--ink);color:var(--bg);border-color:var(--ink)}

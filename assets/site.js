@@ -104,12 +104,12 @@ function pin(v, g, x, y, keep) {
   return v;
 }
 // On a phone the buttons sit in a strip along the foot of the map, so places are fitted above it.
-let foot = 0;
-const lift = v => foot ? pin({ ...v }, { l: v.l, p: v.p }, W / 2, (H - foot) / 2, true) : v;
+let foot = 0; const HEAD = 30; // HEAD: room for the name of a chosen place
+const lift = (v, head = 0) => foot || head ? pin({ ...v }, { l: v.l, p: v.p }, W / 2, (H - foot + head) / 2, true) : v;
 const PLACE = { Europe: [-26, 35.5, 32, 70.5], India: [67, 6.5, 98.5, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -47, 191, -9] };
-function fit([w, s, e, n], pad = 10) {
+function fit([w, s, e, n], pad = 10, head = 0) {
   const y0 = merc(s * RAD), y1 = merc(n * RAD), p = solve(merc, (y0 + y1) / 2), c = Math.cos(p) * R;
-  return { l: ((w + e) / 2 - MIDDLE) * RAD, p, k: Math.min((W - pad * 2) / ((e - w) * RAD * c), (H - foot - pad * 2) / ((y1 - y0) * c)) };
+  return { l: ((w + e) / 2 - MIDDLE) * RAD, p, k: Math.min((W - pad * 2) / ((e - w) * RAD * c), (H - foot - head - pad * 2) / ((y1 - y0) * c)) };
 }
 // The world view reaches from the westernmost dot (Hawaii) to the easternmost (Samoa, just past the date line).
 const ENDS = [spot(-157.9, 21.3), spot(188.3, -13.8)];
@@ -122,7 +122,7 @@ const top = () => lift(INDIA ? fit(PLACE.India, 6) : world());
 function area(name) {
   const f = areas.find(a => a.name === name), l = nodes.filter(n => INDIA ? n.d.state === name : F.parts(n.d).includes(name) && F.country(n.d) === name); if (!f && !l.length) return top();
   const box = f ? [...f.main] : [Infinity, Infinity, -Infinity, -Infinity], more = [...box]; l.forEach(n => { const x = n.l / RAD + MIDDLE, y = n.p / RAD; more[0] = Math.min(more[0], x - .4); more[1] = Math.min(more[1], y - .4); more[2] = Math.max(more[2], x + .4); more[3] = Math.max(more[3], y + .4); });
-  const wideView = fit(more, 18), v = f && wideView.k < fit(box, 18).k * .5 ? fit(box, 18) : wideView; return lift({ ...v, k: Math.min(v.k, kw * 16) });
+  const wideView = fit(more, 14, HEAD), v = f && wideView.k < fit(box, 14, HEAD).k * .5 ? fit(box, 14, HEAD) : wideView; return lift({ ...v, k: Math.min(v.k, kw * 16) }, HEAD);
 }
 const base = () => Math.max(2.3, Math.min(4.2, 1.4 + W / 420)), rad = k => base() * Math.min(touch.matches ? 4 : 2.5, Math.pow(Math.max(1, k / kw), touch.matches ? .7 : .42));
 const close2 = k => k > kw * 1.9; // close enough to one place for its dots to be told apart
@@ -159,7 +159,8 @@ function aim(move, ms) {
   }
   go({ ...c }, ms);
 }
-function near(d) { const n = nodes.find(m => m.d === d); return n ? lift({ l: n.l, p: n.p, k: Math.max(now.k, INDIA ? kmin * 1.8 : kw * 5) }) : now; }
+function near(d) { // stays put when the cohort is already in view, up close
+  const v = goal, n = nodes.find(m => m.d === d); if (n && v.k > (INDIA ? kmin * .99 : kw * 1.9)) { const [x, y] = P(v).xy(n); if (x > 24 && x < W - 24 && y > HEAD + 10 && y < H - foot - 14) return v; } return n ? lift({ l: n.l, p: n.p, k: Math.max(now.k, INDIA ? kmin * 1.8 : kw * 5) }) : now; }
 // Outlines are kept as coordinates and turned into a path for the mix of projections in use.
 function shape(name, features) {
   const rings = features.flatMap(g => (g.geometry.type === 'Polygon' ? [g.geometry.coordinates] : g.geometry.coordinates).flat()).map(c => {
@@ -197,7 +198,7 @@ function shade() {
   const inMap = got.n.length - tot.nowhere, pl = S.layers.length ? ` (${layerNames().join(', ').toLowerCase()})` : '';
   const title = { cohorts: INDIA ? 'Cohorts by state of coordinating center' : 'Cohorts', people: `People measured${pl}`, rate: `People measured per million residents${pl}`, layers: 'Different layers published' }[mode];
   k.append(el('b', { textContent: `${title}, n=${inMap}` }), el('span', { className: 'ramp' }, ...m.text.map((t, i) => { const e = el('i', { className: i > 2 ? 'd' : '', textContent: t }); e.style.background = RAMP[i]; return e; })), used.hatch ? sw('hatch', 'n not stated') : '', used.zero ? sw('#eadcc2', 'listed, none in n') : '', used.none ? sw(PALE, 'none found') : '',
-    tot.nowhere && !INDIA ? el('span', { textContent: 'EPIC: 10 countries, not shown' }) : '');
+    tot.nowhere && !INDIA ? el('span', { textContent: 'EPIC (10 countries) not shown' }) : '');
 }
 const plural = (n, w) => `${fmt(n)} ${w}${n === 1 ? '' : 's'}`;
 function facts(name) {
@@ -294,7 +295,7 @@ function pick(d, move) {
   }
   const src = el('span'); d.sources.split(' ').filter(web).forEach((u, i) => src.append(i ? ', ' : '', link(u))); const h = el('h3', { id: 'cardname', tabIndex: -1, textContent: label(d) }), first = d.sources.split(' ').find(web);
   c.replaceChildren(el('button', { type: 'button', className: 'x', ariaLabel: 'Close', textContent: '\u00d7', onclick: close }), h, el('p', { className: 'full', textContent: d.name === label(d) ? '' : d.name }),
-    el('dl', {}, ...row('Enrolled', d.enrolled !== '' ? fmt(d.enrolled) : 'not stated', d.enrolled_as_of ? sub(d.enrolled_as_of) : '', d.enrolled !== '' && d.enrolled_check !== 'read at the source' ? sub(`Unverified: ${d.enrolled_check}`) : '', d.people_note ? sub(cap(d.people_note)) : ''), ...row('Target', d.target !== '' ? fmt(d.target) : '', d.target_note ? sub(d.target_note) : ''),
+    el('dl', {}, ...row('Enrolled', d.enrolled !== '' ? fmt(d.enrolled) : 'not stated', d.enrolled !== '' && d.enrolled_as_of ? sub(d.enrolled_as_of) : '', d.enrolled !== '' && d.enrolled_check !== 'read at the source' ? sub(`Unverified: ${d.enrolled_check}`) : '', d.people_note ? sub(cap(d.people_note)) : ''), ...row('Target', d.target !== '' ? fmt(d.target) : '', d.target_note ? sub(d.target_note) : ''),
       ...row('Status', counted(d) ? (OMICS(d) ? `Counted in ${F.country(d)}` : 'Counted') : wide(d) ? 'Aging study, no published omics found' : 'Not counted', counted(d) || wide(d) ? '' : sub(plain(d.reason))), ...row('Site', [d.place, d.country].filter((x, i, l) => x && l.indexOf(x) === i).join(', ')),
       ...row('Age', ages), ...row('Visits', d.visits === 'repeated' ? 'Repeated' : d.visits === 'single' ? 'Single' : ''), ...row('Aging cohort', d.aging_study === 'yes' ? 'Yes' : '')),
     t.tBodies[0].children.length ? t : '',
