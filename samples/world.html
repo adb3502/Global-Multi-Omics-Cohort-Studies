@@ -63,7 +63,7 @@ function sceneC(S,W0){
     const f=W/800;ns.forEach(n=>{n.hx=n.x=W/2+(n.o.c[0]-14)*f;n.hy=n.y=H*.5+(n.o.c[1]+45)*f*(wide?1.15:2.1)});
     const on=ns.filter(n=>n.r>.6);for(let it=0;it<340;it++){const pull=.05*(1-it/420);on.forEach(n=>{n.x+=(n.hx-n.x)*pull;n.y+=(n.hy-n.y)*pull});
       for(let i=0;i<on.length;i++)for(let j=i+1;j<on.length;j++){const a=on[i],b=on[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,m=a.r+b.r-d;if(m>0){const w=b.r*b.r/(a.r*a.r+b.r*b.r),u=dx/d*m*.6,v=dy/d*m*.6;a.x-=u*w;a.y-=v*w;b.x+=u*(1-w);b.y+=v*(1-w)}}
-      on.forEach(n=>{n.x=clamp(n.x,n.r*.95+2,W-n.r*.95-2);n.y=clamp(n.y,n.r*.95+4,H-n.r*.95-4)})}
+      on.forEach(n=>{n.x=clamp(n.x,n.r*.95+2,W-n.r*.95-2);n.y=clamp(n.y,n.r*1.3+4,H-n.r*.95-4)})}
     return ns}
   function size(w,h){W=w;H=h;wide=W>H*1.15;k0=wide?Math.min(W/800,H/400):W/720;
     const s0=L.map(o=>({o,sc:k0,x:W/2+(o.c[0]-(wide?6:22))*k0,y:H*.46+(o.c[1]+38)*k0,r:Math.sqrt(o.A/Math.PI)*k0}));
