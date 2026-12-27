@@ -27,7 +27,7 @@ function controls() {
   options('num', Object.entries(NUM).map(([k, t]) => [k, t, k === 'any' ? '' : k[0] === 'g' ? 'At least' : 'Exactly']));
   options('min', Object.entries(MIN)); options('type', Object.entries(TYPE)); options('access', [['any', 'Any'], ...Object.entries(ACCESS)]);
   each('[data-layer]', b => { const l = b.dataset.layer, on = S.layers.includes(l); b.setAttribute('aria-pressed', on); b.lastChild.textContent = 'n=' + run(on ? S : { ...S, layers: [...S.layers, l] }).n.length; });
-  each('[data-mode]', b => { const m = b.dataset.mode; b.setAttribute('aria-pressed', S.mode === m); b.replaceChildren(m === 'all' ? 'All of ' : 'Any of ', el('i', { textContent: `n=${run({ ...S, mode: m }).n.length}` })); });
+  each('[data-mode]', b => { const m = b.dataset.mode; b.setAttribute('aria-pressed', S.mode === m); b.replaceChildren(m === 'all' ? 'All selected ' : 'Any selected ', S.layers.length ? el('i', { textContent: `n=${run({ ...S, mode: m }).n.length}` }) : ''); });
   const set = active().length; $('filt').textContent = set ? `Filters (${set})` : 'Filters'; $('filt').classList.toggle('on', set > 0); $('done').textContent = `Show n=${got.n.length}`;
 }
 const layerNames = () => S.layers.map(l => LAYERS[KEYS.indexOf(l)][2]);
@@ -297,7 +297,7 @@ function pick(d, move) {
     el('dl', {}, ...row('Omics access', ACCESS[d.access] || '', d.access_route ? sub(d.access_url ? link(d.access_url, cap(d.access_route)) : cap(d.access_route)) : ''), ...row('Eligible', cap(d.access_who || '')), ...row('Cost', cap(d.access_cost || '')), ...row('Used in', cap(d.access_where || '')), ...row('Terms', d.access_details), ...row('Summary data', d.access_free_summary),
       ...(d.omics_ages ? row('Age, omics', `${d.omics_ages}, ${d.omics_ages_layer}${d.omics_ages_people === '' ? '' : ` (n=${fmt(d.omics_ages_people)})`}`, d.omics_ages_note ? sub(d.omics_ages_note) : '', d.omics_ages_source ? sub(link(d.omics_ages_source)) : '') : []), ...row('Unclear', d.who_unclear ? cap(d.who_unclear) : ''), ...row('Sources', src), ...row('Access source', d.access_source ? link(d.access_source) : ''), ...row('Checked', d.checked)),
     el('p', { className: 'acts' }, first ? link(first, 'Main source') : '', copy, link(REPORT + encodeURIComponent('Correction: ' + label(d)), 'Correct')));
-  c.hidden = false; c.scrollTop = 0; seat(); h.focus({ preventScroll: true }); mark(); try { history.replaceState(null, '', '#study-' + d.id); } catch {}
+  c.dataset.id = d.id; c.hidden = false; c.scrollTop = 0; seat(); h.focus({ preventScroll: true }); mark(); try { history.replaceState(null, '', '#study-' + d.id); } catch {}
   if (move) go(near(d)); else if (!anim) draw();
 }
 const OMICS = d => d.id in F.OMICS_FROM;
@@ -335,6 +335,7 @@ Promise.all([get('data/cohorts.json'), get('boundaries/world.topojson'), INDIA ?
   each('[data-tab]', b => b.onclick = () => { each('[data-tab]', x => { const on = x === b; x.setAttribute('aria-selected', on); $(x.dataset.tab).hidden = !on; }); $('count').hidden = b.dataset.tab === 'about'; document.dispatchEvent(new Event('tab')); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { close(); panel(false); } }); addEventListener('resize', () => picked && seat());
   const route = () => { const id = (location.hash.match(/^#study-([\w-]+)$/) || [])[1], d = id && all.find(x => x.id === id); if (d && d !== picked) { if (!got.n.includes(d) && !got.rest.includes(d)) reset(); pick(d, true); } };
+  window.cohortMap = { view: () => now, still: () => !anim, top: () => kmin, dots: () => nodes.filter(n => n.a > .9).map(n => ({ id: n.d.id, country: INDIA ? n.d.state : F.country(n.d), x: n.sx, y: n.sy })), at: (x, y) => P(now).inv(x, y), xy: (l, p) => P(now).xy(spot(l / RAD + MIDDLE, p / RAD)), state: () => S }; // read by tests/touch.html
   addEventListener('hashchange', route); new ResizeObserver(size).observe($('mapbox')); route();
 }).catch(e => { console.error(e); $('count').textContent = 'The data did not load. Reload the page.'; });
 }

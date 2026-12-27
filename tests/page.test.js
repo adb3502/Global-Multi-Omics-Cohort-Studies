@@ -21,7 +21,7 @@ const n = t => +(t.match(/n=([\d,]+)/)?.[1].replace(/,/g, '') ?? NaN);
     async function every(name) { // each option of each control, on top of whatever is set
       for (const id of ['place', 'num', 'min', 'type', 'access']) { const was = $(id).value; for (const v of [...$(id).options].map(o => o.value)) { const say = n([...$(id).options].find(o => o.value === v).textContent); change(id, v); ok(`${page} ${name} ${id}=${v}`, rows().length, say); ok(`${page} ${name} ${id}=${v} heading`, head(), say); if (id === 'num' && v !== 'any') for (const [r, k] of table()) ok(`${page} ${name} ${v} ${r} layers shown`, v[0] === 'g' ? k >= +v[2] : k === +v[2], true); } change(id, was); }
       for (const b of all('[data-layer]')) { const say = n(b.textContent), on = b.getAttribute('aria-pressed') === 'true'; if (!on) { b.click(); ok(`${page} ${name} layer ${b.dataset.layer}`, rows().length, say); b.click(); } else ok(`${page} ${name} layer ${b.dataset.layer} on`, rows().length, say); }
-      const mode = all('[data-mode]').find(b => b.getAttribute('aria-pressed') === 'true'); for (const b of all('[data-mode]')) { const say = n(b.textContent); b.click(); ok(`${page} ${name} ${b.dataset.mode}`, rows().length, say); } mode.click();
+      const mode = all('[data-mode]').find(b => b.getAttribute('aria-pressed') === 'true'); for (const b of all('[data-mode]')) { if (!/n=/.test(b.textContent)) continue; const say = n(b.textContent); b.click(); ok(`${page} ${name} ${b.dataset.mode}`, rows().length, say); } mode.click();
     }
     await every('alone'); clear();
     const layer = k => all('[data-layer]')[k].click(), mode = m => all('[data-mode]').find(b => b.dataset.mode === m).click();
