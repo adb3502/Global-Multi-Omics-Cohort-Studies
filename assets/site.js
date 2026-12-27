@@ -13,7 +13,7 @@ const multiPlanned = d => !multi(d) && d.layers_100_plus + d.layers_planned.spli
 const span = d => d.adult_range === 'yes' || d.adult_range === 'planned';
 const inType = (d, f) => f === 'all' || (f === 'span' ? span(d) : (!f.startsWith('aging') || d.aging_study === 'yes') && (!f.endsWith('multi') || multi(d) || multiPlanned(d)));
 const inRegion = (d, r) => r === 'World' || d.region === r, inAccess = (d, a) => a === 'any' || d.access === a;
-const label = d => d.acronym || d.name, long = d => d.acronym && !d.name.includes(d.acronym) ? `${d.name} (${d.acronym})` : d.name, web = u => /^https?:\/\//.test(u);
+const label = d => d.acronym || d.name, long = d => { const n = d.name.replace(/ \(formerly[^)]*\)/, ''), a = d.acronym.split(' (')[0]; return a && !n.includes(a) ? `${n} (${a})` : n; }, web = u => /^https?:\/\//.test(u);
 let all = [], shown = [], need = new Set(), sort = { key: 'people', dir: -1 }, more = false, picked = null, step = 0, ready = false;
 
 // ---------- The map ----------
@@ -29,7 +29,7 @@ const bounds = (a, b, c, d) => { // west, south, east, north
   return [d3.min(p, q => q[0]), d3.min(p, q => q[1]), d3.max(p, q => q[0]), d3.max(p, q => q[1])];
 };
 const fit = ([x0, y0, x1, y1], pad = 0) => { const k = Math.min((W - pad * 2) / (x1 - x0), (box.h - pad * 2) / (y1 - y0)); return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k }; };
-const PLACE = { World: [-158, -50, 180, 74], Europe: [-23, 35.5, 32, 65], India: [66, 5, 99, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -46, 179, -9] };
+const PLACE = { World: [-158, -50, 180, 74], Europe: [-23, 35.5, 32, 70.5], India: [66, 5, 99, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -46, 179, -9] };
 const view = n => fit(bounds(...PLACE[n]), n === 'World' ? 8 : 0);
 const base = () => Math.max(2.3, Math.min(4.6, 1.4 + W / 420)), rad = k => base() * Math.min(2.6, Math.pow(Math.max(1, k / kw), .4));
 const sx = (x, c = now) => (x - c.x) * c.k + W / 2, sy = (y, c = now) => (y - c.y) * c.k + box.t + box.h * (box.up ?? .5);
@@ -138,8 +138,8 @@ function filter(move = true) {
   $('clear').hidden = !q && f === 'all' && r === 'World' && a === 'any' && !need.size;
   document.querySelectorAll('[data-try]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.try === 'India' ? q === 'india' : b.dataset.try === 'aging' ? f === 'aging' : a === 'open')));
   const c = shown.filter(d => counted(d) && (!f.endsWith('multi') || multi(d))), shared = q && c.filter(d => parts(d).length > 1 && parts(d).some(p => p.toLowerCase() === q)).length, rest = shown.length - c.length;
-  $('count').textContent = !shown.length ? 'Nothing matches. Try a country.' : shown.length === all.length ? 'Tap a dot. Hollow dots are listed but not counted.'
-    : !c.length ? `${plural(rest)}, listed but not counted.` : `${plural(c.length - shared)}${shared ? `, ${shared} shared with another country` : ''}${rest ? `, and ${rest} not counted (hollow)` : ''}.`;
+  $('count').textContent = !shown.length ? 'Nothing matches. Try a country.' : shown.length === all.length ? 'Tap a dot. The hollow ones are left out of our count, and each says why.'
+    : !c.length ? `${plural(rest)}, left out of our count. Tap to see why.` : `${plural(c.length - shared)}${shared ? `, ${shared} shared with another country` : ''}${rest ? `, and ${rest} left out of our count (hollow)` : ''}.`;
   if (picked && !shown.includes(picked)) close(); more = false; table(); if (move && step === 3) aim();
   document.dispatchEvent(new Event('cohortfilter'));
 }
