@@ -15,7 +15,8 @@ const multiPlanned = d => !multi(d) && d.layers_100_plus + d.layers_planned.spli
 const span = d => d.adult_range === 'yes' || d.adult_range === 'planned';
 const people = d => d.scope ? d.people : d.enrolled;
 const web = u => /^https?:\/\//.test(u);
-let all = [], wider = [], shown = [], picked = [], more = false;
+let all = [], wider = [], shown = [], picked = [], more = false, opened = null, sort = { key: 'people', dir: -1 };
+const need = new Set(); // omics layers a cohort must have published to be listed
 
 const svg = d3.select('#map'), g = svg.append('g'), landG = g.append('g'), dotG = svg.append('g');
 const proj = INDIA ? d3.geoMercator() : d3.geoEqualEarth();
@@ -122,15 +123,28 @@ function pick(list, move) {
 
 function six(d) { const s = el('span', { className: 'six' }); for (const [l, c, n] of LAYERS) { const y = d[l + '_people'] !== '', p = d.layers_planned.includes(l); s.append(el('i', { textContent: c, className: y ? 'y' : p ? 'p' : '', title: n + (y ? ': published' : p ? ': planned' : ': none found') })); } return s; }
 function table() {
-  const rows = [...shown].filter(d => !d.scope).sort((a, b) => (b.enrolled === '' ? -1 : b.enrolled) - (a.enrolled === '' ? -1 : a.enrolled));
+  const size = d => d.enrolled === '' ? null : d.enrolled, by = { name: d => (d.acronym || d.name).toLowerCase(), people: size, layers: d => d.layers_published }[sort.key];
+  const rows = [...shown].filter(d => !d.scope).sort((a, b) => {
+    const x = by(a), y = by(b);
+    if (x === null || y === null) return (x === null) - (y === null); // cohorts with no confirmed size stay last
+    return (x < y ? -1 : x > y ? 1 : 0) * sort.dir || (size(b) ?? -1) - (size(a) ?? -1);
+  });
+  document.querySelectorAll('th[data-sort]').forEach(h => { const on = h.dataset.sort === sort.key; on ? h.setAttribute('aria-sort', sort.dir < 0 ? 'descending' : 'ascending') : h.removeAttribute('aria-sort'); });
   const cut = more || INDIA || rows.length <= 60 ? rows : rows.slice(0, 25);
-  $('rows').replaceChildren(...cut.map(d => el('tr', {},
-    el('td', {}, el('button', { type: 'button', textContent: d.acronym || d.name, onclick: () => { pick([d], true); $('stage').scrollIntoView({ block: 'start' }); } }), el('span', { className: 'sub', textContent: (d.acronym ? d.name + ', ' : '') + d.country + (kind(d) === 'ring' ? '. Counted separately' : kind(d) === 'open' ? '. Listed, not counted' : '') })),
-    el('td', { className: 'n' }, d.enrolled === '' ? (kind(d) === 'open' ? 'Not published' : 'Unverified') : fmt(d.enrolled), d.enrolled !== '' && d.enrolled_check !== 'read at the source' ? el('span', { className: 'sub', textContent: 'Unverified' }) : ''),
-    el('td', {}, six(d)))));
+  $('rows').replaceChildren(...cut.flatMap(d => {
+    const on = opened === d.id, tr = el('tr', {},
+      el('td', {}, el('button', { type: 'button', textContent: d.acronym || d.name, ariaExpanded: String(on), onclick: () => { opened = on ? null : d.id; table(); const again = [...$('rows').querySelectorAll('button[aria-expanded]')].find(x => x.dataset.id === d.id); if (again) again.focus({ preventScroll: true }); } }), el('span', { className: 'sub', textContent: (d.acronym ? d.name + ', ' : '') + d.country + (kind(d) === 'ring' ? '. Counted separately' : kind(d) === 'open' ? '. Listed, not counted' : '') })),
+      el('td', { className: 'n' }, d.enrolled === '' ? (kind(d) === 'open' ? 'Not published' : 'Unverified') : fmt(d.enrolled), d.enrolled !== '' && d.enrolled_check !== 'read at the source' ? el('span', { className: 'sub', textContent: 'Unverified' }) : ''),
+      el('td', {}, six(d)));
+    const b = tr.querySelector('button'); b.dataset.id = d.id; b.setAttribute('aria-expanded', String(on));
+    if (!on) return [tr];
+    const cell = el('td', { colSpan: 3 }, card(d), d.lat === '' ? '' : el('button', { type: 'button', className: 'go', textContent: 'Show on the map', onclick: () => { pick([d], true); $('stage').scrollIntoView({ block: 'start' }); } }));
+    return [tr, el('tr', { className: 'more-row' }, cell)];
+  }));
   $('more').hidden = INDIA || more || rows.length <= 60; $('more').textContent = `Show all ${rows.length}`;
   $('empty').hidden = rows.length > 0;
   if ($('count')) {
+    const place = $('r').value; $('tablehead').textContent = place === 'World' ? 'Cohorts worldwide' : `Cohorts in ${place === 'Middle East' ? 'the ' : ''}${place}`;
     const c = rows.filter(d => kind(d) === 'full'), m = c.filter(multi), p = rows.filter(multiPlanned);
     const plan = rows.filter(d => d.adult_range === 'planned').map(d => d.acronym || d.name);
     $('count').textContent = $('f').value === 'span'
@@ -142,9 +156,15 @@ function table() {
 }
 function filter() {
   const q = INDIA ? '' : $('q').value.trim().toLowerCase(), f = INDIA ? 'all' : $('f').value, r = INDIA ? 'World' : $('r').value;
-  shown = all.filter(d => (!q || [d.name, d.acronym, d.country, d.place].join(' ').toLowerCase().includes(q)) && (r === 'World' || d.region === r) && (f === 'all' || (f === 'multi' && (multi(d) || multiPlanned(d))) || (f === 'aging' && d.aging_study === 'yes') || (f === 'agingmulti' && d.aging_study === 'yes' && (multi(d) || multiPlanned(d))) || (f === 'span' && span(d))));
+  const country = all.some(d => d.country.toLowerCase() === q); // a country's own name lists only its cohorts
+  shown = all.filter(d => (!q || (country ? [d.country] : [d.name, d.acronym, d.country, d.place]).join(' ').toLowerCase().includes(q)) && (r === 'World' || d.region === r) && [...need].every(l => d[l + '_people'] !== '') && (f === 'all' || (f === 'multi' && (multi(d) || multiPlanned(d))) || (f === 'aging' && d.aging_study === 'yes') || (f === 'agingmulti' && d.aging_study === 'yes' && (multi(d) || multiPlanned(d))) || (f === 'span' && span(d))));
+  if (!INDIA) {
+    [['q', 'q2'], ['f', 'f2'], ['r', 'r2']].forEach(([a, b]) => { if ($(b).value !== $(a).value) $(b).value = $(a).value; });
+    document.querySelectorAll('[data-layer]').forEach(b => b.setAttribute('aria-pressed', String(need.has(b.dataset.layer))));
+    $('clear').hidden = !q && f === 'all' && r === 'World' && !need.size;
+  }
   if (INDIA && $('w').checked) shown = shown.concat(wider);
-  place(); table();
+  place(); table(); document.dispatchEvent(new Event('cohortfilter'));
 }
 const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 Promise.all([get('data/cohorts.json'), INDIA ? get('boundaries/india_states.geojson') : get('boundaries/world.topojson'), INDIA ? get('data/india_aging_studies_without_omics.json') : []]).then(([c, m, w]) => {
@@ -157,7 +177,14 @@ Promise.all([get('data/cohorts.json'), INDIA ? get('boundaries/india_states.geoj
   } else {
     $('q').oninput = filter; $('f').onchange = filter; $('r').onchange = () => { filter(); region($('r').value); };
     $('more').onclick = () => { more = true; table(); };
+    // The filters over the table and over the map are one set: changing either changes both.
+    $('q2').oninput = () => { $('q').value = $('q2').value; filter(); };
+    $('f2').onchange = () => { $('f').value = $('f2').value; filter(); };
+    $('r2').onchange = () => { $('r').value = $('r2').value; $('r').onchange(); };
+    document.querySelectorAll('[data-layer]').forEach(b => { b.onclick = () => { const l = b.dataset.layer; need.has(l) ? need.delete(l) : need.add(l); filter(); }; });
+    $('clear').onclick = () => { $('q').value = ''; $('f').value = 'all'; $('r').value = 'World'; need.clear(); $('r').onchange(); $('q2').focus(); };
   }
+  document.querySelectorAll('th[data-sort] button').forEach(b => { b.onclick = () => { const k = b.parentNode.dataset.sort; sort = { key: k, dir: sort.key === k ? -sort.dir : k === 'name' ? 1 : -1 }; table(); }; });
   $('in').onclick = () => svg.call(zoom.scaleBy, 1.7); $('out').onclick = () => svg.call(zoom.scaleBy, 1 / 1.7); $('reset').onclick = () => svg.call(zoom.transform, d3.zoomIdentity);
   const ro = new ResizeObserver(size); ro.observe($('stage'));
 }).catch(() => { $('wait').textContent = 'The map data did not load. Reload the page, or open the CSV files listed below.'; });
