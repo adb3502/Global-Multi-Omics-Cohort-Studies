@@ -83,7 +83,11 @@ function go(c, lit, dim = 0, ms = 1300) {
 }
 // Outlines are kept as coordinates and turned into a path for the mix of projections in use.
 function shape(features) {
-  const rings = features.flatMap(g => (g.geometry.type === 'Polygon' ? [g.geometry.coordinates] : g.geometry.coordinates).flat()).map(c => { const turn = d3.mean(c, q => q[0]) < MIDDLE - 180 ? 360 : 0; return c.map(([x, y]) => spot(x + turn, y)); });
+  const rings = features.flatMap(g => (g.geometry.type === 'Polygon' ? [g.geometry.coordinates] : g.geometry.coordinates).flat()).map(c => {
+    // A country that crosses the 180th meridian (Russia, Fiji) is kept in one piece, on the side where most of it lies.
+    let u = c[0][0]; const xs = c.map(([x]) => u = x - Math.round((x - u) / 360) * 360), mid = d3.mean(xs), turn = Math.round((MIDDLE - mid) / 360) * 360;
+    return c.map((q, i) => spot(xs[i] + turn, q[1]));
+  });
   const thin = rings.map(g => { let u = g[0]; return g.filter((q, i) => { const on = !i || i === g.length - 1 || Math.abs(q.l - u.l) + Math.abs(q.p - u.p) > .004; if (on) u = q; return on; }); }).filter(g => g.length > 3);
   const trace = (set, x, y) => { const p = new Path2D(); for (const g of set) { p.moveTo(x(g[0]), y(g[0])); for (let i = 1; i < g.length; i++) p.lineTo(x(g[i]), y(g[i])); p.closePath(); } return p; };
   let far, near;
