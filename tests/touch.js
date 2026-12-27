@@ -20,12 +20,12 @@ async function strip() {
 // The same screen in several typefaces from Google Fonts, for choosing one.
 async function fonts() {
   still.matches = true; out.remove(); first.remove(); document.body.style.gap = '14px';
-  for (const [i, name] of q.get('fonts').split(',').entries()) {
-    const col = document.body.appendChild(document.createElement('div')), h = col.appendChild(document.createElement('div')), f = col.appendChild(document.createElement('iframe')); h.style.cssText = 'font:600 20px system-ui;margin:0 0 8px'; h.textContent = `${String.fromCharCode(65 + i)}. ${name}`;
+  for (const [i, [name, note]] of q.get('fonts').split(',').map(t => t.split('|')).entries()) {
+    const col = document.body.appendChild(document.createElement('div')), h = col.appendChild(document.createElement('div')), f = col.appendChild(document.createElement('iframe')); h.style.cssText = 'font:600 20px system-ui;margin:0 0 8px'; h.textContent = `${String.fromCharCode(65 + i)}. ${name}`; h.append(Object.assign(document.createElement('small'), { textContent: note ? ` ${note}` : '', style: 'font-weight:400;font-size:15px' }));
     const [w, d] = await open(f, 'index.html'), l = d.head.appendChild(d.createElement('link')); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}:wght@400;${q.get('bold') || 600}&display=block`; await new Promise(r => l.onload = l.onerror = r);
-    d.documentElement.style.setProperty('--font', `"${name}"`); if (q.has('adjust')) d.body.style.fontSizeAdjust = '.5'; await Promise.all([400, 600].map(b => d.fonts.load(`${b} 16px "${name}"`, 'Aa0\u2265'))); await wait(300);
+    d.documentElement.style.setProperty('--font', `"${name}"`); if (q.has('adjust')) d.body.style.fontSizeAdjust = '.5'; d.querySelectorAll('style')[0].remove(); await Promise.all([400, 600].map(b => d.fonts.load(`${b} 16px "${name}"`, 'Aa0\u2265'))); await wait(300);
     const size = t => { const s = d.body.appendChild(d.createElement('span')); s.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; s.textContent = t; const v = s.getBoundingClientRect().width; s.remove(); return v; }, set = [...'0123456789'].map(c => size(c.repeat(20)));
-    h.append(Object.assign(document.createElement('small'), { textContent: Math.max(...set) - Math.min(...set) < .5 ? '' : ' digits uneven', style: 'color:#b00' })); d.querySelector('[data-show=people]').click(); d.querySelector('[data-show=dots]').click();
+    h.append(Object.assign(document.createElement('small'), { textContent: Math.max(...set) - Math.min(...set) < .5 ? '' : ', digits uneven', style: 'font-weight:400;font-size:15px' })); d.querySelector('[data-show=people]').click(); d.querySelector('[data-show=dots]').click();
   }
 }
 (async () => {
