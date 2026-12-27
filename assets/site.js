@@ -188,7 +188,7 @@ function pick(d, move) {
   const n = nodes.find(m => m.d === d), hid = step === 3 && where() === 3 && n && (W < 760 ? n.sy > H - c.offsetHeight - 20 : n.sx > W - c.offsetWidth - 20);
   if (move) { toFinder(); aim(); } else if (hid && !anim) aim(500); else if (!anim) draw();
 }
-function close() { if (!picked) return; picked = null; $('card').hidden = true; try { history.replaceState(null, '', location.pathname + location.search); } catch {} back?.focus?.({ preventScroll: true }); back = null; if (!anim) draw(); }
+function close() { if (!picked) return; const n = nodes.find(m => m.d === picked); picked = null; $('card').hidden = true; try { history.replaceState(null, '', location.pathname + location.search); } catch {} back?.focus?.({ preventScroll: true }); back = null; if (step === 3 && W < 760 && n && now.k > kw * 3) go({ x: n.x, y: n.y, k: now.k }, listed(), .1, 400); else if (!anim) draw(); }
 function full(d) {
   const dl = el('dl'), pub = LAYERS.filter(([l]) => d[l + '_people'] !== ''), of = l => LAYERS.find(x => x[0] === l)[2];
   dl.append(...row('People enrolled', d.enrolled === '' ? '' : fmt(d.enrolled) + (d.enrolled_as_of ? ` (as of ${d.enrolled_as_of})` : '')), ...row('Planned enrollment', d.target === '' ? '' : fmt(d.target), d.target_note ? sub(d.target_note) : ''),
@@ -241,7 +241,7 @@ Promise.all([get('data/cohorts.json'), get('boundaries/world.topojson'), documen
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.search')) $('hits').hidden = true; });
   ['r', 'f', 'a'].forEach(i => { $(i).onchange = () => filter(); });
   document.querySelectorAll('[data-layer]').forEach(b => { b.onclick = () => { const l = b.dataset.layer; need.has(l) ? need.delete(l) : need.add(l); filter(); }; });
-  document.querySelectorAll('[data-try]').forEach(b => { b.onclick = () => { const on = b.getAttribute('aria-pressed') === 'true', t = b.dataset.try; reset(); if (on) return; if (t === 'India') $('q').value = 'India'; if (t === 'aging') $('f').value = 'aging'; if (t === 'open') $('a').value = 'open'; filter(); }; });
+  document.querySelectorAll('[data-try]').forEach(b => { b.onclick = () => { const on = b.getAttribute('aria-pressed') === 'true', t = b.dataset.try; $('filters').hidden = true; $('filt').setAttribute('aria-expanded', 'false'); reset(); if (on) return; if (t === 'India') $('q').value = 'India'; if (t === 'aging') $('f').value = 'aging'; if (t === 'open') $('a').value = 'open'; filter(); }; });
   const panel = on => { $('filters').hidden = !on; $('filt').setAttribute('aria-expanded', String(on)); if (!on) aim(); };
   $('filt').onclick = () => panel($('filters').hidden); $('done').onclick = () => panel(false); $('clear').onclick = reset;
   $('in').onclick = () => by(2); $('out').onclick = () => by(.5); $('reset').onclick = () => { go(view('World'), listed(), .1, 700); cv.classList.remove('free'); };
