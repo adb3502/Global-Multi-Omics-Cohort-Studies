@@ -13,7 +13,7 @@ const multiPlanned = d => !multi(d) && d.layers_100_plus + d.layers_planned.spli
 const span = d => d.adult_range === 'yes' || d.adult_range === 'planned';
 const inType = (d, f) => f === 'all' || (f === 'span' ? span(d) : (!f.startsWith('aging') || d.aging_study === 'yes') && (!f.endsWith('multi') || multi(d) || multiPlanned(d)));
 const inRegion = (d, r) => r === 'World' || d.region === r, inAccess = (d, a) => a === 'any' || d.access === a;
-const label = d => d.acronym || d.name, web = u => /^https?:\/\//.test(u);
+const label = d => d.acronym || d.name, long = d => d.acronym && !d.name.includes(d.acronym) ? `${d.name} (${d.acronym})` : d.name, web = u => /^https?:\/\//.test(u);
 let all = [], shown = [], need = new Set(), sort = { key: 'people', dir: -1 }, more = false, picked = null, step = 0, ready = false;
 
 // ---------- The map ----------
@@ -29,7 +29,7 @@ const bounds = (a, b, c, d) => { // west, south, east, north
   return [d3.min(p, q => q[0]), d3.min(p, q => q[1]), d3.max(p, q => q[0]), d3.max(p, q => q[1])];
 };
 const fit = ([x0, y0, x1, y1], pad = 0) => { const k = Math.min((W - pad * 2) / (x1 - x0), (box.h - pad * 2) / (y1 - y0)); return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k }; };
-const PLACE = { World: [-158, -50, 172, 74], Europe: [-23, 35.5, 32, 65], India: [66, 5, 99, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -46, 179, -9] };
+const PLACE = { World: [-158, -50, 180, 74], Europe: [-23, 35.5, 32, 65], India: [66, 5, 99, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -46, 179, -9] };
 const view = n => fit(bounds(...PLACE[n]), n === 'World' ? 8 : 0);
 const base = () => Math.max(2.3, Math.min(4.6, 1.4 + W / 420)), rad = k => base() * Math.min(2.6, Math.pow(Math.max(1, k / kw), .4));
 const sx = (x, c = now) => (x - c.x) * c.k + W / 2, sy = (y, c = now) => (y - c.y) * c.k + box.t + box.h * (box.up ?? .5);
@@ -155,11 +155,11 @@ function hits() {
   u.hidden = !u.children.length;
 }
 function table() {
-  const size = d => d.enrolled === '' ? null : d.enrolled, by = sort.key === 'name' ? d => label(d).toLowerCase() : size;
+  const size = d => d.enrolled === '' ? null : d.enrolled, by = sort.key === 'name' ? d => long(d).toLowerCase() : size;
   const rows = [...shown].sort((a, b) => { const x = by(a), y = by(b); if (x === null || y === null) return (x === null) - (y === null); return (x < y ? -1 : x > y ? 1 : 0) * sort.dir; });
   document.querySelectorAll('th[data-sort]').forEach(h => h.dataset.sort === sort.key ? h.setAttribute('aria-sort', sort.dir < 0 ? 'descending' : 'ascending') : h.removeAttribute('aria-sort'));
   const cut = more || rows.length <= 40 ? rows : rows.slice(0, 20);
-  $('rows').replaceChildren(...cut.map(d => el('tr', {}, el('td', {}, el('button', { type: 'button', textContent: label(d), onclick: () => pick(d) }, el('span', { textContent: d.country + (counted(d) ? '. ' + did(d).join(', ') : open(d) ? '. Nothing published yet' : '. Not counted') }))), el('td', { className: 'n', textContent: d.enrolled === '' ? (open(d) ? '' : 'Unverified') : fmt(d.enrolled) }))));
+  $('rows').replaceChildren(...cut.map(d => el('tr', {}, el('td', {}, el('button', { type: 'button', textContent: long(d), onclick: () => pick(d) }, el('span', { textContent: d.country + (counted(d) ? '. ' + did(d).join(', ') : open(d) ? '. Nothing published yet' : '. Not counted') }))), el('td', { className: 'n', textContent: d.enrolled === '' ? (open(d) ? '' : 'Unverified') : fmt(d.enrolled) }))));
   $('more').hidden = cut.length === rows.length; $('more').textContent = `Show all ${rows.length}`; $('empty').hidden = rows.length > 0;
   const c = $('q').value.trim(); $('tablehead').textContent = shown.length === all.length ? 'All studies' : 'Studies that match';
 }
