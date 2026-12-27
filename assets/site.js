@@ -64,7 +64,7 @@ const designs = d => d.design.length ? d.design.map(k => F.DESIGN[k]) : [F.DESIG
 const planned = (d, l) => d.layers_planned.includes(l);
 function line(d, extra) {
   const cells = LAYERS.map(([l, , n]) => { const p = F.people(d, l), k = p === undefined ? (planned(d, l) ? 'p' : '') : S.min && (p === null || p < S.min) ? 's' : 'y'; return el('td', { className: 'k' }, k ? el('i', { className: k, title: `${n}: ${k === 'p' ? 'planned' : p === null ? 'n not stated' : `n=${fmt(p)}`}`, ariaLabel: `${n} ${k === 'p' ? 'planned' : 'published'}`, role: 'img' }) : ''); });
-  const name = el('button', { type: 'button', textContent: label(d) }), sub = [INDIA ? d.place : d.country, d.design.length ? designs(d)[0].toLowerCase() : 'design not stated', extra ? why(d) : ''].filter(Boolean).join(' \u00b7 '), access = extra ? '' : ACCESS[d.access]?.toLowerCase();
+  const name = el('button', { type: 'button', textContent: label(d) }), sub = [INDIA ? d.place : d.country, d.design.length ? [...designs(d)].join(', ').toLowerCase() : 'design not stated', extra ? why(d) : ''].filter(Boolean).join(' \u00b7 '), access = extra ? '' : ACCESS[d.access]?.toLowerCase();
   const r = el('tr', { onclick: () => pick(d, true) }, el('td', {}, name, d.acronym && d.acronym !== d.name ? el('span', { className: 'full', textContent: d.name }) : '', el('span', {}, sub, access ? el('span', { className: 'more', textContent: ` \u00b7 data ${access}` }) : '')),
     el('td', { className: 'n' }, d.enrolled !== '' ? fmt(d.enrolled) : d.target !== '' ? fmt(d.target) : '\u2013', d.enrolled === '' ? el('span', { textContent: d.target !== '' ? 'target' : 'not stated' }) : ''), ...cells);
   r.dataset.id = d.id; return r;
