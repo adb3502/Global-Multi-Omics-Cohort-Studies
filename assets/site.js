@@ -191,7 +191,7 @@ function shade() {
     const a = tot.by.get(f.name); if (!a) { const l = listedIn.has(f.name); used[l ? 'zero' : 'none'] = true; return l ? '#eadcc2' : PALE; }
     const v = m.v(a, f.name); if (v === null) { used.hatch = true; return 'hatch'; } return RAMP[Math.max(0, d3.bisectRight(m.at, v) - 1)];
   };
-  lands.forEach(f => f.fill = INDIA ? (f.name === 'India' ? (m ? PALE : PICK) : m ? PALE : '#f6efe0') : paint(f)); if (INDIA) areas.forEach(f => f.fill = paint(f));
+  lands.forEach(f => f.fill = INDIA ? (f.name === 'India' ? (m ? PALE : PICK) : m ? '#fcf8f0' : '#f6efe0') : paint(f)); if (INDIA) areas.forEach(f => f.fill = paint(f));
   const k = $('key'), sw = (c, t) => el('span', {}, el('u', { className: c === 'hatch' ? 'hatch' : '', style: c === 'hatch' ? '' : `background:${c}` }), t); k.replaceChildren();
   each('[data-show]', b => b.setAttribute('aria-pressed', b.dataset.show === mode));
   if (!m) return k.append(el('span', {}, el('i', { className: 'dot' }), 'in n'), el('span', {}, el('i', { className: 'dot o' }), 'listed, not in n'), INDIA ? el('span', {}, el('i', { className: 'dot w' }), 'aging study, no omics') : '');
@@ -212,8 +212,9 @@ function draw() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
   ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * (W / 2 - w.S * w.X0), dpr * (H / 2 + w.S * w.Y0)); ctx.lineJoin = 'round';
   if (hatch) hatch.setTransform(new DOMMatrix().scale(1 / z / 2));
-  let edge = null;
-  for (const f of INDIA ? [...lands, ...areas] : lands) { const p = f.path(w.t, w.c), pale = f.fill === PALE; ctx.fillStyle = f.fill === 'hatch' ? hatch : f.fill; ctx.fill(p); ctx.strokeStyle = pale ? '#e2d6bd' : BG; ctx.lineWidth = (pale ? .5 : .8) / z; ctx.stroke(p); if (f.name === chosen) edge = p; }
+  let edge = null, rim = null;
+  for (const f of INDIA ? [...lands, ...areas] : lands) { const p = f.path(w.t, w.c), pale = f.fill === PALE; ctx.fillStyle = f.fill === 'hatch' ? hatch : f.fill; ctx.fill(p); ctx.strokeStyle = pale ? '#e2d6bd' : BG; ctx.lineWidth = (pale ? .5 : .8) / z; ctx.stroke(p); if (f.name === chosen) edge = p; if (INDIA && mode !== 'dots' && f.name === 'India') rim = p; }
+  if (rim) { ctx.strokeStyle = SOFT; ctx.lineWidth = 1 / z; ctx.stroke(rim); }
   if (edge) { ctx.strokeStyle = INK; ctx.lineWidth = 1.4 / z; ctx.stroke(edge); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const r = rad(k), halo = mode !== 'dots';
