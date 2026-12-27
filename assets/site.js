@@ -29,16 +29,16 @@ const bounds = (a, b, c, d) => { // west, south, east, north
   return [d3.min(p, q => q[0]), d3.min(p, q => q[1]), d3.max(p, q => q[0]), d3.max(p, q => q[1])];
 };
 const fit = ([x0, y0, x1, y1], pad = 0) => { const k = Math.min((W - pad * 2) / (x1 - x0), (box.h - pad * 2) / (y1 - y0)); return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k }; };
-const PLACE = { World: [-150, -50, 172, 74], Europe: [-23, 35.5, 32, 65], India: [66, 5, 99, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -46, 179, -9] };
+const PLACE = { World: [-158, -50, 172, 74], Europe: [-23, 35.5, 32, 65], India: [66, 5, 99, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -46, 179, -9] };
 const view = n => fit(bounds(...PLACE[n]), n === 'World' ? 8 : 0);
-const base = () => Math.max(2.7, Math.min(4.6, W / 270)), rad = k => base() * Math.min(2.6, Math.pow(Math.max(1, k / kw), .4));
+const base = () => Math.max(2.3, Math.min(4.6, 1.4 + W / 420)), rad = k => base() * Math.min(2.6, Math.pow(Math.max(1, k / kw), .4));
 const sx = (x, c = now) => (x - c.x) * c.k + W / 2, sy = (y, c = now) => (y - c.y) * c.k + box.t + box.h * (box.up ?? .5);
 
 // Dots that share a spot are nudged apart just enough to see and tap each one.
 function settle(c, lit) {
   const r = rad(c.k), l = nodes.filter(n => lit(n.d)).map(n => ({ n, x: n.x * c.k, y: n.y * c.k }));
   l.forEach((p, i) => { p.X = p.x; p.Y = p.y; p.x += Math.cos(i * 2.4) * .5; p.y += Math.sin(i * 2.4) * .5; });
-  d3.forceSimulation(l).force('x', d3.forceX(p => p.X).strength(.14)).force('y', d3.forceY(p => p.Y).strength(.14)).force('c', d3.forceCollide(r + .7).iterations(3)).stop().tick(80);
+  d3.forceSimulation(l).force('x', d3.forceX(p => p.X).strength(.14)).force('y', d3.forceY(p => p.Y).strength(.14)).force('c', d3.forceCollide(r + .55).iterations(3)).stop().tick(80);
   nodes.forEach(n => { n.to = [0, 0]; n.ta = 0; }); l.forEach(p => { p.n.to = [p.x - p.X, p.y - p.Y]; p.n.ta = 1; });
 }
 let zoomer, anim = null;
