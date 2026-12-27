@@ -59,7 +59,7 @@ function hits() {
 }
 
 // ---------- Table ----------
-const why = d => wide(d) ? 'aging study, no omics' : counted(d) ? `counted in ${F.country(d)}` : d.category.startsWith('listed') ? 'no published omics' : 'hospital or case-control recruitment';
+const why = d => wide(d) ? 'aging study, no omics data' : counted(d) ? `counted in ${F.country(d)}` : d.category.startsWith('listed') ? 'no published omics data' : 'hospital-based or case-control recruitment';
 const designs = d => d.design.length ? d.design.map(k => F.DESIGN[k]) : [F.DESIGN.not_stated];
 const planned = (d, l) => d.layers_planned.includes(l);
 function line(d, extra) {
@@ -202,16 +202,16 @@ function shade() {
   lands.forEach(f => f.fill = INDIA ? (f.name === 'India' ? (m ? PALE : PICK) : m ? '#fcf8f0' : '#f6efe0') : paint(f)); if (INDIA) areas.forEach(f => f.fill = paint(f));
   const k = $('key'), sw = (c, t) => el('span', {}, el('u', { className: c === 'hatch' ? 'hatch' : '', style: c === 'hatch' ? '' : `background:${c}` }), t); k.replaceChildren();
   each('[data-show]', b => b.setAttribute('aria-pressed', b.dataset.show === mode));
-  if (!m) return k.append(el('span', {}, el('i', { className: 'dot' }), 'included'), el('span', {}, el('i', { className: 'dot o' }), 'not included'), INDIA ? el('span', {}, el('i', { className: 'dot w' }), 'aging study, no omics') : '', el('span', { textContent: 'sites approximate' }));
+  if (!m) return k.append(el('span', {}, el('i', { className: 'dot' }), 'included'), el('span', {}, el('i', { className: 'dot o' }), 'not included'), INDIA ? el('span', {}, el('i', { className: 'dot w' }), 'aging study, no omics data') : '', el('span', { textContent: 'approximate location' }));
   const inMap = got.n.length - tot.nowhere, pl = S.layers.length ? ` (${layerNames().join(', ').toLowerCase()})` : '';
-  const title = { studies: INDIA ? 'Studies by state of coordinating center' : 'Studies', people: `People measured${pl}`, rate: `People measured per million residents${pl}`, layers: 'Omics layers published' }[mode];
-  k.append(el('b', { textContent: `${title}, n=${inMap}` }), el('span', { className: 'ramp' }, ...m.text.map((t, i) => { const e = el('i', { className: i > 2 ? 'd' : '', textContent: t }); e.style.background = RAMP[i]; return e; })), used.hatch ? sw('hatch', 'n not stated') : '', used.zero ? sw('#eadcc2', 'none included') : '', used.none ? sw(PALE, 'no study found') : '',
-    tot.nowhere && !INDIA ? el('span', { textContent: 'EPIC (10 countries) unassigned' }) : '');
+  const title = { studies: INDIA ? 'Studies by state of coordinating center' : 'Studies', people: `Participants with omics data${pl}`, rate: `Participants with omics data per million population${pl}`, layers: 'Number of omics layers' }[mode];
+  k.append(el('b', { textContent: `${title}, n=${inMap}` }), el('span', { className: 'ramp' }, ...m.text.map((t, i) => { const e = el('i', { className: i > 2 ? 'd' : '', textContent: t }); e.style.background = RAMP[i]; return e; })), used.hatch ? sw('hatch', 'n not stated') : '', used.zero ? sw('#eadcc2', '0 included') : '', used.none ? sw(PALE, 'no study identified') : '',
+    tot.nowhere && !INDIA ? el('span', { textContent: 'EPIC (10 countries) not shown' }) : '');
 }
 const plural = (n, w) => `${fmt(n)} ${w}${n === 1 ? '' : 's'}`;
 function facts(name) {
-  const a = tot.by.get(name); if (!a) return listedIn.has(name) ? 'n=0' : 'no study found'; const r = pop.get(name) && a.stated ? a.people / pop.get(name) * 1e6 : null;
-  return INDIA ? `n=${a.studies}` : `n=${a.studies}, ${a.stated ? `${fmt(a.people)} measured` : 'people not stated'}${r === null ? '' : `, ${r >= 10 ? fmt(r) : r.toFixed(1)} per million`}, ${plural(a.layers.size, 'layer')}`;
+  const a = tot.by.get(name); if (!a) return listedIn.has(name) ? 'n=0' : 'no study identified'; const r = pop.get(name) && a.stated ? a.people / pop.get(name) * 1e6 : null;
+  return INDIA ? `n=${a.studies}` : `n=${a.studies}, ${a.stated ? `${plural(a.people, 'participant')}` : 'participants not stated'}${r === null ? '' : `, ${r >= 10 ? fmt(r) : r.toFixed(1)} per million`}, ${plural(a.layers.size, 'layer')}`;
 }
 function info() { const h = $('here'), n = S.place.slice(2); h.hidden = S.place === 'World' || S.place[0] === 'r'; if (!h.hidden) h.replaceChildren(el('b', { textContent: n }), ' ' + facts(n)); }
 
@@ -241,7 +241,7 @@ function draw() {
 function names(r, s) {
   const far = now.k < (INDIA ? kmin * 1.6 : kw * 4.5); if (far && !s) return;
   const on = nodes.filter(n => n.a > .9 && n.sx > 0 && n.sx < W && n.sy > 0 && n.sy < H), used = [];
-  ctx.font = '600 14px "Anek Latin",sans-serif'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = BG; ctx.fillStyle = INK;
+  ctx.font = `600 14px ${getComputedStyle(document.body).fontFamily}`; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = BG; ctx.fillStyle = INK;
   for (const n of s ? [s, ...on.filter(m => m !== s)] : on) {
     if (n !== s && far) break; const t = label(n.d), w = ctx.measureText(t).width; if (t.length > 24 && n !== s) continue;
     const x = n.sx + r + 6 + w < W - 60 ? n.sx + r + 6 : n.sx - r - 6 - w, b = [x - 3, n.sy - 9, x + w + 3, n.sy + 9];
@@ -305,11 +305,11 @@ function pick(d, move) {
   const src = el('span'); d.sources.split(' ').filter(web).forEach((u, i) => src.append(i ? ', ' : '', link(u))); const h = el('h3', { id: 'cardname', tabIndex: -1, textContent: label(d) }), first = d.sources.split(' ').find(web);
   c.replaceChildren(el('button', { type: 'button', className: 'x', ariaLabel: 'Close', textContent: '\u00d7', onclick: close }), h, el('p', { className: 'full', textContent: d.name === label(d) ? '' : d.name }),
     el('dl', {}, ...row('Enrolled', d.enrolled !== '' ? fmt(d.enrolled) : 'not stated', d.enrolled !== '' && d.enrolled_as_of ? sub(d.enrolled_as_of) : '', d.enrolled !== '' && d.enrolled_check !== 'read at the source' ? sub(cap(CHECK[d.enrolled_check] || d.enrolled_check)) : '', d.people_note ? sub(cap(d.people_note)) : ''), ...row('Target', d.target !== '' ? fmt(d.target) : '', d.target_note ? sub(d.target_note) : ''),
-      ...row('Design', [...designs(d)].join('; '), d.design_note ? sub(d.design_note) : ''), ...row('Status', counted(d) ? (OMICS(d) ? `Included; counted in ${F.country(d)}` : 'Included') : wide(d) ? 'Not included; no published omics found' : 'Not included', counted(d) || wide(d) ? '' : sub(plain(d.reason))), ...row('Site', [d.place, d.country].filter((x, i, l) => x && l.indexOf(x) === i).join(', ')),
+      ...row('Design', [...designs(d)].join('; '), d.design_note ? sub(d.design_note) : ''), ...row('Status', counted(d) ? (OMICS(d) ? `Included, counted in ${F.country(d)}` : 'Included') : wide(d) ? 'Not included; no published omics data found' : 'Not included', counted(d) || wide(d) ? '' : sub(plain(d.reason))), ...row('Site', [d.place, d.country].filter((x, i, l) => x && l.indexOf(x) === i).join(', ')),
       ...row('Age', ages), ...row('Visits', d.visits === 'repeated' ? 'Repeated' : d.visits === 'single' ? 'Single' : ''), ...row('Aging study', d.aging_study === 'yes' ? 'Yes' : '')),
     t.tBodies[0].children.length ? t : '',
-    el('dl', {}, ...row('Data access', ACCESS[d.access] || '', d.access_route ? sub(d.access_url ? link(d.access_url, cap(d.access_route)) : cap(d.access_route)) : ''), ...row('Eligible', cap(d.access_who || '')), ...row('Cost', cap(d.access_cost || '')), ...row('Environment', cap(d.access_where || '')), ...row('Terms', d.access_details), ...row('Summary data', d.access_free_summary),
-      ...(d.omics_ages ? row('Age, omics', `${d.omics_ages}, ${d.omics_ages_layer}${d.omics_ages_people === '' ? '' : ` (n=${fmt(d.omics_ages_people)})`}`, d.omics_ages_note ? sub(d.omics_ages_note) : '', d.omics_ages_source ? sub(link(d.omics_ages_source)) : '') : []), ...row('Unclear', d.who_unclear ? cap(d.who_unclear) : ''), ...row('Sources', src), ...row('Access source', d.access_source ? link(d.access_source) : ''), ...row('Checked', d.checked)),
+    el('dl', {}, ...row('Data access', ACCESS[d.access] || '', d.access_route ? sub(d.access_url ? link(d.access_url, cap(d.access_route)) : cap(d.access_route)) : ''), ...row('Eligible applicants', cap(d.access_who || '')), ...row('Access fee', cap(d.access_cost || '')), ...row('Analysis environment', cap(d.access_where || '')), ...row('Access conditions', d.access_details), ...row('Summary statistics', d.access_free_summary),
+      ...(d.omics_ages ? row('Age, omics participants', `${d.omics_ages}, ${d.omics_ages_layer}${d.omics_ages_people === '' ? '' : ` (n=${fmt(d.omics_ages_people)})`}`, d.omics_ages_note ? sub(d.omics_ages_note) : '', d.omics_ages_source ? sub(link(d.omics_ages_source)) : '') : []), ...row('Participant selection', d.who_unclear ? cap(d.who_unclear) : ''), ...row('Sources', src), ...row('Access source', d.access_source ? link(d.access_source) : ''), ...row('Last checked', d.checked)),
     el('p', { className: 'acts' }, first ? link(first, 'Main source') : '', copy, link(REPORT + encodeURIComponent('Correction: ' + label(d)), 'Report a correction')));
   c.dataset.id = d.id; c.hidden = false; c.scrollTop = 0; seat(); h.focus({ preventScroll: true }); mark(); try { history.replaceState(null, '', '#study-' + d.id); } catch {}
   if (move) go(near(d)); else if (!anim) draw();

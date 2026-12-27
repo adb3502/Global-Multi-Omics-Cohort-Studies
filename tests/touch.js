@@ -17,8 +17,19 @@ async function strip() {
   const views = [['index.html', () => {}], ['index.html', d => { show(d, 'rate'); pick(d, 'design', 'cross_sectional'); }], ['index.html', d => { pick(d, 'num', 'ge2'); d.querySelectorAll('[data-layer]')[3].click(); d.querySelectorAll('[data-layer]')[4].click(); d.getElementById('filt').click(); }], ['index.html', d => { pick(d, 'place', 'c:India'); d.querySelector('tr[data-id="p90"]').click(); }], ['index.html', d => { show(d, 'studies'); d.querySelector('[data-tab=charts]').click(); }], ['india.html', d => show(d, 'studies')]].slice(...(q.get('strip') || '0,4').split(',').map(Number));
   for (const [i, [page, go]] of views.entries()) { const f = i ? document.body.appendChild(document.createElement('iframe')) : first, [, d] = await open(f, page); go(d); }
 }
+// The same screen in several typefaces from Google Fonts, for choosing one.
+async function fonts() {
+  still.matches = true; out.remove(); first.remove(); document.body.style.gap = '14px';
+  for (const [i, name] of q.get('fonts').split(',').entries()) {
+    const col = document.body.appendChild(document.createElement('div')), h = col.appendChild(document.createElement('div')), f = col.appendChild(document.createElement('iframe')); h.style.cssText = 'font:600 20px system-ui;margin:0 0 8px'; h.textContent = `${String.fromCharCode(65 + i)}. ${name}`;
+    const [w, d] = await open(f, 'index.html'), l = d.head.appendChild(d.createElement('link')); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}:wght@400;${q.get('bold') || 600}&display=block`; await new Promise(r => l.onload = l.onerror = r);
+    d.documentElement.style.setProperty('--font', `"${name}"`); await Promise.all([400, 600].map(b => d.fonts.load(`${b} 16px "${name}"`, 'Aa0\u2265'))); await wait(300);
+    const size = t => { const s = d.body.appendChild(d.createElement('span')); s.style.cssText = 'position:absolute;visibility:hidden'; s.textContent = t; const v = s.getBoundingClientRect().width; s.remove(); return v; }, set = [...'0123456789'].map(c => size(c.repeat(20)));
+    h.append(Object.assign(document.createElement('small'), { textContent: Math.max(...set) - Math.min(...set) < .5 ? '' : ' digits uneven', style: 'color:#b00' })); d.querySelector('[data-show=people]').click(); d.querySelector('[data-show=dots]').click();
+  }
+}
 (async () => {
-  await wait(3000); if (q.has('strip')) return strip(); const [w, d] = await open(first, O.page); say(`${O.page}, ${O.w} by ${O.h}`); await run(w, d); say(`${n} checks, ${bad} failed`);
+  await wait(3000); if (q.has('strip')) return strip(); if (q.has('fonts')) return fonts(); const [w, d] = await open(first, O.page); say(`${O.page}, ${O.w} by ${O.h}`); await run(w, d); say(`${n} checks, ${bad} failed`);
 })().catch(e => say('ERROR ' + e.stack));
 
 async function run(w, d) {

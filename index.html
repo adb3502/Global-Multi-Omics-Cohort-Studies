@@ -24,7 +24,7 @@
 <label for="access">Omics data access<select id="access"></select></label>
 <div class="end"><button type="button" id="clear2">Clear</button><button type="button" id="done">Show</button></div></div></div>
 <section id="stage" aria-label="Map">
-<div class="seg" id="modes" role="group" aria-label="Map shows"><button type="button" data-show="dots">Sites</button><button type="button" data-show="studies">Studies</button><button type="button" data-show="people">People</button><button type="button" data-show="rate">Per million</button><button type="button" data-show="layers">Layers</button></div>
+<div class="seg" id="modes" role="group" aria-label="Map variable"><button type="button" data-show="dots">Sites</button><button type="button" data-show="studies">Studies</button><button type="button" data-show="people">Participants</button><button type="button" data-show="rate">Per million</button><button type="button" data-show="layers">Layers</button></div>
 <div id="mapbox"><canvas id="map" role="img" aria-label="Map of study sites"></canvas><p id="here" hidden></p><div id="tip" hidden></div>
 <div id="zoom"><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button><button id="big" type="button" aria-label="Larger map" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 2h5v5M7 16H2v-5M16 2l-6 6M2 16l6-6"/></svg></button></div>
 <button id="reset" type="button" hidden>World</button></div>
@@ -39,36 +39,42 @@
 <section id="charts" hidden>
 <figure><figcaption><b>Study design</b><span id="f5n"></span></figcaption><div id="f5" class="bars wide"></div></figure>
 <figure><figcaption><b>Omics layers per study</b><span id="f1n"></span></figcaption><div id="f1" class="bars"></div></figure>
-<figure><figcaption><b>Studies by pair of omics layers</b><span id="f2n"></span></figcaption><table id="f2" class="grid"></table></figure>
-<figure><figcaption><b>Population and people measured, by country</b><span id="f3n"></span></figcaption>
-<label class="inline" for="cy">y axis<select id="cy"><option value="people">People measured</option><option value="rate">Per million residents</option></select></label>
-<svg id="quad" role="img" aria-label="Scatter plot: population and people measured, by country"></svg><p id="quadinfo" class="small" aria-live="polite"></p></figure>
-<figure><figcaption><b>Countries</b><span id="f4n"></span></figcaption><table id="f4"><thead><tr><th>Country</th><th class="n">Studies</th><th class="n">People measured</th><th class="n">Per million</th></tr></thead><tbody></tbody></table></figure></section>
+<figure><figcaption><b>Number of studies by pair of omics layers</b><span id="f2n"></span></figcaption><table id="f2" class="grid"></table></figure>
+<figure><figcaption><b>Population and participants with omics data, by country</b><span id="f3n"></span></figcaption>
+<label class="inline" for="cy">y axis<select id="cy"><option value="people">Participants with omics data</option><option value="rate">Per million population</option></select></label>
+<svg id="quad" role="img" aria-label="Scatter plot: population and participants with omics data, by country"></svg><p id="quadinfo" class="small" aria-live="polite"></p></figure>
+<figure><figcaption><b>Countries</b><span id="f4n"></span></figcaption><table id="f4"><thead><tr><th>Country</th><th class="n">Studies</th><th class="n">Participants with omics data</th><th class="n">Per million</th></tr></thead><tbody></tbody></table></figure></section>
 <section id="about" hidden><h2>Inclusion criteria</h2>
-<ul><li>Healthy volunteers or a population-based sample</li><li>One or more published omics datasets, genome-wide or of similar breadth</li><li>100 or more participants, enrollment started</li><li>Description in a paper or on an official site</li></ul>
-<p>Excluded: sub-studies of a listed study; networks and pooled panels without their own enrollment; single-visit microbiome surveys.</p>
+<ul><li>Healthy volunteers or a population-based sample</li><li>At least one published omics dataset; candidate-gene assays and small marker panels excluded</li><li>At least 100 participants, enrollment started</li><li>Description in a peer-reviewed paper, a preprint or on an official website</li></ul>
+<p>Exclusion criteria: sub-studies of a listed study; consortia and pooled reference panels without their own recruitment; microbiome surveys with a single visit.</p>
 <h2>Study design</h2>
-<dl><dt>Longitudinal cohort</dt><dd>Enrolled participants followed over time by repeat examination, questionnaire, or registry or health-record linkage.</dd>
-<dt>Cross-sectional</dt><dd>One assessment per participant, no follow-up in the design.</dd>
-<dt>Trial-based</dt><dd>Participants of an intervention trial, including cohorts formed from trial participants.</dd>
-<dt>Biobank</dt><dd>Samples stored for general research use; biobank in the study name or design.</dd>
-<dt>Case-control</dt><dd>Cases and controls recruited by disease status.</dd>
-<dt>Not stated</dt><dd>No design in the sources, or participants pooled from studies of different designs.</dd>
-<dt>Two or more designs</dt><dd>Counted under each: 35 of 226 studies.</dd></dl>
+<dl><dt>Longitudinal cohort</dt><dd>Participants followed over time by repeat examination, questionnaire, or linkage to registries or health records.</dd>
+<dt>Cross-sectional</dt><dd>One assessment per participant, no planned follow-up.</dd>
+<dt>Trial-based</dt><dd>Participants recruited to an intervention trial, including post-trial cohorts.</dd>
+<dt>Biobank</dt><dd>Samples and data stored for unspecified future research.</dd>
+<dt>Case-control</dt><dd>Participants selected by disease status, with controls without the disease.</dd>
+<dt>Not stated</dt><dd>Design not reported, or participants pooled from studies of different designs.</dd></dl>
+<p>Studies with two or more designs (35 of 226) are counted under each.</p>
+<h2>Omics layers</h2>
+<dl><dt>Genomics</dt><dd>Genotyping array, exome or whole-genome sequencing.</dd>
+<dt>Epigenomics</dt><dd>DNA methylation array or sequencing.</dd>
+<dt>Transcriptomics</dt><dd>Expression array or RNA sequencing.</dd>
+<dt>Proteomics</dt><dd>Affinity-based assay or mass spectrometry.</dd>
+<dt>Metabolomics</dt><dd>NMR or mass spectrometry, including lipidomics.</dd>
+<dt>Microbiome</dt><dd>16S rRNA gene or shotgun metagenomic sequencing.</dd></dl>
+<p>A layer is counted when data on healthy or population-based participants have been published. Participants recruited as patients are excluded; for case-control datasets, n is the number of controls. 172 studies have two or more layers with n &ge; 100 each.</p>
 <h2>Variables</h2>
-<dl><dt>n</dt><dd>Number of included studies.</dd>
-<dt>Not included</dt><dd>Hospital or case-control recruitment (24); no published omics data (9); under a country, studies counted in another country.</dd>
-<dt>Enrolled</dt><dd>Participants enrolled at the latest count, or the recruitment target.</dd>
-<dt>Omics layer</dt><dd>Published dataset of one of six types. People recruited as patients excluded; controls counted in case-control datasets.</dd>
-<dt>Layers per study</dt><dd>1 to 6. Two or more layers with n &ge; 100 each: 172 studies.</dd>
-<dt>People measured</dt><dd>Largest omics layer of each study, summed over studies. Layers with n not stated omitted.</dd>
-<dt>Country</dt><dd>Recruitment country of the participants with omics data. ASPREE: Australia. CARRS: Pakistan. EPIC (ten countries): world and Europe totals.</dd>
-<dt>Site</dt><dd>Coordinating center or main site, approximate position.</dd>
-<dt>Omics at ages &le;30 to &ge;80</dt><dd>Age range of participants in one or more omics datasets; <a href="data/omics_age_ranges.csv">82 studies assessed</a>.</dd>
-<dt>Data access</dt><dd>Open: individual-level data for download, with or without registration. On request: application, dbGaP, EGA or authors. Not available: no sharing. Not published: no omics data released.</dd></dl>
+<dl><dt>Enrolled</dt><dd>Most recent reported number of participants enrolled. Recruitment target where marked.</dd>
+<dt>Not included</dt><dd>Hospital-based or case-control recruitment (24 studies); no published omics data (9 studies).</dd>
+<dt>Participants with omics data</dt><dd>Sum over studies of the n of the largest omics layer. Layers without a reported n excluded.</dd>
+<dt>Country</dt><dd>Country of recruitment of the participants with omics data (ASPREE, Australia; CARRS, Pakistan). EPIC, with ten countries, is counted in the world and Europe totals.</dd>
+<dt>Site</dt><dd>Coordinating center or main recruitment site, approximate location.</dd>
+<dt>Aging study</dt><dd>Aging, longevity or late-life health as a main aim.</dd>
+<dt>Omics at ages &le;30 to &ge;80</dt><dd>Youngest participant aged 30 or younger and oldest aged 80 or older in at least one omics dataset. <a href="data/omics_age_ranges.csv">82 studies assessed</a>.</dd>
+<dt>Data access</dt><dd>Open: at least one individual-level dataset available for download, with or without registration. On request: application to the study, a controlled-access repository (dbGaP, EGA) or the authors. Not available: data not shared. Not published: no omics data released. Not stated: access conditions not reported.</dd></dl>
 <h2>Data</h2>
-<p>CSV with sources: <a href="data/cohorts.csv">studies</a>, <a href="data/omics_layers.csv">omics layers</a>, <a href="data/data_access.csv">data access</a>, <a href="data/open_datasets.csv">open datasets</a>, <a href="data/countries.csv">countries</a>, <a href="data/changes_since_paper.csv">changes since the paper</a>. <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Change log</a>.</p>
-<p>Last checked 2026-12-27. Boundaries: India, official external boundary, Survey of India, via <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0). Other countries, Natural Earth. Population, 2025: World Bank; Taiwan, Ministry of the Interior.</p>
+<p>CSV with sources: <a href="data/cohorts.csv">studies</a>, <a href="data/omics_layers.csv">omics layers</a>, <a href="data/data_access.csv">data access</a>, <a href="data/open_datasets.csv">open datasets</a>, <a href="data/countries.csv">countries</a>, <a href="data/changes_since_paper.csv">changes since the published version</a>. <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Change log</a>.</p>
+<p>Last updated 2026-12-27. India boundary: Survey of India, via <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0). Other boundaries: Natural Earth. Population, 2025: World Bank; Ministry of the Interior for Taiwan.</p>
 <p>First published in Asthana et al., <a href="https://aging-us.com/article/206373/text" target="_blank" rel="noopener">The BHARAT study</a>, Aging, 2026. <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/issues/new?template=correction.yml" target="_blank" rel="noopener">Report a correction</a>.</p></section>
 </div>
 </main>

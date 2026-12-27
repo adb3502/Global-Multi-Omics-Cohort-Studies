@@ -75,7 +75,7 @@ for (const [s, a, b] of [[{}, 'counted_cohorts', 'people_with_omics'], [{ num: '
 const total = s => F.run(all, { ...F.START, ...s }).n.length;
 same('included studies', total({}), 226); same('two or more layers with n of 100 or more', total({ num: 'ge2', min: 100 }), 172); same('India', total({ place: 'c:India' }), 10);
 for (const d of all) { same('design source ' + d.id, /^https?:/.test(d.design_source), true); if (!d.design.length) same('design note ' + d.id, !!d.design_note, true); }
-same('two or more designs, as in Methods', String(F.run(all, F.START).n.filter(d => d.design.length > 1).length), fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/Counted under each: (\d+) of 226/)[1]);
+same('two or more designs, as in Methods', String(F.run(all, F.START).n.filter(d => d.design.length > 1).length), fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/two or more designs \((\d+) of 226\)/)[1]);
 const single = F.run(all, { ...F.START, num: 'ge2' }); same('1-layer studies under two or more', single.n.concat(single.rest).filter(d => F.published(d).length < 2).length, 0);
 console.log(`${checks.toLocaleString('en-US')} checks, ${bad} failed (${combos.toLocaleString('en-US')} filter combinations${process.argv.includes('--all') ? '' : ', one in seven run'}), ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 console.log('Studies in n by design: ' + Object.entries(F.DESIGN).map(([k, t]) => `${t} ${total({ design: k })}`).join(', '));
