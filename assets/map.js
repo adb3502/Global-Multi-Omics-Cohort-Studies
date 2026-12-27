@@ -11,6 +11,8 @@ const band = d => d.layers_published >= 4 ? 'l4' : d.layers_published >= 2 ? 'l2
 const multi = d => d.layers_100_plus >= 2;
 // Under two published layers now, two or more once the planned ones are out.
 const multiPlanned = d => !multi(d) && d.layers_100_plus + d.layers_planned.split(', ').filter(Boolean).length >= 2;
+// Omics from people aged 30 or younger to 80 or older, or a study built to cover that range.
+const span = d => d.adult_range === 'yes' || d.adult_range === 'planned';
 const people = d => d.scope ? d.people : d.enrolled;
 const web = u => /^https?:\/\//.test(u);
 let all = [], wider = [], shown = [], picked = [], more = false;
@@ -103,7 +105,7 @@ function card(d) {
     const pub = LAYERS.filter(([l]) => d[l + '_people'] !== '');
     dl.append(...row('Published omics', pub.length ? pub.map(([l, , n]) => `${n} ${typeof d[l + '_people'] === 'number' ? fmt(d[l + '_people']) : '(people not stated)'}`).join(', ') : 'None yet'));
     if (d.layers_planned) dl.append(...row('Planned, not published', d.layers_planned));
-    dl.append(...row('Aging study', d.aging_study === 'yes' ? 'Yes' : ''), ...row('Ages', d.age_min === '' ? '' : d.age_max === '' ? `${d.age_min} and over` : `${d.age_min} to ${d.age_max}`), ...row('Visits', d.visits === 'repeated' ? 'Repeated' : d.visits === 'single' ? 'One' : ''));
+    dl.append(...row('Aging study', d.aging_study === 'yes' ? 'Yes' : ''), ...row('Ages', d.age_min === '' ? '' : d.age_max === '' ? `${d.age_min} and over` : `${d.age_min} to ${d.age_max}`), ...(d.omics_ages || d.adult_range === 'yes' || d.adult_range === 'planned' ? row('Ages with omics', (d.omics_ages ? `${d.omics_ages}, ${d.omics_ages_layer}${d.omics_ages_people === '' ? '' : ` (${fmt(d.omics_ages_people)} people)`}` : 'None yet'), d.omics_ages_note ? el('span', { className: 'sub', textContent: d.omics_ages_note }) : '', d.omics_ages_source ? el('span', { className: 'sub' }, link(d.omics_ages_source)) : '') : []), ...row('Visits', d.visits === 'repeated' ? 'Repeated' : d.visits === 'single' ? 'One' : ''));
     const s = d.sources.split(' ').filter(web); const box = el('span'); s.forEach((u, i) => box.append(i ? ', ' : '', link(u)));
     dl.append(...row('Sources', box), ...row('Checked', d.checked));
   }
@@ -130,14 +132,17 @@ function table() {
   $('empty').hidden = rows.length > 0;
   if ($('count')) {
     const c = rows.filter(d => kind(d) === 'full'), m = c.filter(multi), p = rows.filter(multiPlanned);
-    $('count').textContent = $('f').value.endsWith('multi')
+    const plan = rows.filter(d => d.adult_range === 'planned').map(d => d.acronym || d.name);
+    $('count').textContent = $('f').value === 'span'
+      ? `${c.length} counted ${c.length === 1 ? 'cohort has' : 'cohorts have'} omics from people aged 30 or younger to 80 or older.` + (plan.length ? ` ${plan.join(', ')} is shown because it is built to cover that range, but has no omics published yet.` : '')
+      : $('f').value.endsWith('multi')
       ? `${m.length} counted ${m.length === 1 ? 'cohort matches' : 'cohorts match'} on published layers.` + (p.length ? ` ${p.length} more ${p.length === 1 ? 'is' : 'are'} shown because of planned layers: ${p.slice(0, 3).map(d => d.acronym || d.name).join(', ')}${p.length > 3 ? ' and others' : ''}.` : '')
       : `${c.length} counted ${c.length === 1 ? 'cohort matches' : 'cohorts match'}, ${m.length} of them multi-omics.`;
   }
 }
 function filter() {
   const q = INDIA ? '' : $('q').value.trim().toLowerCase(), f = INDIA ? 'all' : $('f').value, r = INDIA ? 'World' : $('r').value;
-  shown = all.filter(d => (!q || [d.name, d.acronym, d.country, d.place].join(' ').toLowerCase().includes(q)) && (r === 'World' || d.region === r) && (f === 'all' || (f === 'multi' && (multi(d) || multiPlanned(d))) || (f === 'aging' && d.aging_study === 'yes') || (f === 'agingmulti' && d.aging_study === 'yes' && (multi(d) || multiPlanned(d)))));
+  shown = all.filter(d => (!q || [d.name, d.acronym, d.country, d.place].join(' ').toLowerCase().includes(q)) && (r === 'World' || d.region === r) && (f === 'all' || (f === 'multi' && (multi(d) || multiPlanned(d))) || (f === 'aging' && d.aging_study === 'yes') || (f === 'agingmulti' && d.aging_study === 'yes' && (multi(d) || multiPlanned(d))) || (f === 'span' && span(d))));
   if (INDIA && $('w').checked) shown = shown.concat(wider);
   place(); table();
 }

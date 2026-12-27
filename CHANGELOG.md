@@ -24,6 +24,8 @@ Every row of the published table was checked against the cohort's own papers or 
 - India is drawn with its official external boundary as published by the Survey of India.
 - New design with search, filters, region views and a table, and it works on a phone.
 - The two-or-more-layers filters also show cohorts that get there with planned layers, such as BHARAT. They stay outside the published count.
+- New filter for cohorts with omics at all adult ages, with the source on each card and in `data/omics_age_ranges.csv`.
+- Plainer page titles. The totals now sit above the table.
 - The published version moved to `published-2026/`. The map file itself is unchanged.
 
 ## January 13, 2026
