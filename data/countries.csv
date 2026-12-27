@@ -1,7 +1,7 @@
 country,region,population_2025,population_source,counted_cohorts,people_with_omics,multi_omics_cohorts,people_in_multi_omics_cohorts,aging_cohorts,people_in_aging_cohorts
 India,South Asia,1463865525,"World Bank SP.POP.TOTL, 2025",10,28620,3,9589,4,8899
 China,East Asia,1406585000,"World Bank SP.POP.TOTL, 2025",16,201572,8,166930,3,8017
-USA,North America,341784857,"World Bank SP.POP.TOTL, 2025",36,845526,30,792349,17,62357
+USA,North America,341784857,"World Bank SP.POP.TOTL, 2025",36,845493,29,791932,17,62357
 Indonesia,,285721236,"World Bank SP.POP.TOTL, 2025",0,0,0,0,0,0
 Pakistan,South Asia,255219554,"World Bank SP.POP.TOTL, 2025",2,3271,1,2485,0,0
 Nigeria,Africa,237527782,"World Bank SP.POP.TOTL, 2025",1,960,0,0,1,960
