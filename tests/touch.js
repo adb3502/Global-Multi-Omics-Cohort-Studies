@@ -1,18 +1,24 @@
 // Runs a page in a phone-size frame that reports a touch screen, and sends it finger events: tap, drag, pinch, buttons.
 // It checks how the page answers those events. It can't check the browser's own scrolling, which needs a real phone.
-// Set window.TOUCH = { page, w, h, run } before this script, or use ?page=india.html&w=360&h=740&run=0 in the address.
-const q = new URLSearchParams(location.search), O = { page: q.get('page') || 'index.html', w: +(q.get('w') || 390), h: +(q.get('h') || 780), run: q.get('run') !== '0', ...(window.TOUCH || {}) };
-const still = { matches: false }, f = document.getElementById('f'), out = document.getElementById('out'), log = []; f.width = O.w; f.height = O.h; f.ariaHidden = 'true'; let bad = 0, n = 0;
+// Choose the page and size after a #: touch.html#page=india.html&w=360&h=740. #strip shows a few states side by side instead.
+const q = new URLSearchParams(location.hash.slice(1)), O = { page: q.get('page') || 'index.html', w: +(q.get('w') || 390), h: +(q.get('h') || 780) };
+const still = { matches: false }, first = document.getElementById('f'), out = document.getElementById('out'), log = []; let bad = 0, n = 0;
 const say = t => { log.push(t); out.textContent = log.join('\n'); }, ok = (t, v, more = '') => { n++; if (!v) bad++; say(`${v ? 'ok  ' : 'FAIL'} ${t} ${more}`); };
 const root = new URL('../', document.baseURI).href, text = u => fetch(new URL(u, root)).then(r => r.text()), wait = ms => new Promise(r => setTimeout(r, ms));
-(async () => {
-  let h = await text(O.page); const css = h.match(/<link rel="stylesheet" href="([^"]+)">/), js = [...h.matchAll(/<script src="([^"]+)"[^>]*><\/script>/g)];
-  h = h.replace(css[0], '<style>' + await text(css[1]) + '</style>');
-  const code = await Promise.all(js.map(m => text(m[1]))); js.forEach(m => h = h.replace(m[0], ''));
-  h = h.replace('<head>', `<head><base href="${root}">`); const d = f.contentDocument; d.open(); d.write(h); d.close();
+async function open(f, page, size = [O.w, O.h]) {
+  [f.width, f.height] = size; let h = await text(page); const css = h.match(/<link rel="stylesheet" href="([^"]+)">/), js = [...h.matchAll(/<script src="([^"]+)"[^>]*><\/script>/g)];
+  h = h.replace(css[0], '<style>' + await text(css[1]) + '::-webkit-scrollbar{display:none}</style>'); const code = await Promise.all(js.map(m => text(m[1]))); js.forEach(m => h = h.replace(m[0], ''));
+  const d = f.contentDocument; d.open(); d.write(h.replace('<head>', `<head><base href="${root}">`)); d.close();
   const w = f.contentWindow; Object.defineProperty(w.navigator, 'maxTouchPoints', { value: 5 }); const mm = w.matchMedia.bind(w); w.matchMedia = x => x.includes('pointer:coarse') ? { matches: true } : x.includes('reduced-motion') ? still : mm(x);
-  code.forEach(c => { const s = d.createElement('script'); s.textContent = c; d.body.append(s); });
-  for (let i = 0; i < 100 && !w.cohortMap; i++) await wait(100); await wait(600); say(`${O.page}, ${O.w} by ${O.h}`); if (O.run) await run(w, d); say(`${n} checks, ${bad} failed`);
+  code.forEach(c => { const s = d.createElement('script'); s.textContent = c; d.body.append(s); }); for (let i = 0; i < 100 && !w.cohortMap; i++) await wait(100); await wait(600); return [w, d];
+}
+async function strip() {
+  still.matches = true; out.remove(); const pick = (d, id, v) => { const e = d.getElementById(id); e.value = v; e.onchange({ target: e }); }, show = (d, m) => d.querySelector(`[data-show=${m}]`).click();
+  const views = [['index.html', () => {}], ['index.html', d => { show(d, 'rate'); pick(d, 'num', 'eq2'); }], ['index.html', d => { pick(d, 'num', 'ge2'); d.querySelectorAll('[data-layer]')[3].click(); d.querySelectorAll('[data-layer]')[4].click(); d.getElementById('filt').click(); }], ['index.html', d => { pick(d, 'place', 'c:India'); d.querySelector('tr[data-id=bharat]').click(); }], ['index.html', d => { show(d, 'cohorts'); d.querySelector('[data-tab=charts]').click(); }], ['india.html', d => show(d, 'cohorts')]].slice(...(q.get('strip') || '0,4').split(',').map(Number));
+  for (const [i, [page, go]] of views.entries()) { const f = i ? document.body.appendChild(document.createElement('iframe')) : first, [, d] = await open(f, page); go(d); }
+}
+(async () => {
+  await wait(3000); if (q.has('strip')) return strip(); const [w, d] = await open(first, O.page); say(`${O.page}, ${O.w} by ${O.h}`); await run(w, d); say(`${n} checks, ${bad} failed`);
 })().catch(e => say('ERROR ' + e.stack));
 
 async function run(w, d) {
