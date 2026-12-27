@@ -1,83 +1,83 @@
 cohort_id,cohort,acronym,covers_adult_range,ages_with_omics,layer,people,note,source,checked
 p1,All of Us Research Program,AoU,yes,18 to 114,genomics,245368,Earlier genome release,https://pmc.ncbi.nlm.nih.gov/articles/PMC11410361/,2026-12-27
 p5,Tohoku Medical Megabank Project (CommCohort Study and BirThree Cohort Study),TMM,yes,20 to 91,metabolomics,39239,,https://pmc.ncbi.nlm.nih.gov/articles/PMC11231361/,2026-12-27
-p6,GenomeIndia Project,GenomeIndia,not stated,,,,The papers read do not give the age range of the people with omics,https://home.iitm.ac.in/sinha/pdf/Bhattacharyya_2025_NatGenet.pdf,2026-12-27
-p8,Singapore National Precision Medicine programme; phase II cohort PRECISE-SG100K,NPM / PRECISE-SG100K,yes,0 to 85,genomics,9051,"Range from the 9,051 genomes of the first phase, which include a birth cohort",https://www.nature.com/articles/s41467-022-34116-9,2026-12-27
+p6,GenomeIndia Project,GenomeIndia,not stated,,,,Age range of participants with omics not stated,https://home.iitm.ac.in/sinha/pdf/Bhattacharyya_2025_NatGenet.pdf,2026-12-27
+p8,Singapore National Precision Medicine programme; phase II cohort PRECISE-SG100K,NPM / PRECISE-SG100K,yes,0 to 85,genomics,9051,"Phase 1, 9,051 genomes, birth cohort included",https://www.nature.com/articles/s41467-022-34116-9,2026-12-27
 p11,Lifelines Cohort Study and Biobank,Lifelines,yes,18 to 86,"genomics, transcriptomics, metabolomics",1539,Lifelines-DEEP subset,https://pmc.ncbi.nlm.nih.gov/articles/PMC4554905,2026-12-27
-p12,Estonian Biobank,EstBB,yes,23 to 89,microbiome,2509,Microbiome volunteers only,https://pmc.ncbi.nlm.nih.gov/articles/PMC8847343,2026-12-27
-p13,The Trøndelag Health Study,HUNT,likely,,,,"Ages are at first visit, not when the DNA was taken",https://medrxiv.org/content/10.1101/2021.12.23.21268305v1.full.pdf,2026-12-27
-p15,deCODE genetics Icelandic study population,deCODE,yes,18 to 101,proteomics,22913,Mostly from a cancer study,https://pmc.ncbi.nlm.nih.gov/articles/PMC8213855,2026-12-27
-p17,Qatar Biobank (now part of Qatar Precision Health Institute),QBB,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC11000384,2026-12-27
-p21,Emirati Genome Program,EGP,yes,1 to 103,genomics,43608,Includes children,https://www.medrxiv.org/content/10.1101/2025.09.12.25334546.full.pdf,2026-12-27
-p22,Mexican Biobank Project,MXB,likely,20 to 90,genomics,6057,"Ages worked out from birth years and the survey year, not stated",https://pmc.ncbi.nlm.nih.gov/articles/PMC10600006/,2026-12-27
+p12,Estonian Biobank,EstBB,yes,23 to 89,microbiome,2509,Microbiome subset,https://pmc.ncbi.nlm.nih.gov/articles/PMC8847343,2026-12-27
+p13,The Trøndelag Health Study,HUNT,likely,,,,Age at first visit,https://medrxiv.org/content/10.1101/2021.12.23.21268305v1.full.pdf,2026-12-27
+p15,deCODE genetics Icelandic study population,deCODE,yes,18 to 101,proteomics,22913,Mainly from a cancer study,https://pmc.ncbi.nlm.nih.gov/articles/PMC8213855,2026-12-27
+p17,Qatar Biobank (now part of Qatar Precision Health Institute),QBB,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC11000384,2026-12-27
+p21,Emirati Genome Program,EGP,yes,1 to 103,genomics,43608,Children included,https://www.medrxiv.org/content/10.1101/2025.09.12.25334546.full.pdf,2026-12-27
+p22,Mexican Biobank Project,MXB,likely,20 to 90,genomics,6057,Derived from birth years and survey year,https://pmc.ncbi.nlm.nih.gov/articles/PMC10600006/,2026-12-27
 p29,Generation Scotland (Scottish Family Health Study and NextGenScot),GS,yes,17 to 99,epigenomics,18869,,https://pmc.ncbi.nlm.nih.gov/articles/PMC12240559/,2026-12-27
 p35,TwinsUK (UK Adult Twin Registry),TwinsUK,yes,21 to 92,proteomics,2602,94% women,https://pubmed.ncbi.nlm.nih.gov/39884388/,2026-12-27
 p36,Danish National Biobank (Danmarks Nationale Biobank),DNB,no,,,,,https://link.springer.com/content/pdf/10.1038/mp.2017.196.pdf,2026-12-27
 p38,Airwave Health Monitoring Study,AHMS,no,19.2 to 65.2,"metabolomics, epigenomics",2238,,https://pmc.ncbi.nlm.nih.gov/articles/PMC7294785,2026-12-27
-p42,Rhineland Study (Rheinland Studie),,yes,30 to 95,epigenomics,4194,Recruits from age 30,https://pmc.ncbi.nlm.nih.gov/articles/PMC10400487,2026-12-27
-p52,Kailuan Study,,not stated,,,,The papers read do not give the age range of the people with omics,https://journal.hep.com.cn/cardiac/EN/10.1097/re9.0000000000000021,2026-12-27
-p53,Taizhou Longitudinal Study,TZL,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162,2026-12-27
+p42,Rhineland Study (Rheinland Studie),,yes,30 to 95,epigenomics,4194,Recruitment from age 30,https://pmc.ncbi.nlm.nih.gov/articles/PMC10400487,2026-12-27
+p52,Kailuan Study,,not stated,,,,Age range of participants with omics not stated,https://journal.hep.com.cn/cardiac/EN/10.1097/re9.0000000000000021,2026-12-27
+p53,Taizhou Longitudinal Study,TZL,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162,2026-12-27
 p54,China Multi-Ethnic Cohort,CMEC,no,,,,,https://pmc.ncbi.nlm.nih.gov/articles/PMC8271196,2026-12-27
 p58,Framingham Heart Study,FHS,yes,24 to 92,epigenomics,3823,,https://pmc.ncbi.nlm.nih.gov/articles/PMC10637803/,2026-12-27
 p59,Jackson Heart Study,JHS,yes,22 to 93,epigenomics,1538,,https://pmc.ncbi.nlm.nih.gov/articles/PMC6738410,2026-12-27
-p87,Stanford 1000 Immunomes Project,1KIP,no,,,,8 to 96 applies to a panel of about 50 cytokines; ages for the RNA data are not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC8654267/,2026-12-27
-p89,Ageing BIOmarker Study in Singaporeans,ABIOS,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC12181143/,2026-12-27
-p90,"Biomarkers of Healthy Aging, Resilience, Adversity, and Transitions",BHARAT,planned,,,,Recruits healthy adults from 18 to over 100 in five age bands; no omics published yet,https://www.longevity.iisc.ac.in/the-bharat-study,2026-12-27
-p96,Berlin Aging Study II,BASE-II,no,,,,"Two age groups, 27 to 37 and 60 to 85, with nobody between",https://medrxiv.org/content/10.1101/2024.06.22.24309293v1.full.txt,2026-12-27
-p101,Baltimore Longitudinal Study of Aging,BLSA,yes,22 to 97,metabolomics,162,A subset screened as healthy,https://pmc.ncbi.nlm.nih.gov/articles/PMC10776121,2026-12-27
-indigen,IndiGen programme (IndiGenomes resource),IndiGen,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC7778947/,2026-12-27
-believe,BangladEsh Longitudinal Investigation of Emerging Vascular and nonvascular Events,BELIEVE,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC11784369,2026-12-27
-carrs,Center for cArdiometabolic Risk Reduction in South Asia cohort (with its Precision-CARRS phase),CARRS,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC9543742/,2026-12-27
-jirel,"Jirel population genetic and health studies (Jiri), including the Jiri Eye Study",,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC3968259/,2026-12-27
-tsimane,Tsimane Health and Life History Project,THLHP,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC7391733,2026-12-27
-tcgs,Tehran Cardiometabolic Genetic Study (with the Tehran Lipid and Glucose Study),TCGS / TLGS,yes,1 to 93,genomics,1618,Families chosen for high blood pressure,https://pmc.ncbi.nlm.nih.gov/articles/PMC8175429/,2026-12-27
-uganda-gpc,Uganda General Population Cohort and Uganda Genome Resource,GPC / UGR,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC9646479,2026-12-27
+p87,Stanford 1000 Immunomes Project,1KIP,no,,,,Ages 8 to 96: panel of about 50 cytokines. RNA data: ages not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC8654267/,2026-12-27
+p89,Ageing BIOmarker Study in Singaporeans,ABIOS,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC12181143/,2026-12-27
+p90,"Biomarkers of Healthy Aging, Resilience, Adversity, and Transitions",BHARAT,planned,,,,"Recruitment of healthy adults, 18 to over 100, five age bands; omics not published",https://www.longevity.iisc.ac.in/the-bharat-study,2026-12-27
+p96,Berlin Aging Study II,BASE-II,no,,,,Two age groups: 27 to 37 and 60 to 85,https://medrxiv.org/content/10.1101/2024.06.22.24309293v1.full.txt,2026-12-27
+p101,Baltimore Longitudinal Study of Aging,BLSA,yes,22 to 97,metabolomics,162,Subset screened as healthy,https://pmc.ncbi.nlm.nih.gov/articles/PMC10776121,2026-12-27
+indigen,IndiGen programme (IndiGenomes resource),IndiGen,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC7778947/,2026-12-27
+believe,BangladEsh Longitudinal Investigation of Emerging Vascular and nonvascular Events,BELIEVE,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC11784369,2026-12-27
+carrs,Center for cArdiometabolic Risk Reduction in South Asia cohort (with its Precision-CARRS phase),CARRS,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC9543742/,2026-12-27
+jirel,"Jirel population genetic and health studies (Jiri), including the Jiri Eye Study",,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC3968259/,2026-12-27
+tsimane,Tsimane Health and Life History Project,THLHP,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC7391733,2026-12-27
+tcgs,Tehran Cardiometabolic Genetic Study (with the Tehran Lipid and Glucose Study),TCGS / TLGS,yes,1 to 93,genomics,1618,Families selected for high blood pressure,https://pmc.ncbi.nlm.nih.gov/articles/PMC8175429/,2026-12-27
+uganda-gpc,Uganda General Population Cohort and Uganda Genome Resource,GPC / UGR,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC9646479,2026-12-27
 300tz,Tanzanian functional genomics cohort (300-Tanzania-FG),300TZFG,no,18 to 65,"genomics, transcriptomics, metabolomics",323,,https://pmc.ncbi.nlm.nih.gov/articles/PMC8948159/,2026-12-27
-turkana,Turkana Health and Genomics Project,THGP,not stated,,,,The papers read do not give the age range of the people with omics,https://www.medrxiv.org/content/10.1101/2025.06.06.25329160.full.pdf,2026-12-27
-keneba,Keneba Biobank and Kiang West Longitudinal Population Study,KWLPS,yes,1 to 87,genomics,1316,Includes children; healthy people only,https://pmc.ncbi.nlm.nih.gov/articles/PMC8044158,2026-12-27
+turkana,Turkana Health and Genomics Project,THGP,not stated,,,,Age range of participants with omics not stated,https://www.medrxiv.org/content/10.1101/2025.06.06.25329160.full.pdf,2026-12-27
+keneba,Keneba Biobank and Kiang West Longitudinal Population Study,KWLPS,yes,1 to 87,genomics,1316,"Healthy participants, children included",https://pmc.ncbi.nlm.nih.gov/articles/PMC8044158,2026-12-27
 baependi,Baependi Heart Study,BHS,yes,18 to 90,metabolomics,939,,https://discovery-pp.ucl.ac.uk/10077421/19/Tillin%20The%20Consortium%20of%20Metabolomics%20Studies%20copy%20edited.pdf,2026-12-27
-hwcs-mx,Health Workers Cohort Study,HWCS,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC8472083,2026-12-27
-peru-genome,Peruvian Genome Project,PGP,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC12325035/,2026-12-27
-kfs,Kibbutzim Family Study,KFS,not stated,,,,The papers read do not give the age range of the people with omics,https://www.biorxiv.org/content/10.1101/239509v1.full-text,2026-12-27
+hwcs-mx,Health Workers Cohort Study,HWCS,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC8472083,2026-12-27
+peru-genome,Peruvian Genome Project,PGP,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC12325035/,2026-12-27
+kfs,Kibbutzim Family Study,KFS,not stated,,,,Age range of participants with omics not stated,https://www.biorxiv.org/content/10.1101/239509v1.full-text,2026-12-27
 uaehfs,UAE Healthy Future Study,UAEHFS,no,,,,,https://pmc.ncbi.nlm.nih.gov/articles/PMC5755402/,2026-12-27
-inchianti,Invecchiare in Chianti (Aging in the Chianti Area) study,InCHIANTI,yes,21 to 98,proteomics,997,80% are 60 or older,https://pmc.ncbi.nlm.nih.gov/articles/PMC7723412/,2026-12-27
-leiden-longevity-study,Leiden Longevity Study,LLS,no,30.2 to 103.4,"proteomics, metabolomics",3134,Youngest is 30.2,https://pmc.ncbi.nlm.nih.gov/articles/PMC13788691,2026-12-27
-sardinia,SardiNIA / ProgeNIA project,SardiNIA,yes,14 to 102,genomics,6148,Includes teenagers,https://pmc.ncbi.nlm.nih.gov/articles/PMC5541764,2026-12-27
+inchianti,Invecchiare in Chianti (Aging in the Chianti Area) study,InCHIANTI,yes,21 to 98,proteomics,997,80% aged 60 or older,https://pmc.ncbi.nlm.nih.gov/articles/PMC7723412/,2026-12-27
+leiden-longevity-study,Leiden Longevity Study,LLS,no,30.2 to 103.4,"proteomics, metabolomics",3134,Minimum age 30.2,https://pmc.ncbi.nlm.nih.gov/articles/PMC13788691,2026-12-27
+sardinia,SardiNIA / ProgeNIA project,SardiNIA,yes,14 to 102,genomics,6148,Adolescents included,https://pmc.ncbi.nlm.nih.gov/articles/PMC5541764,2026-12-27
 betula,Betula prospective cohort study,Betula,no,35 to 80,genomics,1737,,https://pmc.ncbi.nlm.nih.gov/articles/PMC12883303,2026-12-27
-long-life-family-study,Long Life Family Study,LLFS,yes,18 to 107,transcriptomics,2167,Families chosen for long life,https://pmc.ncbi.nlm.nih.gov/articles/PMC13638853,2026-12-27
+long-life-family-study,Long Life Family Study,LLFS,yes,18 to 107,transcriptomics,2167,Families selected for longevity,https://pmc.ncbi.nlm.nih.gov/articles/PMC13638853,2026-12-27
 necs,New England Centenarian Study,NECS,no,45 to 114,proteomics,224,,https://pmc.ncbi.nlm.nih.gov/articles/PMC7884029/,2026-12-27
 ilo,Integrative Longevity Omics study,ILO,no,60 to 108,transcriptomics,419,,https://pmc.ncbi.nlm.nih.gov/articles/PMC13638853,2026-12-27
-midus,Midlife in the United States,MIDUS,no,,,,"No single omics layer covers both ends: RNA-seq 26 to 78, metabolomics 35 to 86",https://midus.wisc.edu/findings/pdfs/2918.pdf,2026-12-27
+midus,Midlife in the United States,MIDUS,no,,,,"RNA-seq 26 to 78, metabolomics 35 to 86",https://midus.wisc.edu/findings/pdfs/2918.pdf,2026-12-27
 hfgp-500fg,500 Functional Genomics cohort (Human Functional Genomics Project),500FG / HFGP,no,18 to 75,"metabolomics, genomics",534,,https://pmc.ncbi.nlm.nih.gov/articles/PMC8259168,2026-12-27
 300bcg,300BCG cohort (Human Functional Genomics Project),300BCG,no,18 to 75,"microbiome, metabolomics, genomics, epigenomics",321,,https://pmc.ncbi.nlm.nih.gov/articles/PMC8456614,2026-12-27
-hpop,Human Personal Omics Profiling,hPOP,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC13317443/,2026-12-27
-sound-life,Sound Life Project (Human Immune Health Atlas),Sound Life,yes,25 to 90,"transcriptomics, proteomics",330,All screened as healthy; nobody aged 36 to 39,https://pmc.ncbi.nlm.nih.gov/articles/PMC12711581,2026-12-27
-interval,INTERVAL,INTERVAL,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/10323211,2026-12-27
-fgfp,Flemish Gut Flora Project,FGFP,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC13245062,2026-12-27
-ship,Study of Health in Pomerania,SHIP,yes,21 to 81,transcriptomics,991,Oldest is 81,https://www.oncotarget.com/article/12098/text,2026-12-27
-chris,Cooperative Health Research in South Tyrol,CHRIS,not stated,,,,The papers read do not give the age range of the people with omics,https://iris.unitn.it/retrieve/301ae5e6-d683-4f0a-9d2d-d9b3835cc37d/2025_lundin_melotti_barin_chris_profile_ijepi.pdf,2026-12-27
+hpop,Human Personal Omics Profiling,hPOP,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC13317443/,2026-12-27
+sound-life,Sound Life Project (Human Immune Health Atlas),Sound Life,yes,25 to 90,"transcriptomics, proteomics",330,All screened as healthy; no participants aged 36 to 39,https://pmc.ncbi.nlm.nih.gov/articles/PMC12711581,2026-12-27
+interval,INTERVAL,INTERVAL,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/10323211,2026-12-27
+fgfp,Flemish Gut Flora Project,FGFP,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC13245062,2026-12-27
+ship,Study of Health in Pomerania,SHIP,yes,21 to 81,transcriptomics,991,Maximum age 81,https://www.oncotarget.com/article/12098/text,2026-12-27
+chris,Cooperative Health Research in South Tyrol,CHRIS,not stated,,,,Age range of participants with omics not stated,https://iris.unitn.it/retrieve/301ae5e6-d683-4f0a-9d2d-d9b3835cc37d/2025_lundin_melotti_barin_chris_profile_ijepi.pdf,2026-12-27
 life-adult,LIFE-Adult-Study,LIFE-Adult,no,18 to 79,"metabolomics, genomics, transcriptomics, proteomics",9622,,https://pmc.ncbi.nlm.nih.gov/articles/PMC9908058,2026-12-27
 finrisk,National FINRISK Study,FINRISK,no,25 to 74,"metabolomics, microbiome",7256,,https://pmc.ncbi.nlm.nih.gov/articles/PMC4351161/,2026-12-27
-health-2000,Health 2000 Survey,Health 2000,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC10410014,2026-12-27
+health-2000,Health 2000 Survey,Health 2000,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC10410014,2026-12-27
 ukhls,Understanding Society: UK Household Longitudinal Study,UKHLS,yes,16 to 97,epigenomics,3492,,https://pmc.ncbi.nlm.nih.gov/articles/PMC10682041,2026-12-27
 cgps,Copenhagen General Population Study,CGPS,yes,20 to 100,metabolomics,25656,,https://pmc.ncbi.nlm.nih.gov/articles/PMC7615473/,2026-12-27
 ntr,Netherlands Twin Register,NTR,no,17 to 79,"epigenomics, metabolomics",2603,,https://pmc.ncbi.nlm.nih.gov/articles/PMC4820961,2026-12-27
-viking-genes,"Viking Genes (ORCADES, Viking Health Study Shetland)",Viking Genes,yes,19 to 91,proteomics,200,Shetland volunteers only,https://pmc.ncbi.nlm.nih.gov/articles/PMC12397405/,2026-12-27
-tromso,Tromso Study,Tromso,not stated,,,,The papers read do not give the age range of the people with omics,https://pubmed.ncbi.nlm.nih.gov/41652412/,2026-12-27
-our-future-health,Our Future Health,OFH,not stated,,,,The papers read do not give the age range of the people with omics,https://ourfuturehealth.gitbook.io/our-future-health/data/characteristics-of-our-future-health-participants,2026-12-27
-genes-and-health,Genes & Health (East London Genes & Health),G&H / ELGH,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC13202451/,2026-12-27
-healthy-nevada,Healthy Nevada Project,HNP,yes,18 to 89+,genomics,21866,Oldest given as 89 or over,https://pmc.ncbi.nlm.nih.gov/articles/PMC6987107,2026-12-27
-chinamap,China Metabolic Analytics Project,ChinaMAP,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC7609296/,2026-12-27
-korea-genome-project,"Korean Genome Project (Korea1K, Korea4K)",KGP,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC7900555,2026-12-27
-iwaki,Iwaki Health Promotion Project,,yes,20s to 80+,microbiome,896,"From counts by age band: 46 people in their twenties, 22 aged 80 or over",https://pmc.ncbi.nlm.nih.gov/articles/PMC9965710,2026-12-27
-vn1k,"VN1K, the 1000 Vietnamese Genomes Project",VN1K,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC13392358/,2026-12-27
+viking-genes,"Viking Genes (ORCADES, Viking Health Study Shetland)",Viking Genes,yes,19 to 91,proteomics,200,Shetland participants,https://pmc.ncbi.nlm.nih.gov/articles/PMC12397405/,2026-12-27
+tromso,Tromso Study,Tromso,not stated,,,,Age range of participants with omics not stated,https://pubmed.ncbi.nlm.nih.gov/41652412/,2026-12-27
+our-future-health,Our Future Health,OFH,not stated,,,,Age range of participants with omics not stated,https://ourfuturehealth.gitbook.io/our-future-health/data/characteristics-of-our-future-health-participants,2026-12-27
+genes-and-health,Genes & Health (East London Genes & Health),G&H / ELGH,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC13202451/,2026-12-27
+healthy-nevada,Healthy Nevada Project,HNP,yes,18 to 89+,genomics,21866,Maximum age reported as 89 or over,https://pmc.ncbi.nlm.nih.gov/articles/PMC6987107,2026-12-27
+chinamap,China Metabolic Analytics Project,ChinaMAP,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC7609296/,2026-12-27
+korea-genome-project,"Korean Genome Project (Korea1K, Korea4K)",KGP,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC7900555,2026-12-27
+iwaki,Iwaki Health Promotion Project,,yes,20s to 80+,microbiome,896,"By age band: 46 aged 20 to 29, 22 aged 80 or over",https://pmc.ncbi.nlm.nih.gov/articles/PMC9965710,2026-12-27
+vn1k,"VN1K, the 1000 Vietnamese Genomes Project",VN1K,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC13392358/,2026-12-27
 aida,Asian Immune Diversity Atlas,AIDA,no,19 to 77,transcriptomics,619,,https://www.biorxiv.org/content/10.1101/2024.06.30.601119.full.pdf,2026-12-27
-busselton,Busselton Health Study,BHS,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC11246009,2026-12-27
-ausdiab,"Australian Diabetes, Obesity and Lifestyle Study",AusDiab,yes,25 to 95,metabolomics,10339,Recruits from age 25,https://pmc.ncbi.nlm.nih.gov/articles/PMC7544135/,2026-12-27
-kcps2,Korean Cancer Prevention Study-II Biobank,KCPS-II,likely,20 to 85,genomics,156701,20 to 85 may be the recruitment window; no count of people aged 80 or over,https://pmc.ncbi.nlm.nih.gov/articles/PMC12673288/,2026-12-27
+busselton,Busselton Health Study,BHS,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC11246009,2026-12-27
+ausdiab,"Australian Diabetes, Obesity and Lifestyle Study",AusDiab,yes,25 to 95,metabolomics,10339,Recruitment from age 25,https://pmc.ncbi.nlm.nih.gov/articles/PMC7544135/,2026-12-27
+kcps2,Korean Cancer Prevention Study-II Biobank,KCPS-II,likely,20 to 85,genomics,156701,20 to 85 may be the recruitment window; n aged 80 or over not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC12673288/,2026-12-27
 chns,China Health and Nutrition Survey,CHNS,no,18 to 80,microbiome,2164,,https://pmc.ncbi.nlm.nih.gov/articles/PMC7678355/,2026-12-27
-cntr,Chinese National Twin Registry,CNTR,yes,19 to 82,epigenomics,954,"Oldest is 82, and few are 25 or younger",https://pmc.ncbi.nlm.nih.gov/articles/PMC11234599,2026-12-27
-healthy-twin-korea,"Healthy Twin Study, Korea",HT,not stated,,,,The papers read do not give the age range of the people with omics,https://doi.org/10.1017/thg.2012.130,2026-12-27
-egat,Electricity Generating Authority of Thailand study,EGAT,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC11163017/,2026-12-27
-flemengho,"Flemish Study on Environment, Genes and Health Outcomes",FLEMENGHO,yes,16 to 82,proteomics,778,Oldest is 82,https://pmc.ncbi.nlm.nih.gov/articles/PMC8566278,2026-12-27
-hortega,Hortega Study,Hortega,not stated,,,,The papers read do not give the age range of the people with omics,https://pmc.ncbi.nlm.nih.gov/articles/PMC9048061/,2026-12-27
+cntr,Chinese National Twin Registry,CNTR,yes,19 to 82,epigenomics,954,Maximum age 82; few aged 25 or younger,https://pmc.ncbi.nlm.nih.gov/articles/PMC11234599,2026-12-27
+healthy-twin-korea,"Healthy Twin Study, Korea",HT,not stated,,,,Age range of participants with omics not stated,https://doi.org/10.1017/thg.2012.130,2026-12-27
+egat,Electricity Generating Authority of Thailand study,EGAT,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC11163017/,2026-12-27
+flemengho,"Flemish Study on Environment, Genes and Health Outcomes",FLEMENGHO,yes,16 to 82,proteomics,778,Maximum age 82,https://pmc.ncbi.nlm.nih.gov/articles/PMC8566278,2026-12-27
+hortega,Hortega Study,Hortega,not stated,,,,Age range of participants with omics not stated,https://pmc.ncbi.nlm.nih.gov/articles/PMC9048061/,2026-12-27

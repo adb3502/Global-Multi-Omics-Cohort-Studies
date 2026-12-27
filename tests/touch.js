@@ -10,11 +10,11 @@ async function open(f, page, size = [O.w, O.h]) {
   h = h.replace(css[0], '<style>' + await text(css[1]) + '::-webkit-scrollbar{display:none}</style>'); const code = await Promise.all(js.map(m => text(m[1]))); js.forEach(m => h = h.replace(m[0], ''));
   const d = f.contentDocument; d.open(); d.write(h.replace('<head>', `<head><base href="${root}">`)); d.close();
   const w = f.contentWindow; Object.defineProperty(w.navigator, 'maxTouchPoints', { value: 5 }); const mm = w.matchMedia.bind(w); w.matchMedia = x => x.includes('pointer:coarse') ? { matches: true } : x.includes('reduced-motion') ? still : mm(x);
-  code.forEach(c => { const s = d.createElement('script'); s.textContent = c; d.body.append(s); }); for (let i = 0; i < 100 && !w.cohortMap; i++) await wait(100); await wait(600); return [w, d];
+  code.forEach(c => { const s = d.createElement('script'); s.textContent = c; d.body.append(s); }); for (let i = 0; i < 100 && !w.studyMap; i++) await wait(100); await wait(600); return [w, d];
 }
 async function strip() {
   still.matches = true; out.remove(); const pick = (d, id, v) => { const e = d.getElementById(id); e.value = v; e.onchange({ target: e }); }, show = (d, m) => d.querySelector(`[data-show=${m}]`).click();
-  const views = [['index.html', () => {}], ['index.html', d => { show(d, 'rate'); pick(d, 'num', 'eq2'); }], ['index.html', d => { pick(d, 'num', 'ge2'); d.querySelectorAll('[data-layer]')[3].click(); d.querySelectorAll('[data-layer]')[4].click(); d.getElementById('filt').click(); }], ['index.html', d => { pick(d, 'place', 'c:India'); d.querySelector('tr[data-id="p90"]').click(); }], ['index.html', d => { show(d, 'cohorts'); d.querySelector('[data-tab=charts]').click(); }], ['india.html', d => show(d, 'cohorts')]].slice(...(q.get('strip') || '0,4').split(',').map(Number));
+  const views = [['index.html', () => {}], ['index.html', d => { show(d, 'rate'); pick(d, 'design', 'cross_sectional'); }], ['index.html', d => { pick(d, 'num', 'ge2'); d.querySelectorAll('[data-layer]')[3].click(); d.querySelectorAll('[data-layer]')[4].click(); d.getElementById('filt').click(); }], ['index.html', d => { pick(d, 'place', 'c:India'); d.querySelector('tr[data-id="p90"]').click(); }], ['index.html', d => { show(d, 'studies'); d.querySelector('[data-tab=charts]').click(); }], ['india.html', d => show(d, 'studies')]].slice(...(q.get('strip') || '0,4').split(',').map(Number));
   for (const [i, [page, go]] of views.entries()) { const f = i ? document.body.appendChild(document.createElement('iframe')) : first, [, d] = await open(f, page); go(d); }
 }
 (async () => {
@@ -22,7 +22,7 @@ async function strip() {
 })().catch(e => say('ERROR ' + e.stack));
 
 async function run(w, d) {
-  const M = w.cohortMap, cv = d.getElementById('map'), $ = id => d.getElementById(id), box = () => cv.getBoundingClientRect(), rest = async () => { await wait(still.matches ? 0 : 60); for (let i = 0; i < 60 && !M.still(); i++) await wait(50); };
+  const M = w.studyMap, cv = d.getElementById('map'), $ = id => d.getElementById(id), box = () => cv.getBoundingClientRect(), rest = async () => { await wait(still.matches ? 0 : 60); for (let i = 0; i < 60 && !M.still(); i++) await wait(50); };
   const touch = (type, pts, all = pts) => { const b = box(), t = pts.map(([x, y], i) => new w.Touch({ identifier: i, target: cv, clientX: b.left + x, clientY: b.top + y })); cv.dispatchEvent(new w.TouchEvent(type, { bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : t, targetTouches: type === 'touchend' ? [] : t, changedTouches: t })); };
   const move = async (from, to, steps = 12) => { touch('touchstart', from); for (let i = 1; i <= steps; i++) { touch('touchmove', from.map((p, k) => p.map((v, j) => v + (to[k][j] - v) * i / steps))); await wait(8); } touch('touchend', to); await rest(); };
   const tap = async (x, y) => { touch('touchstart', [[x, y]]); touch('touchend', [[x, y]]); const b = box(); cv.dispatchEvent(new w.PointerEvent('click', { bubbles: true, cancelable: true, clientX: b.left + x, clientY: b.top + y, pointerType: 'touch' })); await rest(); };
@@ -36,7 +36,7 @@ async function run(w, d) {
   ok('a button back to the full view shows', !$('reset').hidden); $('reset').click(); await rest(); ok('one tap returns to the full view', Math.abs(M.view().k - M.top()) < 1e-6);
   await move([[W / 2 - 80, H / 2], [W / 2 + 80, H / 2]], [[W / 2 - 30, H / 2], [W / 2 + 30, H / 2]]); ok('pinching in at the full view springs back', Math.abs(M.view().k - M.top()) < 1e-6);
   $('in').click(); await rest(); ok('+ doubles', Math.abs(M.view().k / M.top() - 2) < .02); $('out').click(); await rest(); ok('\u2212 goes back', Math.abs(M.view().k - M.top()) < 1e-6);
-  // Every cohort: how many taps from the full view to its record?
+  // Every study: how many taps from the full view to its record?
   still.matches = true; // no animation from here on, for speed
   const all = M.dots(), taps = [], wrong = []; for (const c of all) {
     await world(); let k = 0, open = false; while (k < 6 && !open) { const p = M.dots().find(x => x.id === c.id); if (!p || p.x < 0 || p.x > W || p.y < 0 || p.y > H) break; await tap(p.x, p.y); k++; open = !$('card').hidden; }

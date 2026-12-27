@@ -1,4 +1,4 @@
-// Drives both pages the way a reader would and checks that every n equals the rows it gives.
+// Drives both pages and checks that every n equals the rows it gives.
 // Needs jsdom (npm install jsdom). Run from the repository root: node tests/page.test.js
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..') + '/', { JSDOM } = require('jsdom');
 const wait = ms => new Promise(r => setTimeout(r, ms)), read = f => fs.readFileSync(root + f, 'utf8');
@@ -19,7 +19,7 @@ const n = t => +(t.match(/n=([\d,]+)/)?.[1].replace(/,/g, '') ?? NaN);
     const change = (id, v) => { $(id).value = v; $(id).dispatchEvent(new w.Event('change')); }, clear = () => $('clear2').click();
     ok(page + ' start', rows().length, page === 'index.html' ? 226 : 10); const table = () => new Map(all('#rows tr[data-id]').map(r => [r.dataset.id, r.querySelectorAll('i.y').length]));
     async function every(name) { // each option of each control, on top of whatever is set
-      for (const id of ['place', 'num', 'min', 'type', 'access']) { const was = $(id).value; for (const v of [...$(id).options].map(o => o.value)) { const say = n([...$(id).options].find(o => o.value === v).textContent); change(id, v); ok(`${page} ${name} ${id}=${v}`, rows().length, say); ok(`${page} ${name} ${id}=${v} heading`, head(), say); if (id === 'num' && v !== 'any') for (const [r, k] of table()) ok(`${page} ${name} ${v} ${r} layers shown`, v[0] === 'g' ? k >= +v[2] : k === +v[2], true); } change(id, was); }
+      for (const id of ['place', 'design', 'num', 'min', 'type', 'access']) { const was = $(id).value; for (const v of [...$(id).options].map(o => o.value)) { const say = n([...$(id).options].find(o => o.value === v).textContent); change(id, v); ok(`${page} ${name} ${id}=${v}`, rows().length, say); ok(`${page} ${name} ${id}=${v} heading`, head(), say); if (id === 'num' && v !== 'any') for (const [r, k] of table()) ok(`${page} ${name} ${v} ${r} layers shown`, v[0] === 'g' ? k >= +v[2] : k === +v[2], true); } change(id, was); }
       for (const b of all('[data-layer]')) { const say = n(b.textContent), on = b.getAttribute('aria-pressed') === 'true'; if (!on) { b.click(); ok(`${page} ${name} layer ${b.dataset.layer}`, rows().length, say); b.click(); } else ok(`${page} ${name} layer ${b.dataset.layer} on`, rows().length, say); }
       const mode = all('[data-mode]').find(b => b.getAttribute('aria-pressed') === 'true'); for (const b of all('[data-mode]')) { if (!/n=/.test(b.textContent)) continue; const say = n(b.textContent); b.click(); ok(`${page} ${name} ${b.dataset.mode}`, rows().length, say); } mode.click();
     }
@@ -27,12 +27,13 @@ const n = t => +(t.match(/n=([\d,]+)/)?.[1].replace(/,/g, '') ?? NaN);
     const layer = k => all('[data-layer]')[k].click(), mode = m => all('[data-mode]').find(b => b.dataset.mode === m).click();
     layer(0); layer(3); await every('genomics and proteomics'); for (const r of [...rows(), ...rest()]) ok('has both ' + r, layers(r).includes('genomics') && layers(r).includes('proteomics'), true);
     mode('any'); await every('genomics or proteomics'); clear(); change('num', 'ge2'); await every('two or more'); for (const r of [...rows(), ...rest()]) ok('two or more ' + r, layers(r).length >= 2, true);
-    change('access', 'open'); await every('two or more, open'); clear(); change('min', '100'); change('num', 'ge2'); if (page === 'index.html') ok('two or more, n of 100', rows().length, 172); await every('two or more, n of 100'); clear();
+    change('access', 'open'); await every('two or more, open'); clear(); change('design', 'cross_sectional'); await every('cross-sectional'); for (const r of [...rows(), ...rest()]) if (data.has(r)) ok('cross-sectional ' + r, data.get(r).design.includes('cross_sectional'), true); clear(); change('min', '100'); change('num', 'ge2'); if (page === 'index.html') ok('two or more, n of 100', rows().length, 172); await every('two or more, n of 100'); clear();
     if (page === 'index.html') { change('place', 'r:Europe'); layer(4); await every('Europe, metabolomics'); clear(); change('place', 'c:India'); ok('India rows', rows().length, 10); await every('India'); clear(); }
     $('q').value = page === 'index.html' ? 'biobank' : 'aging'; $('q').onkeydown({ key: 'Enter' }); await every('search'); clear();
     // The figures: a bar or a cell gives the rows it says, and the country table adds up.
     all('[data-tab]').find(b => b.dataset.tab === 'charts').click(); const say = b => +b.getAttribute('aria-label').match(/n=(\d+)/)[1];
     for (let i = 0; i < 6; i++) { const b = all('#f1 button')[i], s = say(b); b.click(); ok(`${page} bar ${i + 1}`, rows().length, s); all('#f1 button')[i].click(); }
+    for (let i = 0; i < 6; i++) { const b = all('#f5 button')[i], s = say(b); b.click(); ok(`${page} design bar ${i + 1}`, rows().length, s); all('#f5 button')[i].click(); }
     for (let i = 0; i < 21; i++) { const b = all('#f2 td button')[i], s = say(b); b.click(); ok(`${page} cell ${i}`, rows().length, s); clear(); }
     const c = all('#f4 tbody tr').map(r => [r.cells[0].textContent, +r.cells[1].textContent.replace(/,/g, '')]); for (const [name, k] of c) { change('place', (page === 'index.html' ? 'c:' : 's:') + name); ok(`${page} table ${name}`, rows().length, k); } clear();
     for (const r of table()) if (data.has(r[0])) ok('marks ' + r[0], r[1], layers(r[0]).length);

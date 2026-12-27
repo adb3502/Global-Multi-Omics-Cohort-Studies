@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Omics cohorts in healthy populations</title>
-<meta name="claude:search" content="A searchable table and world map of cohorts that have published omics data on healthy or population-based participants. Filter by country, number of omics layers, which layers, layer size and data access. Countries can be shaded by cohorts, people measured, people per million or layers.">
+<title>Omics studies of healthy populations</title>
+<meta name="description" content="Table and world map of studies with published omics data on healthy or population-based participants, by country, study design, omics layer, sample size and data access.">
 <link rel="preload" href="assets/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Anek Latin";font-weight:100 800;src:url(assets/anek-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF;font-display:swap}
@@ -11,57 +11,67 @@
 <body data-page="world">
 <main>
 <header id="head"><nav aria-label="Pages"><a href="index.html" aria-current="page">World</a><a href="india.html">India</a><a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies" target="_blank" rel="noopener">GitHub</a></nav>
-<h1>Omics cohorts in healthy populations</h1></header>
-<div id="bar"><div class="search"><label for="q" class="hush">Cohort, city or country</label><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cohort, city or country"><ul id="hits" hidden></ul></div>
+<h1>Omics studies of healthy populations</h1></header>
+<div id="bar"><div class="search"><label for="q" class="hush">Study, city or country</label><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Study, city or country"><ul id="hits" hidden></ul></div>
 <button type="button" id="filt" aria-expanded="false" aria-controls="filters">Filters</button>
 <div id="filters">
 <label for="place">Region or country<select id="place"></select></label>
+<label for="design">Study design<select id="design"></select></label>
 <label for="num">Number of omics layers<select id="num"></select></label>
-<fieldset><legend>Omics layers</legend><div class="seg" id="mode"><button type="button" data-mode="all">All of</button><button type="button" data-mode="any">Any of</button></div><div class="layers" id="layers"></div></fieldset>
+<fieldset><legend>Omics layers</legend><div class="seg" id="mode"><button type="button" data-mode="all">All selected</button><button type="button" data-mode="any">Any selected</button></div><div class="layers" id="layers"></div></fieldset>
 <label for="min">Minimum n per layer<select id="min"></select></label>
-<label for="type">Cohort type<select id="type"></select></label>
+<label for="type">Aging<select id="type"></select></label>
 <label for="access">Omics data access<select id="access"></select></label>
 <div class="end"><button type="button" id="clear2">Clear</button><button type="button" id="done">Show</button></div></div></div>
 <section id="stage" aria-label="Map">
-<div class="seg" id="modes" role="group" aria-label="Map shows"><button type="button" data-show="dots">Sites</button><button type="button" data-show="cohorts">Cohorts</button><button type="button" data-show="people">People</button><button type="button" data-show="rate">Per million</button><button type="button" data-show="layers">Layers</button></div>
-<div id="mapbox"><canvas id="map" role="img" aria-label="Map of the cohorts. The table has the same cohorts."></canvas><p id="here" hidden></p><div id="tip" hidden></div>
+<div class="seg" id="modes" role="group" aria-label="Map shows"><button type="button" data-show="dots">Sites</button><button type="button" data-show="studies">Studies</button><button type="button" data-show="people">People</button><button type="button" data-show="rate">Per million</button><button type="button" data-show="layers">Layers</button></div>
+<div id="mapbox"><canvas id="map" role="img" aria-label="Map of study sites"></canvas><p id="here" hidden></p><div id="tip" hidden></div>
 <div id="zoom"><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button><button id="big" type="button" aria-label="Larger map" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 2h5v5M7 16H2v-5M16 2l-6 6M2 16l6-6"/></svg></button></div>
 <button id="reset" type="button" hidden>World</button></div>
 <div id="key"></div></section>
-<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="list" aria-selected="true">Cohorts</button><button type="button" role="tab" data-tab="charts" aria-selected="false">Charts</button><button type="button" role="tab" data-tab="about" aria-selected="false">Methods</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="list" aria-selected="true">Studies</button><button type="button" role="tab" data-tab="charts" aria-selected="false">Charts</button><button type="button" role="tab" data-tab="about" aria-selected="false">Methods</button></div>
 <div id="panel">
 <p id="count" aria-live="polite">Loading</p>
-<section id="list"><table class="cohorts"><thead><tr><th data-sort="name" rowspan="2"><button type="button">Cohort</button></th><th class="n" data-sort="people" rowspan="2"><button type="button">Enrolled</button></th><th class="l" data-sort="layers" colspan="6"><button type="button">Layers</button></th></tr><tr class="abbr"><th><abbr title="Genomics">G</abbr></th><th><abbr title="Epigenomics">E</abbr></th><th><abbr title="Transcriptomics">T</abbr></th><th><abbr title="Proteomics">P</abbr></th><th><abbr title="Metabolomics">M</abbr></th><th><abbr title="Microbiome">B</abbr></th></tr></thead><tbody id="rows"></tbody></table>
+<section id="list"><table class="studies"><thead><tr><th data-sort="name" rowspan="2"><button type="button">Study</button></th><th class="n" data-sort="people" rowspan="2"><button type="button">Enrolled</button></th><th class="l" data-sort="layers" colspan="6"><button type="button">Layers</button></th></tr><tr class="abbr"><th><abbr title="Genomics">G</abbr></th><th><abbr title="Epigenomics">E</abbr></th><th><abbr title="Transcriptomics">T</abbr></th><th><abbr title="Proteomics">P</abbr></th><th><abbr title="Metabolomics">M</abbr></th><th><abbr title="Microbiome">B</abbr></th></tr></thead><tbody id="rows"></tbody></table>
 <p><button id="more" type="button" hidden></button></p>
-<table class="cohorts" id="other" hidden><thead><tr><th colspan="8"><span id="othern"></span></th></tr></thead><tbody id="rest"></tbody></table>
-<p class="small abbrkey"><i class="y"></i> published <i class="p"></i> planned <i class="s"></i> below minimum n. G genomics, E epigenomics, T transcriptomics, P proteomics, M metabolomics, B microbiome.</p></section>
+<table class="studies" id="other" hidden><thead><tr><th colspan="8"><span id="othern"></span></th></tr></thead><tbody id="rest"></tbody></table>
+<p class="small abbrkey"><i class="y"></i> published <i class="p"></i> planned <i class="s"></i> below minimum n<br>G genomics, E epigenomics, T transcriptomics, P proteomics, M metabolomics, B microbiome</p></section>
 <section id="charts" hidden>
-<figure><figcaption><b>Published layers per cohort</b><span id="f1n"></span></figcaption><div id="f1" class="bars"></div></figure>
-<figure><figcaption><b>Cohorts with both layers</b><span id="f2n"></span></figcaption><table id="f2" class="grid"></table></figure>
+<figure><figcaption><b>Study design</b><span id="f5n"></span></figcaption><div id="f5" class="bars wide"></div></figure>
+<figure><figcaption><b>Omics layers per study</b><span id="f1n"></span></figcaption><div id="f1" class="bars"></div></figure>
+<figure><figcaption><b>Studies by pair of omics layers</b><span id="f2n"></span></figcaption><table id="f2" class="grid"></table></figure>
 <figure><figcaption><b>Population and people measured, by country</b><span id="f3n"></span></figcaption>
 <label class="inline" for="cy">y axis<select id="cy"><option value="people">People measured</option><option value="rate">Per million residents</option></select></label>
-<svg id="quad" role="img" aria-label="Scatter plot of countries by population and people measured. The table below has the same values."></svg><p id="quadinfo" class="small" aria-live="polite"></p></figure>
-<figure><figcaption><b>Countries</b><span id="f4n"></span></figcaption><table id="f4"><thead><tr><th>Country</th><th class="n">Cohorts</th><th class="n">People measured</th><th class="n">Per million</th></tr></thead><tbody></tbody></table></figure></section>
+<svg id="quad" role="img" aria-label="Scatter plot: population and people measured, by country"></svg><p id="quadinfo" class="small" aria-live="polite"></p></figure>
+<figure><figcaption><b>Countries</b><span id="f4n"></span></figcaption><table id="f4"><thead><tr><th>Country</th><th class="n">Studies</th><th class="n">People measured</th><th class="n">Per million</th></tr></thead><tbody></tbody></table></figure></section>
 <section id="about" hidden><h2>Inclusion criteria</h2>
-<ul><li>Healthy volunteers or a population-based sample</li><li>At least one published genome-wide or similarly broad omics dataset</li><li>At least 100 participants, enrollment started</li><li>Described in a paper or on an official site</li></ul>
-<p>Excluded: sub-studies of a listed cohort, networks and pooled panels that enroll nobody, single-visit microbiome surveys.</p>
-<h2>Definitions</h2>
-<dl><dt>n</dt><dd>Cohorts that meet the inclusion criteria and match the filters. Each option shows the n it gives with the other filters as set.</dd>
-<dt>Listed, not in n</dt><dd>Hospital or case-control recruitment (24), no omics published yet (9), or, under a country, counted in another country.</dd>
-<dt>Omics layer</dt><dd>Published data only. Planned layers never match a filter. Samples from people recruited as patients are excluded; in case-control datasets only the controls count.</dd>
-<dt>Minimum n per layer</dt><dd>Drops layers below the threshold and layers with no stated n. With 2 or more layers of n &ge; 100 each: 172 cohorts.</dd>
-<dt>People measured</dt><dd>The largest published layer of each cohort, summed. With layers selected, the largest of those. Cohorts with no stated n add nothing.</dd>
-<dt>Country</dt><dd>Where the published omics data come from. ASPREE counts under Australia, CARRS under Pakistan. EPIC covers ten countries with no published split, so it is in the total and in Europe but in no country.</dd>
-<dt>Not shaded</dt><dd>Hatched: a cohort matches, n not stated. Sand: listed cohorts, none match. Pale: none found in the search, which does not prove that none exists.</dd>
-<dt>Ages &le;30 to &ge;80</dt><dd>Age range of at least one published dataset. Stated for few cohorts, so a lower bound (<a href="data/omics_age_ranges.csv">82 cohorts checked</a>).</dd>
-<dt>Data access</dt><dd>Open: at least one individual-level dataset can be downloaded, sometimes after registration. On request: application, dbGaP, EGA or authors. Not available: sharing ruled out, or no data to share.</dd>
-<dt>Site</dt><dd>Coordinating center or main site. Overlapping sites are offset.</dd></dl>
+<ul><li>Healthy volunteers or a population-based sample</li><li>One or more published omics datasets, genome-wide or of similar breadth</li><li>100 or more participants, enrollment started</li><li>Description in a paper or on an official site</li></ul>
+<p>Excluded: sub-studies of a listed study; networks and pooled panels without their own enrollment; single-visit microbiome surveys.</p>
+<h2>Study design</h2>
+<dl><dt>Longitudinal cohort</dt><dd>Enrolled participants followed over time by repeat examination, questionnaire, or registry or health-record linkage.</dd>
+<dt>Cross-sectional</dt><dd>One assessment per participant, no follow-up in the design.</dd>
+<dt>Trial-based</dt><dd>Participants of an intervention trial, including cohorts formed from trial participants.</dd>
+<dt>Biobank</dt><dd>Samples stored for general research use; biobank in the study name or design.</dd>
+<dt>Case-control</dt><dd>Cases and controls recruited by disease status.</dd>
+<dt>Not stated</dt><dd>No design in the sources, or participants pooled from studies of different designs.</dd>
+<dt>Two or more designs</dt><dd>Counted under each: 35 of 226 studies.</dd></dl>
+<h2>Variables</h2>
+<dl><dt>n</dt><dd>Number of included studies.</dd>
+<dt>Not included</dt><dd>Hospital or case-control recruitment (24); no published omics data (9); under a country, studies counted in another country.</dd>
+<dt>Enrolled</dt><dd>Participants enrolled at the latest count, or the recruitment target.</dd>
+<dt>Omics layer</dt><dd>Published dataset of one of six types. People recruited as patients excluded; controls counted in case-control datasets.</dd>
+<dt>Layers per study</dt><dd>1 to 6. Two or more layers with n &ge; 100 each: 172 studies.</dd>
+<dt>People measured</dt><dd>Largest omics layer of each study, summed over studies. Layers with n not stated omitted.</dd>
+<dt>Country</dt><dd>Recruitment country of the participants with omics data. ASPREE: Australia. CARRS: Pakistan. EPIC (ten countries): world and Europe totals.</dd>
+<dt>Site</dt><dd>Coordinating center or main site, approximate position.</dd>
+<dt>Omics at ages &le;30 to &ge;80</dt><dd>Age range of participants in one or more omics datasets; <a href="data/omics_age_ranges.csv">82 studies assessed</a>.</dd>
+<dt>Data access</dt><dd>Open: individual-level data for download, with or without registration. On request: application, dbGaP, EGA or authors. Not available: no sharing. Not published: no omics data released.</dd></dl>
 <h2>Data</h2>
-<p>CSV, with sources: <a href="data/cohorts.csv">cohorts</a>, <a href="data/omics_layers.csv">omics layers</a>, <a href="data/data_access.csv">data access</a>, <a href="data/open_datasets.csv">open datasets</a>, <a href="data/countries.csv">countries</a>, <a href="data/changes_since_paper.csv">changes since the paper</a>. <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Change log</a>.</p>
-<p>Checked 2026-12-27. India: official external boundary, Survey of India, via <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0). Other boundaries: Natural Earth. Population: World Bank, 2025; Taiwan, Ministry of the Interior, 2025.</p>
+<p>CSV with sources: <a href="data/cohorts.csv">studies</a>, <a href="data/omics_layers.csv">omics layers</a>, <a href="data/data_access.csv">data access</a>, <a href="data/open_datasets.csv">open datasets</a>, <a href="data/countries.csv">countries</a>, <a href="data/changes_since_paper.csv">changes since the paper</a>. <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Change log</a>.</p>
+<p>Last checked 2026-12-27. Boundaries: India, official external boundary, Survey of India, via <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0). Other countries, Natural Earth. Population, 2025: World Bank; Taiwan, Ministry of the Interior.</p>
 <p>First published in Asthana et al., <a href="https://aging-us.com/article/206373/text" target="_blank" rel="noopener">The BHARAT study</a>, Aging, 2026. <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/issues/new?template=correction.yml" target="_blank" rel="noopener">Report a correction</a>.</p></section>
 </div>
 </main>
 <aside id="card" aria-labelledby="cardname" hidden></aside>
-<noscript><p>JavaScript is needed for the map. Data: <a href="data/cohorts.csv">cohorts.csv</a>.</p></noscript>
+<noscript><p>JavaScript required. Data: <a href="data/cohorts.csv">CSV</a>.</p></noscript>
 <script src="assets/d3-7.min.js"></script><script src="assets/topojson-client-3.min.js"></script><script src="assets/filter.js"></script><script src="assets/site.js"></script><script src="assets/charts.js"></script></body></html>

@@ -1,6 +1,6 @@
-// The Charts tab. Every figure uses the cohorts that the filters leave in n.
+// The Charts tab. Every figure uses the studies that the filters leave in n.
 {
-const { LAYERS, KEYS, published } = CohortFilter, $ = id => document.getElementById(id), SHORT = { 'United Kingdom': 'UK', 'United Arab Emirates': 'UAE' };
+const { LAYERS, KEYS, DESIGN, published } = StudyFilter, $ = id => document.getElementById(id), SHORT = { 'United Kingdom': 'UK', 'United Arab Emirates': 'UAE' };
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const RAMP = ['#d3deff', '#9ab1ff', '#7894ff', '#5475f5', '#2f54d8', '#1d399b']; let D = null, chosen = null, pts = [], stale = true;
 const list = () => document.querySelector('[data-tab=list]').click();
@@ -9,15 +9,17 @@ function draw() {
   // Like the n in a menu, a figure that sets a filter leaves that filter itself out.
   const free = run({ ...S, num: 'any' }).n, count = d3.rollup(free, l => l.length, d => published(d, S.min).length), big = d3.max(count.values()) || 1;
   $('f1n').textContent = `n=${free.length}`;
-  $('f1').replaceChildren(...[1, 2, 3, 4, 5, 6].map(k => { const c = count.get(k) || 0, s = el('span'); s.style.width = c / big * 100 + '%'; const on = S.num === 'eq' + k, b = el('button', { type: 'button', ariaLabel: `${k} layers, n=${c}`, onclick: () => set({ num: on ? 'any' : 'eq' + k }) }, String(k), el('div', {}, s), String(c)); b.setAttribute('aria-pressed', on); return b; }));
+  $('f1').replaceChildren(...[1, 2, 3, 4, 5, 6].map(k => { const c = count.get(k) || 0, s = el('span'); s.style.width = c / big * 100 + '%'; const on = S.num === 'eq' + k, b = el('button', { type: 'button', ariaLabel: `${k} layer${k > 1 ? 's' : ''}, n=${c}`, onclick: () => set({ num: on ? 'any' : 'eq' + k }) }, String(k), el('div', {}, s), String(c)); b.setAttribute('aria-pressed', on); return b; }));
+  const kinds = run({ ...S, design: 'any' }).n, of = k => kinds.filter(d => d.design.length ? d.design.includes(k) : k === 'not_stated').length, top = d3.max(Object.keys(DESIGN), of) || 1; $('f5n').textContent = `n=${kinds.length}`;
+  $('f5').replaceChildren(...Object.entries(DESIGN).map(([k, t]) => { const c = of(k), s = el('span'); s.style.width = c / top * 100 + '%'; const on = S.design === k, b = el('button', { type: 'button', ariaLabel: `${t}, n=${c}`, onclick: () => set({ design: on ? 'any' : k }) }, t, el('div', {}, s), String(c)); b.setAttribute('aria-pressed', on); return b; }));
   const pairs = run({ ...S, layers: [] }).n, most = d3.max(LAYERS, ([a]) => pairs.filter(d => published(d, S.min).includes(a)).length) || 1; $('f2n').textContent = `n=${pairs.length}`;
   $('f2').replaceChildren(el('thead', {}, el('tr', {}, el('th'), ...LAYERS.map(l => el('th', { textContent: l[1], title: l[2] })))), el('tbody', {}, ...LAYERS.map(([a, , an], i) => el('tr', {}, el('th', { textContent: an }), ...LAYERS.map(([b, , bn], j) => {
     if (j > i) return el('td', { className: 'none' }); const want = i === j ? [a] : KEYS.filter(k => k === a || k === b), c = pairs.filter(d => want.every(l => published(d, S.min).includes(l))).length, step = c ? Math.min(5, Math.ceil(c / most * 5)) : 0;
     const x = el('button', { type: 'button', textContent: c, ariaLabel: `${i === j ? an : `${an} and ${bn}`}: n=${c}`, title: i === j ? an : `${bn} and ${an}`, onclick: () => { set({ layers: want, mode: 'all' }); } }); x.style.background = c ? RAMP[step] : '#f8f2e6'; x.style.color = step > 3 ? '#fff' : '#171717'; x.className = S.layers.length === want.length && want.every(l => S.layers.includes(l)) && (S.mode === 'all' || want.length === 1) ? 'on' : ''; return el('td', {}, x);
   })))));
-  const rows = [...tot.by].map(([c, a]) => ({ c, ...a, pop: pop.get(c), rate: a.stated && pop.get(c) ? a.people / pop.get(c) * 1e6 : null })).sort((a, b) => b.cohorts - a.cohorts || b.people - a.people);
+  const rows = [...tot.by].map(([c, a]) => ({ c, ...a, pop: pop.get(c), rate: a.stated && pop.get(c) ? a.people / pop.get(c) * 1e6 : null })).sort((a, b) => b.studies - a.studies || b.people - a.people);
   const per = r => r === null ? '\u2013' : r >= 10 ? fmt(r) : r.toFixed(1); $('f4n').textContent = `n=${got.n.length - tot.nowhere} in ${rows.length}`;
-  $('f4').tBodies[0].replaceChildren(...rows.map(r => el('tr', { onclick: () => { set({ place: (INDIA ? 's:' : 'c:') + r.c, q: '' }); list(); } }, el('td', {}, el('button', { type: 'button', textContent: r.c })), el('td', { className: 'n', textContent: fmt(r.cohorts) }), ...(INDIA ? [] : [el('td', { className: 'n', textContent: r.stated ? fmt(r.people) : 'not stated' }), el('td', { className: 'n', textContent: per(r.rate) })]))));
+  $('f4').tBodies[0].replaceChildren(...rows.map(r => el('tr', { onclick: () => { set({ place: (INDIA ? 's:' : 'c:') + r.c, q: '' }); list(); } }, el('td', {}, el('button', { type: 'button', textContent: r.c })), el('td', { className: 'n', textContent: fmt(r.studies) }), ...(INDIA ? [] : [el('td', { className: 'n', textContent: r.stated ? fmt(r.people) : 'not stated' }), el('td', { className: 'n', textContent: per(r.rate) })]))));
   if (!INDIA) scatter(rows.filter(r => r.people > 0 && r.pop), S, fmt, per);
 }
 function scatter(rows, S, fmt, per) {
@@ -31,8 +33,8 @@ function scatter(rows, S, fmt, per) {
   const hit = b => taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]), first = c => c === 'India' || S.place === 'c:' + c;
   [...pts].sort((a, b) => first(b.d.c) - first(a.d.c) || b.d.pop - a.d.pop).forEach(p => { const t = SHORT[p.d.c] || p.d.c, w = t.length * 6.5 + 2; for (const [dx, dy, a] of [[r + 3, 4, 'start'], [-r - 3, 4, 'end'], [0, -r - 4, 'middle'], [0, r + 12, 'middle']]) { const X = p.x + dx, Y = p.y + dy, l = a === 'start' ? X : a === 'end' ? X - w : X - w / 2, b = [l, Y - 11, l + w, Y + 3]; if (l < m.l || l + w > W || Y < m.t || Y > H - m.b || hit(b)) continue; taken.push(b); text('lab', X, Y, t, a); break; } });
   const q = pts.find(p => p.d.c === chosen); if (q) svg.append('circle').attr('class', 'sel').attr('cx', q.x).attr('cy', q.y).attr('r', r + 4);
-  $('quadinfo').textContent = q ? `${chosen}: population ${fmt(q.d.pop)}; n=${q.d.cohorts}; ${fmt(q.d.people)} measured; ${per(q.d.rate)} per million.` : 'Tap a point for its values.';
+  $('quadinfo').textContent = q ? `${chosen}: population ${fmt(q.d.pop)}; n=${q.d.studies}; ${fmt(q.d.people)} measured; ${per(q.d.rate)} per million.` : '';
 }
-document.addEventListener('cohorts', e => { D = e.detail; draw(); }); document.addEventListener('tab', draw);
+document.addEventListener('studies', e => { D = e.detail; draw(); }); document.addEventListener('tab', draw);
 if ($('cy')) { $('cy').onchange = draw; $('quad').onclick = e => { const [X, Y] = d3.pointer(e, $('quad')), p = d3.least(pts, p => Math.hypot(p.x - X, p.y - Y)); chosen = p && Math.hypot(p.x - X, p.y - Y) < 28 ? p.d.c : null; draw(); }; let w = 0; new ResizeObserver(() => { const n = $('quad').clientWidth; if (n && n !== w) { w = n; draw(); } }).observe($('quad')); }
 }
