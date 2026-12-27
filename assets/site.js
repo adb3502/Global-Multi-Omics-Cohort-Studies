@@ -21,9 +21,9 @@ const cv = $('map'), ctx = cv.getContext('2d');
 const proj = d3.geoEqualEarth().rotate([-11, 0]).scale(160).translate([0, 0]);
 let W = 0, H = 0, dpr = 1, land, india, box = { t: 0, h: 1 }, kw = 1;
 const css = getComputedStyle(document.documentElement), C = n => css.getPropertyValue(n).trim();
-const INK = C('--ink'), BG = C('--bg'), LAND = C('--land'), BLUE = C('--blue');
+const INK = C('--ink'), BG = C('--bg'), LAND = C('--land'), NEAR = d3.interpolateRgb(LAND, '#dfc89a'), FAR = d3.interpolateRgb(LAND, '#f6efe0'), BLUE = C('--blue');
 // now: what is on screen. k is pixels per map unit; o holds each dot's nudge, a its strength.
-let now = { x: 0, y: 0, k: 1 }, nodes = [], raf = 0;
+let now = { x: 0, y: 0, k: 1 }, nodes = [], raf = 0, tint = 0; // tint: how far India stands out from its neighbors
 const bounds = (a, b, c, d) => { // west, south, east, north
   const p = []; for (let i = 0; i <= 8; i++) for (const y of [b, d]) p.push(proj([a + (c - a) * i / 8, y])); for (let i = 0; i <= 8; i++) for (const x of [a, c]) p.push(proj([x, b + (d - b) * i / 8]));
   return [d3.min(p, q => q[0]), d3.min(p, q => q[1]), d3.max(p, q => q[0]), d3.max(p, q => q[1])];
@@ -46,11 +46,11 @@ function sync() { cv.__zoom = d3.zoomIdentity.translate(W / 2 - now.x * now.k, b
 function go(c, lit, dim = 0, ms = 1300) {
   settle(c, lit); nodes.forEach(n => { if (!n.ta) n.ta = dim; n.fo = n.o; n.fa = n.a; });
   if (calm.matches || !ready) ms = 0;
-  const f = { ...now }, fb = { ...box }, z = d3.interpolateZoom([f.x, f.y, W / f.k], [c.x, c.y, W / c.k]), t0 = performance.now(), run = anim = {};
+  const f = { ...now }, t1 = step === 2 || (step === 3 && query() === 'india') ? 1 : 0, ft = tint, z = d3.interpolateZoom([f.x, f.y, W / f.k], [c.x, c.y, W / c.k]), t0 = performance.now(), run = anim = {};
   const tick = t => {
     if (anim !== run) return;
     const p = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1, e = d3.easeCubicInOut(p), v = p === 1 ? [c.x, c.y, W / c.k] : z(e);
-    now = { x: v[0], y: v[1], k: W / v[2] };
+    now = { x: v[0], y: v[1], k: W / v[2] }; tint = ft + (t1 - ft) * e;
     nodes.forEach(n => { n.o = [n.fo[0] + (n.to[0] - n.fo[0]) * e, n.fo[1] + (n.to[1] - n.fo[1]) * e]; n.a = n.fa + (n.ta - n.fa) * e; });
     draw(); if (p < 1) requestAnimationFrame(tick); else { anim = null; sync(); }
   };
@@ -60,7 +60,7 @@ function draw() {
   const X = sx(0), Y = sy(0), k = now.k;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
   ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * X, dpr * Y); ctx.lineJoin = 'round';
-  ctx.fillStyle = LAND; ctx.strokeStyle = BG; ctx.lineWidth = .9 / k; for (const p of [land, india]) { ctx.fill(p); ctx.stroke(p); }
+  ctx.strokeStyle = BG; ctx.lineWidth = .9 / k; for (const p of [land, india]) { ctx.fillStyle = (p === land ? FAR : NEAR)(tint); ctx.fill(p); ctx.stroke(p); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const r = rad(k), top = [...nodes].sort((a, b) => a.a - b.a);
   for (const n of top) {
@@ -96,8 +96,8 @@ function show(i, ms) {
   step = i; says.forEach((s, j) => s.classList.toggle('on', i === j)); $('zoom').hidden = i !== 3; $('skip').hidden = i === 3;
   frame(i); kw = view('World').k;
   if (i === 0) go(view('World'), counted, 0, ms);
-  if (i === 1) go(view('Europe'), d => counted(d) && d.region === 'Europe', .12, ms);
-  if (i === 2) go(view('India'), d => counted(d) && d.country === 'India', .12, ms);
+  if (i === 1) go(view('Europe'), d => counted(d) && d.region === 'Europe', 0, ms);
+  if (i === 2) go(view('India'), d => counted(d) && d.country === 'India', 0, ms);
   if (i === 3) aim(ms);
   cv.classList.remove('free');
 }
