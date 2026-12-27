@@ -1,55 +1,55 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Omics cohorts world map</title>
-<meta name="claude:search" content="An interactive world map of cohorts that have published omics data on healthy or population-based volunteers, with a searchable table. Each dot opens a card with people enrolled, omics layers, sources and the date checked. White page, gray land, orange to dark red dots.">
-<link rel="stylesheet" href="assets/map.css"></head>
-<body data-page="world"><div class="wrap"><nav aria-label="Pages"><a href="index.html" aria-current=page>World map</a><a href="india.html">India map</a><a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies" target=_blank rel=noopener>Data on GitHub</a></nav>
-<h1>Omics studies of healthy populations around the world</h1>
-<p>Each dot is a study that measures genes, proteins, metabolites or other molecules in healthy volunteers or the general population. Tap one to see who took part, what was measured and where the numbers come from.</p>
-<div class="controls"><label class="search" for="q">Find a cohort or country<input id="q" type="search" autocomplete="off" placeholder="LASI-DAD, Brazil"></label>
-<label for="f">Show<select id="f"><option value="all">All cohorts</option><option value="multi">2+ layers</option><option value="aging">Aging studies</option><option value="agingmulti">Aging, 2+ layers</option><option value="span">Omics at all adult ages</option></select></label>
+<title>Studies of healthy people around the world</title>
+<meta name="claude:search" content="A plain world map where each blue dot is a study of the genes, proteins or other molecules in everyday people. Three short screens to scroll, then a search box over the same map: type a country or study, or tap a dot, to see who took part and whether the data can be used.">
+<link rel="preload" href="assets/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css"></head>
+<body>
+<main id="story">
+<div id="stage">
+<canvas id="map" role="img" aria-label="World map with a dot for each study. The list further down has the same studies."></canvas>
+<div class="say on"><h1>Where the world studies healthy people</h1><p>Each dot is a study of the genes, proteins or other molecules in everyday people.</p></div>
+<div class="say"><h2>A third of the studies are in Europe</h2><p>The United Kingdom alone has 21.</p></div>
+<div class="say"><h2>India has ten</h2><p>One in six people on Earth lives here.</p></div>
+<div class="say" id="finder"><h2>Find a study</h2>
+<div class="search"><label for="q" class="hush">Country, city or study name</label><input id="q" type="search" autocomplete="off" placeholder="Country, city or study name"><ul id="hits" hidden></ul></div>
+<div class="quick"><button type="button" data-try="India">India</button><button type="button" data-try="aging">Studies of aging</button><button type="button" data-try="open">Free data</button><button type="button" id="filt" aria-expanded="false" aria-controls="filters">Filters</button><button type="button" id="clear" hidden>Clear</button></div>
+<div id="filters" hidden>
 <label for="r">Region<select id="r"><option value="World">World</option><option value="North America">North America</option><option value="Latin America">Latin America</option><option value="Europe">Europe</option><option value="Africa">Africa</option><option value="Middle East">Middle East</option><option value="South Asia">South Asia</option><option value="East Asia">East Asia</option><option value="Southeast Asia">Southeast Asia</option><option value="Oceania">Oceania</option></select></label>
-<label for="a">Omics data access<select id="a"><option value="any">Any</option><option value="open">Some data open</option><option value="request">On request</option><option value="not_published">Not published yet</option><option value="not_available">Not available</option><option value="not_stated">No statement found</option></select></label></div>
-<div id="stage"><p id="wait">Loading the map</p><svg id="map" role="img" aria-label="World map of omics cohorts. The table below lists the same cohorts."></svg><div id="zoom"><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button><button id="reset" type="button">All</button></div></div>
-<div class="key">
-<span><svg width="14" height="14"><circle class="dot l1" cx="7" cy="7" r="6"/></svg>1 omics layer published</span>
-<span><svg width="14" height="14"><circle class="dot l2" cx="7" cy="7" r="6"/></svg>2 or 3</span>
-<span><svg width="14" height="14"><circle class="dot l4" cx="7" cy="7" r="6"/></svg>4 to 6</span>
-<span><svg width="14" height="14"><circle class="dot ring l2" cx="7" cy="7" r="5.5"/></svg>Ring: hospital, case-control or similar recruitment, counted separately</span>
-<span><svg width="14" height="14"><circle class="dot open" cx="7" cy="7" r="6"/></svg>No omics published yet, not counted</span>
-<span><svg width="14" height="14"><circle class="dot l2" cx="7" cy="7" r="6"/><circle class="pip" cx="7" cy="7" r="1.8"/></svg>Enrollment unverified</span>
-<span>Bigger dot, more people enrolled</span></div>
-<div id="panel" aria-live="polite"><p class="small">Tap a dot, to see its details here. Pinch or use the buttons to zoom. Up close, dots that crowd one spot are pushed apart, so read their place on the card.</p></div>
-<h2>Population against people measured</h2>
-<p>Each dot is a country. People measured are those with published omics data, taking the largest dataset from each counted cohort.</p>
-<div class="controls"><label for="cs">Cohorts<select id="cs"><option value="all">All counted</option><option value="multi">2+ layers published</option><option value="aging">Aging studies</option></select></label>
+<label for="f">Kind of study<select id="f"><option value="all">All cohorts</option><option value="multi">2+ layers</option><option value="aging">Aging studies</option><option value="agingmulti">Aging, 2+ layers</option><option value="span">Omics at all adult ages</option></select></label>
+<label for="a">Can the data be used?<select id="a"><option value="any">Any</option><option value="open">Some data open</option><option value="request">On request</option><option value="not_published">Not published yet</option><option value="not_available">Not available</option><option value="not_stated">No statement found</option></select></label>
+<fieldset><legend>Must have measured</legend><button type="button" data-layer="genomics" aria-pressed="false">Genes</button><button type="button" data-layer="epigenomics" aria-pressed="false">Marks on genes</button><button type="button" data-layer="transcriptomics" aria-pressed="false">Active genes</button><button type="button" data-layer="proteomics" aria-pressed="false">Proteins</button><button type="button" data-layer="metabolomics" aria-pressed="false">Small molecules</button><button type="button" data-layer="microbiome" aria-pressed="false">Microbes</button></fieldset>
+<button type="button" id="done">Show on the map</button></div>
+<p id="count" aria-live="polite">Loading the studies</p></div>
+<div id="zoom" hidden><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button><button id="reset" type="button" aria-label="Whole world">World</button></div>
+<a href="#find" id="skip">Find a study</a>
+</div>
+<i id="find"></i>
+</main>
+<div class="wrap">
+<section id="list"><h2 id="tablehead">All studies</h2>
+<table><thead><tr><th data-sort="name"><button type="button">Study</button></th><th class="n" data-sort="people"><button type="button">People</button></th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden>No study matches. Clear the search and try a country.</p>
+<p><button id="more" type="button" hidden>Show all</button></p></section>
+<details id="chart"><summary>How many people has each country measured?</summary>
+<p>Each dot is a country. People measured are those with published omics data, taking the largest dataset from each counted study.</p>
+<div class="controls"><label for="cs">Studies<select id="cs"><option value="all">All counted</option><option value="multi">2+ layers published</option><option value="aging">Aging studies</option></select></label>
 <label for="cy">Scale<select id="cy"><option value="people">People measured</option><option value="rate">Per million residents</option></select></label>
 <label for="cr">Highlight a region<select id="cr"><option value="World">World</option><option value="North America">North America</option><option value="Latin America">Latin America</option><option value="Europe">Europe</option><option value="Africa">Africa</option><option value="Middle East">Middle East</option><option value="South Asia">South Asia</option><option value="East Asia">East Asia</option><option value="Southeast Asia">Southeast Asia</option><option value="Oceania">Oceania</option></select></label></div>
 <div class="key" id="quadkey" hidden><span><svg width="14" height="14"><circle class="cd sa" cx="7" cy="7" r="6"/></svg><span id="quadarea"></span></span><span><svg width="14" height="14"><circle class="cd" cx="7" cy="7" r="6"/></svg>Other countries</span></div>
 <svg id="quad" role="img" aria-label="Scatter chart of countries by population and people measured. The table under it has the same numbers."></svg>
-<p id="quadinfo" aria-live="polite"></p>
-<p class="small" id="quadnote"></p>
-<details><summary>The numbers for every country</summary><table><thead><tr><th>Country</th><th class="n">Population</th><th class="n">People measured</th><th class="n">Per million</th></tr></thead><tbody id="quadrows"></tbody></table></details>
-<h2 id="tablehead">Cohorts worldwide</h2>
-<p class="small">These filters and the ones over the map work together. The number in brackets is how many counted cohorts match. Tap a name for details, or a column heading to sort.</p>
-<div class="controls"><label class="search" for="q2">Find a cohort or country<input id="q2" type="search" autocomplete="off" placeholder="LASI-DAD, Brazil"></label>
-<label for="f2">Show<select id="f2"><option value="all">All cohorts</option><option value="multi">2+ layers</option><option value="aging">Aging studies</option><option value="agingmulti">Aging, 2+ layers</option><option value="span">Omics at all adult ages</option></select></label>
-<label for="r2">Region<select id="r2"><option value="World">World</option><option value="North America">North America</option><option value="Latin America">Latin America</option><option value="Europe">Europe</option><option value="Africa">Africa</option><option value="Middle East">Middle East</option><option value="South Asia">South Asia</option><option value="East Asia">East Asia</option><option value="Southeast Asia">Southeast Asia</option><option value="Oceania">Oceania</option></select></label>
-<label for="a2">Omics data access<select id="a2"><option value="any">Any</option><option value="open">Some data open</option><option value="request">On request</option><option value="not_published">Not published yet</option><option value="not_available">Not available</option><option value="not_stated">No statement found</option></select></label></div>
-<div class="chips" role="group" aria-label="Must have published"><span>Must have published</span><button type="button" data-layer="genomics" aria-pressed="false"><b>G</b> Genomics</button><button type="button" data-layer="epigenomics" aria-pressed="false"><b>E</b> Epigenomics</button><button type="button" data-layer="transcriptomics" aria-pressed="false"><b>T</b> Transcriptomics</button><button type="button" data-layer="proteomics" aria-pressed="false"><b>P</b> Proteomics</button><button type="button" data-layer="metabolomics" aria-pressed="false"><b>M</b> Metabolomics</button><button type="button" data-layer="microbiome" aria-pressed="false"><b>B</b> Microbiome</button><button id="clear" type="button" class="plain" hidden>Clear filters</button></div>
-<p class="small"><span id="count" aria-live="polite"></span> A filled letter is a published layer, a dashed one is planned.</p>
-<table class="cohorts"><thead><tr><th data-sort="name"><button type="button">Cohort</button></th><th class="n" data-sort="people"><button type="button">People enrolled</button></th><th data-sort="layers"><button type="button">Omics layers, data access</button></th></tr></thead><tbody id="rows"></tbody></table>
-<p id="empty" hidden>No cohort matches. Clear a filter or pick another region.</p>
-<p><button id="more" type="button" hidden>Show all</button></p>
-<div class="cols"><section><h2>What counts</h2>
-<p>A cohort is counted when it recruited healthy volunteers or a population sample, has published at least one genome-wide or similarly broad omics dataset, has at least 100 participants, is described in a paper or on an official site, and has started enrolling.</p>
-<p>People are counted once: a study inside a larger listed cohort isn't counted again. Networks, catalogs and pooled panels that enroll nobody are left out. So are microbiome-only surveys with a single visit.</p></section>
-<section><h2>How to read the numbers</h2>
-<p>"Unverified" means the enrolled total wasn't read in the paper itself, or that none could be confirmed. Omics layers are what each cohort has published. What it plans is shown apart and never counted, by the same rule for every cohort. People picked because they were already ill don't count towards a layer. Where a study compared patients with people without the illness, only the comparison group counts. The patients are listed on the card.</p>
+<p id="quadinfo" aria-live="polite"></p><p class="small" id="quadnote"></p>
+<details><summary>The numbers for every country</summary><table><thead><tr><th>Country</th><th class="n">Population</th><th class="n">People measured</th><th class="n">Per million</th></tr></thead><tbody id="quadrows"></tbody></table></details></details>
+<details><summary>What counts as a study here?</summary><p>A cohort is counted when it recruited healthy volunteers or a population sample, has published at least one genome-wide or similarly broad omics dataset, has at least 100 participants, is described in a paper or on an official site, and has started enrolling.</p>
+<p>People are counted once: a study inside a larger listed cohort isn't counted again. Networks, catalogs and pooled panels that enroll nobody are left out. So are microbiome-only surveys with a single visit.</p></details>
+<details><summary>How should I read the numbers?</summary><p>"Unverified" means the enrolled total wasn't read in the paper itself, or that none could be confirmed. Omics layers are what each cohort has published. What it plans is shown apart and never counted, by the same rule for every cohort. People picked because they were already ill don't count towards a layer. Where a study compared patients with people without the illness, only the comparison group counts. The patients are listed on the card.</p>
 <p>"Omics at all adult ages" means the people behind at least one omics dataset run from 30 or younger to 80 or older. It says nothing about how many sit at each age. Papers often leave those ages out, so the real number is probably higher. The <a href="data/omics_age_ranges.csv">age file</a> lists the 82 cohorts checked for this and what each source says.</p>
 <p>"Some data open" means anyone can download at least one omics dataset of individual people, sometimes after a free registration. It is often a small part of the cohort, so each card says which layer and how many people. "On request" covers applications, controlled repositories such as dbGaP and EGA, and asking the authors. "Not published yet" means that omics are planned or under way and none are out. "Not available" means that a source rules out sharing with outside researchers, or that we found no omics data to share. Terms change, so check with the cohort before you plan around them.</p>
-<p>A dot marks the coordinating center or main site. Region counts depend on where a cohort is based: South Asian participants in UK or US cohorts are not in the South Asia figure.</p></section>
-<section><h2>Data files</h2>
-<p><a href="data/cohorts.csv">Cohorts</a>, <a href="data/omics_layers.csv">omics layers</a>, <a href="data/data_access.csv">data access</a>, <a href="data/open_datasets.csv">open datasets</a>, <a href="data/countries.csv">countries</a> and <a href="data/changes_since_paper.csv">changes since the paper</a>, each with sources. The <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/blob/main/CHANGELOG.md" target="_blank" rel="noopener">change log</a> has a summary.</p></section></div>
+<p>A dot marks the coordinating center or main site. Region counts depend on where a cohort is based: South Asian participants in UK or US cohorts are not in the South Asia figure.</p></details>
+<details><summary>Where can I get the data?</summary><p><a href="data/cohorts.csv">Cohorts</a>, <a href="data/omics_layers.csv">omics layers</a>, <a href="data/data_access.csv">data access</a>, <a href="data/open_datasets.csv">open datasets</a>, <a href="data/countries.csv">countries</a> and <a href="data/changes_since_paper.csv">changes since the paper</a>, each with sources. The <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/blob/main/CHANGELOG.md" target="_blank" rel="noopener">change log</a> has a summary.</p></details>
+<p class="next"><a href="india.html">The India page has a closer map</a></p>
 <footer><p>Checked December 27, 2026. India is drawn with its official external boundary as published by the Survey of India, via <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0). Other countries: Natural Earth. </p>
-<p>First published with Asthana et al., <a href="https://aging-us.com/article/206373/text" target="_blank" rel="noopener">The BHARAT study</a>, Aging, 2026. Found a mistake or a missing cohort? <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/issues/new?template=correction.yml" target="_blank" rel="noopener">Report it on GitHub</a>.</p></footer></div><script src="assets/d3-7.min.js"></script><script src="assets/topojson-client-3.min.js"></script><script src="assets/map.js"></script><script src="assets/chart.js"></script></body></html>
+<p>First published with Asthana et al., <a href="https://aging-us.com/article/206373/text" target="_blank" rel="noopener">The BHARAT study</a>, Aging, 2026. Found a mistake or a missing cohort? <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/issues/new?template=correction.yml" target="_blank" rel="noopener">Report it on GitHub</a>.</p></footer></div>
+<aside id="card" aria-labelledby="cardname" hidden></aside>
+<noscript><p class="wrap">The map needs JavaScript. The same studies are in <a href="data/cohorts.csv">this file</a>.</p></noscript>
+<script src="assets/d3-7.min.js"></script><script src="assets/topojson-client-3.min.js"></script><script src="assets/site.js"></script><script src="assets/chart.js"></script></body></html>
