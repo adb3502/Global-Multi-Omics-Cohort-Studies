@@ -26,6 +26,7 @@ Every row of the published table was checked against the cohort's own papers or 
 - The two-or-more-layers filters also show cohorts that get there with planned layers, such as BHARAT. They stay outside the published count.
 - New filter for cohorts with omics at all adult ages, with the source on each card and in `data/omics_age_ranges.csv`.
 - Plainer page titles. The totals now sit above the table.
+- New chart on the world page: population against people measured, by country, with aging studies and per million views.
 - The published version moved to `published-2026/`. The map file itself is unchanged.
 
 ## January 13, 2026
