@@ -96,7 +96,7 @@ function card(d) {
   } else {
     if (kind(d) !== 'full') dl.append(...row('On this map as', kind(d) === 'ring' ? `Counted separately. ${d.reason}.` : `Listed, not counted. ${d.reason}.`));
     dl.append(...row('People enrolled', d.enrolled === '' ? (kind(d) === 'open' ? 'No total published' : el('span', { className: 'warn', textContent: 'Unverified: no enrolled total confirmed' })) : fmt(d.enrolled), d.enrolled !== '' && d.enrolled_as_of ? ` (as of ${d.enrolled_as_of})` : '', d.enrolled !== '' && d.enrolled_check !== 'read at the source' ? el('span', { className: 'sub', textContent: `Unverified: ${d.enrolled_check}` }) : ''));
-    if (d.target !== '') dl.append(...row('Planned enrollment', fmt(d.target)));
+    if (d.target !== '') dl.append(...row('Planned enrollment', fmt(d.target), d.target_note ? el('span', { className: 'sub', textContent: d.target_note }) : ''));
     const pub = LAYERS.filter(([l]) => d[l + '_people'] !== '');
     dl.append(...row('Published omics', pub.length ? pub.map(([l, , n]) => `${n} ${typeof d[l + '_people'] === 'number' ? fmt(d[l + '_people']) : '(people not stated)'}`).join(', ') : 'None yet'));
     if (d.layers_planned) dl.append(...row('Planned, not published', d.layers_planned));

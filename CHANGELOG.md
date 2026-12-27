@@ -17,6 +17,7 @@ Every row of the published table was checked against the cohort's own papers or 
 
 - New India map with ten counted cohorts. Added since the paper: LASI-DAD, SANSCOG, the Tata Longitudinal Study of Aging, LoCARPoN, GARBH-Ini, cVEDA, the Pune Maternal Nutrition Study, Mumbai's SARAS KIDS and IndiGen.
 - 13 aging studies without published omics are shown apart.
+- BHARAT's enrollment target is now 6,000, the pilot target for Karnataka and Gujarat combined (study team, December 2026). The protocol paper said 5,000.
 
 **Map**
 
