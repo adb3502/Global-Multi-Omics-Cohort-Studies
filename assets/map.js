@@ -106,6 +106,7 @@ function card(d) {
     if (d.target !== '') dl.append(...row('Planned enrollment', fmt(d.target), d.target_note ? el('span', { className: 'sub', textContent: d.target_note }) : ''));
     const pub = LAYERS.filter(([l]) => d[l + '_people'] !== '');
     dl.append(...row('Published omics', pub.length ? pub.map(([l, , n]) => `${n} ${typeof d[l + '_people'] === 'number' ? fmt(d[l + '_people']) : '(people not stated)'}`).join(', ') : 'None yet'));
+    if (d.who_unclear) dl.append(...row('Counted, but unclear', `${d.who_unclear[0].toUpperCase() + d.who_unclear.slice(1)}.`));
     if (d.before_diagnosis) dl.append(...row('Sampled before diagnosis', `${d.before_diagnosis[0].toUpperCase() + d.before_diagnosis.slice(1)}. Some later had the illness or outcome that the study looked at.`));
     if (d.patient_samples.length) dl.append(...row('Patient samples, not counted', ...d.patient_samples.map(o => el('span', { className: 'set' }, `${LAYERS.find(l => l[0] === o.layer)[2]}, ${o.people ? fmt(o.people) + ' people' : 'number not stated'}: `, link(o.url), ...o.open.flatMap(x => [', free to download at ', el('a', { href: x.url, target: '_blank', rel: 'noopener', textContent: x.name })]), el('span', { className: 'sub', textContent: o.contents[0].toUpperCase() + o.contents.slice(1) })))));
     if (d.layers_planned) dl.append(...row('Planned, not published', d.layers_planned));

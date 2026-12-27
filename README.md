@@ -45,6 +45,7 @@ People are counted once. A study inside a larger listed cohort is recorded in th
 - **Multi-omics** means two or more published layers with at least 100 people each. 172 cohorts qualify.
 - **Who counts towards a layer.** People picked because they were already ill when the sample was taken don't count. Where a study compared patients with people without the illness, only the comparison group counts. The patients are listed on the card as patient samples, and in `data/omics_layers.csv`. Blood taken before anyone was diagnosed counts, and is marked as such.
 - **Brain donors:** three of ROSMAP's layers were measured in brain tissue after death, from people with and without dementia. They are counted for now.
+- **Unclear layers:** ROSMAP's three and five others, whose sources don't say enough about who was measured, are counted and marked "Counted, but unclear" on the card. The `sampled` column of `data/omics_layers.csv` gives the reason.
 - **How broad a layer has to be.** Panels of about 50 proteins or fewer, and sets of fewer than 20 people, weren't added in the December 27 recheck.
 - **Planned layers** are listed separately and never added to the published count. The same rule applies to every cohort, including BHARAT.
 - **Aging study** means aging, longevity or late-life health is a main aim. 70 cohorts qualify, and 57 of them are multi-omics.
