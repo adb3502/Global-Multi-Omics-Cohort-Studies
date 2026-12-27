@@ -20,6 +20,7 @@
 <label for="place">State<select id="place"></select></label>
 <label for="design">Study design<select id="design"></select></label>
 <label for="num">Number of omics layers<select id="num"></select></label>
+<button type="button" id="unpub" role="switch" aria-checked="true"><span><i class="p"></i> Unpublished layers</span><u></u></button>
 <fieldset><legend>Omics layers</legend><div class="seg" id="mode"><button type="button" data-mode="all">All selected</button><button type="button" data-mode="any">Any selected</button></div><div class="layers" id="layers"></div></fieldset>
 <label for="min">Minimum n per layer<select id="min"></select></label>
 <label for="type">Aging<select id="type"></select></label>
@@ -36,8 +37,9 @@
 <p id="count" aria-live="polite">Loading</p>
 <section id="list"><table class="studies"><thead><tr><th data-sort="name" rowspan="2"><button type="button">Study</button></th><th class="n" data-sort="people" rowspan="2"><button type="button">Enrolled</button></th><th class="l" data-sort="layers" colspan="6"><button type="button">Layers</button></th></tr><tr class="abbr"><th><abbr title="Genomics">G</abbr></th><th><abbr title="Epigenomics">E</abbr></th><th><abbr title="Transcriptomics">T</abbr></th><th><abbr title="Proteomics">P</abbr></th><th><abbr title="Metabolomics">M</abbr></th><th><abbr title="Microbiome">B</abbr></th></tr></thead><tbody id="rows"></tbody></table>
 <p><button id="more" type="button" hidden></button></p>
-<table class="studies" id="other" hidden><thead><tr><th colspan="8"><span id="othern"></span></th></tr></thead><tbody id="rest"></tbody></table>
-<p class="small abbrkey"><i class="y"></i> published <i class="p"></i> planned <i class="s"></i> below minimum n<br>G genomics, E epigenomics, T transcriptomics, P proteomics, M metabolomics, B microbiome</p></section>
+<table class="studies extra" id="open" hidden><thead><tr><th colspan="8"><span id="openn"></span></th></tr></thead><tbody id="openrows"></tbody></table>
+<table class="studies extra" id="other" hidden><thead><tr><th colspan="8"><span id="othern"></span></th></tr></thead><tbody id="rest"></tbody></table>
+<p class="small abbrkey"><i class="y"></i> published <i class="p"></i> unpublished <i class="s"></i> below minimum n<br>G genomics, E epigenomics, T transcriptomics, P proteomics, M metabolomics, B microbiome</p></section>
 <section id="charts" hidden>
 <figure><figcaption><b>Study design</b><span id="f5n"></span></figcaption><div id="f5" class="bars wide"></div></figure>
 <figure><figcaption><b>Omics layers per study</b><span id="f1n"></span></figcaption><div id="f1" class="bars"></div></figure>

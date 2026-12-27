@@ -1,25 +1,29 @@
 // The Charts tab. Every figure uses the studies that the filters leave in n.
 {
-const { LAYERS, KEYS, DESIGN, published } = StudyFilter, $ = id => document.getElementById(id), SHORT = { 'United Kingdom': 'UK', 'United Arab Emirates': 'UAE' };
+const { LAYERS, KEYS, DESIGN, published, country } = StudyFilter, $ = id => document.getElementById(id), SHORT = { 'United Kingdom': 'UK', 'United Arab Emirates': 'UAE' };
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const RAMP = ['#d3deff', '#9ab1ff', '#7894ff', '#5475f5', '#2f54d8', '#1d399b']; let D = null, chosen = null, pts = [], stale = true;
 const list = () => document.querySelector('[data-tab=list]').click();
 function draw() {
   if (!D || $('charts').hidden) return; stale = false; const { S, got, tot, run, pop, set, INDIA, fmt } = D;
   // Like the n in a menu, a figure that sets a filter leaves that filter itself out.
-  const free = run({ ...S, num: 'any' }).n, count = d3.rollup(free, l => l.length, d => published(d, S.min).length), big = d3.max(count.values()) || 1;
-  $('f1n').textContent = `n=${free.length}`;
-  $('f1').replaceChildren(...[1, 2, 3, 4, 5, 6].map(k => { const c = count.get(k) || 0, s = el('span'); s.style.width = c / big * 100 + '%'; const on = S.num === 'eq' + k, b = el('button', { type: 'button', ariaLabel: `${k} layer${k > 1 ? 's' : ''}, n=${c}`, onclick: () => set({ num: on ? 'any' : 'eq' + k }) }, String(k), el('div', {}, s), String(c)); b.setAttribute('aria-pressed', on); return b; }));
-  const kinds = run({ ...S, design: 'any' }).n, of = k => kinds.filter(d => d.design.length ? d.design.includes(k) : k === 'not_stated').length, top = d3.max(Object.keys(DESIGN), of) || 1; $('f5n').textContent = `n=${kinds.length}`;
-  $('f5').replaceChildren(...Object.entries(DESIGN).map(([k, t]) => { const c = of(k), s = el('span'); s.style.width = c / top * 100 + '%'; const on = S.design === k, b = el('button', { type: 'button', ariaLabel: `${t}, n=${c}`, onclick: () => set({ design: on ? 'any' : k }) }, t, el('div', {}, s), String(c)); b.setAttribute('aria-pressed', on); return b; }));
-  const pairs = run({ ...S, layers: [] }).n, most = d3.max(LAYERS, ([a]) => pairs.filter(d => published(d, S.min).includes(a)).length) || 1; $('f2n').textContent = `n=${pairs.length}`;
+  const both = r => `n=${r.n.length}${r.open.length ? ` + ${r.open.length} unpublished` : ''}`;
+  // Solid: published. Outlined: studies matched with unpublished layers.
+  const bars = (id, items, key, head) => {
+    const l = items.map(([k, t, say]) => ({ k, t, say, r: run({ ...S, [key]: k }) })), top = d3.max(l, x => x.r.n.length + x.r.open.length) || 1; $(head).textContent = both(run({ ...S, [key]: 'any' }));
+    $(id).replaceChildren(...l.map(({ k, t, say, r }) => { const a = el('span'), o = el('span', { className: 'o' }); a.style.width = r.n.length / top * 100 + '%'; o.style.width = r.open.length / top * 100 + '%'; o.hidden = !r.open.length; const on = S[key] === k, b = el('button', { type: 'button', ariaLabel: `${say}, ${both(r)}`, onclick: () => set({ [key]: on ? 'any' : k }) }, t, el('div', {}, a, o), el('div', { className: 'v' }, String(r.n.length), r.open.length ? el('i', { textContent: ` +${r.open.length}` }) : '')); b.setAttribute('aria-pressed', on); return b; }));
+  };
+  bars('f1', [1, 2, 3, 4, 5, 6].map(k => ['eq' + k, String(k), `${k} layer${k > 1 ? 's' : ''}`]), 'num', 'f1n');
+  bars('f5', Object.entries(DESIGN).map(([k, t]) => [k, t, t]), 'design', 'f5n');
+  const free = run({ ...S, layers: [] }), pairs = free.n, most = d3.max(LAYERS, ([a]) => pairs.filter(d => published(d, S.min).includes(a)).length) || 1; $('f2n').textContent = both(free);
   $('f2').replaceChildren(el('thead', {}, el('tr', {}, el('th'), ...LAYERS.map(l => el('th', { textContent: l[1], title: l[2] })))), el('tbody', {}, ...LAYERS.map(([a, , an], i) => el('tr', {}, el('th', { textContent: an }), ...LAYERS.map(([b, , bn], j) => {
-    if (j > i) return el('td', { className: 'none' }); const want = i === j ? [a] : KEYS.filter(k => k === a || k === b), c = pairs.filter(d => want.every(l => published(d, S.min).includes(l))).length, step = c ? Math.min(5, Math.ceil(c / most * 5)) : 0;
-    const x = el('button', { type: 'button', textContent: c, ariaLabel: `${i === j ? an : `${an} and ${bn}`}: n=${c}`, title: i === j ? an : `${bn} and ${an}`, onclick: () => { set({ layers: want, mode: 'all' }); } }); x.style.background = c ? RAMP[step] : '#f8f2e6'; x.style.color = step > 3 ? '#fff' : '#171717'; x.className = S.layers.length === want.length && want.every(l => S.layers.includes(l)) && (S.mode === 'all' || want.length === 1) ? 'on' : ''; return el('td', {}, x);
+    if (j > i) return el('td', { className: 'none' }); const want = i === j ? [a] : KEYS.filter(k => k === a || k === b), r = run({ ...S, layers: want, mode: 'all' }), c = r.n.length, step = c ? Math.min(5, Math.ceil(c / most * 5)) : 0;
+    const x = el('button', { type: 'button', ariaLabel: `${i === j ? an : `${an} and ${bn}`}: ${both(r)}`, title: i === j ? an : `${bn} and ${an}`, onclick: () => { set({ layers: want, mode: 'all' }); } }, String(c), r.open.length ? el('i', { textContent: `+${r.open.length}` }) : ''); x.style.background = c ? RAMP[step] : '#f8f2e6'; x.style.color = step > 3 ? '#fff' : '#171717'; x.className = S.layers.length === want.length && want.every(l => S.layers.includes(l)) && (S.mode === 'all' || want.length === 1) ? 'on' : ''; return el('td', {}, x);
   })))));
-  const rows = [...tot.by].map(([c, a]) => ({ c, ...a, pop: pop.get(c), rate: a.stated && pop.get(c) ? a.people / pop.get(c) * 1e6 : null })).sort((a, b) => b.studies - a.studies || b.people - a.people);
-  const per = r => r === null ? '\u2013' : r >= 10 ? fmt(r) : r.toFixed(1); $('f4n').textContent = `n=${got.n.length - tot.nowhere} in ${rows.length}`;
-  $('f4').tBodies[0].replaceChildren(...rows.map(r => el('tr', { onclick: () => { set({ place: (INDIA ? 's:' : 'c:') + r.c, q: '' }); list(); } }, el('td', {}, el('button', { type: 'button', textContent: r.c })), el('td', { className: 'n', textContent: fmt(r.studies) }), ...(INDIA ? [] : [el('td', { className: 'n', textContent: r.stated ? fmt(r.people) : 'not stated' }), el('td', { className: 'n', textContent: per(r.rate) })]))));
+  const home = d => INDIA ? d.state : country(d), extra = d3.rollup(got.open.filter(home), l => l.length, home), none = [...extra.keys()].filter(c => !tot.by.has(c)).map(c => [c, { studies: 0, people: 0, stated: 0 }]);
+  const rows = [...tot.by, ...none].map(([c, a]) => ({ c, ...a, open: extra.get(c) || 0, pop: pop.get(c), rate: a.stated && pop.get(c) ? a.people / pop.get(c) * 1e6 : null })).sort((a, b) => b.studies - a.studies || b.people - a.people || b.open - a.open);
+  const per = r => r === null ? '\u2013' : r >= 10 ? fmt(r) : r.toFixed(1); $('f4n').textContent = `${both({ n: { length: got.n.length - tot.nowhere }, open: got.open.filter(home) })}`;
+  $('f4').tBodies[0].replaceChildren(...rows.map(r => el('tr', { onclick: () => { set({ place: (INDIA ? 's:' : 'c:') + r.c, q: '' }); list(); } }, el('td', {}, el('button', { type: 'button', textContent: r.c })), el('td', { className: 'n', }, fmt(r.studies), r.open ? el('i', { textContent: ` +${r.open}` }) : ''), ...(INDIA ? [] : [el('td', { className: 'n', textContent: r.stated ? fmt(r.people) : 'not stated' }), el('td', { className: 'n', textContent: per(r.rate) })]))));
   if (!INDIA) scatter(rows.filter(r => r.people > 0 && r.pop), S, fmt, per);
 }
 function scatter(rows, S, fmt, per) {

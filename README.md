@@ -36,7 +36,7 @@ First published as Figure 3 of Asthana et al., "The BHARAT study: a multi-modal,
 | Design | Definition | Included studies |
 |---|---|---:|
 | Longitudinal cohort | Participants followed over time by repeat examination, questionnaire, or linkage to registries or health records | 207 |
-| Cross-sectional | One assessment per participant, no planned follow-up | 25 |
+| Cross-sectional | One assessment per participant, no follow-up | 25 |
 | Trial-based | Participants recruited to an intervention trial, including post-trial cohorts | 15 |
 | Biobank | Samples and data stored for unspecified future research | 12 |
 | Case-control | Participants selected by disease status, with controls without the disease | 0 |
@@ -47,7 +47,8 @@ Studies with two or more designs (35 of 226) are counted under each.
 ## Definitions
 
 - **Enrolled:** most recent reported number of participants enrolled.
-- **Omics layers:** genomics, epigenomics, transcriptomics, proteomics, metabolomics, microbiome. A layer is counted when data on healthy or population-based participants have been published. Planned layers are recorded separately.
+- **Omics layers:** genomics, epigenomics, transcriptomics, proteomics, metabolomics, microbiome. A layer is counted when data on healthy or population-based participants have been published. Layers in the protocol, collected, assayed or scheduled, with no data published, are recorded as unpublished (`layers_unpublished`; 20 studies on the map).
+- **Study status:** ongoing (recruitment, follow-up or sample collection in progress), enrollment complete, or not stated. Recorded for studies with unpublished layers, with source and date.
 - **n per layer:** participants recruited as patients are excluded; for case-control datasets, n is the number of controls. Patient samples are listed in `data/omics_layers.csv`. Samples taken before diagnosis are counted and marked.
 - **Participant selection not reported:** eight layers, three of them from ROSMAP (post-mortem brain tissue, donors with and without dementia), are counted. Reasons are in the `sampled` column of `data/omics_layers.csv`.
 - **Panel size:** panels of about 50 proteins or fewer and datasets of fewer than 20 participants were not added in the December 27 recheck.
