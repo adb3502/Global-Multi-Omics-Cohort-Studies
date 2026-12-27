@@ -63,4 +63,4 @@ footer{font-size:15px;color:var(--soft);padding:22px 0 90px}
 .qx{stroke:var(--line)}.ql{stroke:var(--soft)}.qt{font-size:13px;fill:var(--soft)}.qa{font-size:14px;fill:var(--ink)}.qq{font-size:14px;fill:var(--soft);font-weight:600}
 .lab{font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px}#quad .sel{fill:none;stroke:var(--ink);stroke-width:2.4}#quadinfo{min-height:3em}.go{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.say,.say.on{transition:none}#card{animation:none}}
-@media(max-width:699px){h1{font-size:clamp(44px,14vw,66px)}.say h1{max-width:7.2em}.say p{font-size:21px}#list{position:relative;z-index:1;background:var(--bg);margin-top:-120px;padding-top:14px}#zoom{bottom:134px}}
+@media(max-width:699px){h1{font-size:clamp(44px,14vw,66px)}.say h1{max-width:7.2em}.say p{font-size:21px}#list{position:relative;z-index:1;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);margin-top:-120px;padding-top:14px}#zoom{bottom:134px}}

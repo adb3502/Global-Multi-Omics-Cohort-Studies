@@ -44,7 +44,7 @@ function pin(v, g, x, y, keep) {
   for (let i = 0; i < 5; i++) { const w = P(v), [a, b] = w.xy(n), q = w.inv(W / 2 + a - x, v.m + b - y); v.l = lon(q.l); v.p = lat(q.p); if (keep) v.k = k * Math.pow(Math.cos(p0) / Math.cos(v.p), w.t); }
   return v;
 }
-const PLACE = { Europe: [-23, 35.5, 32, 70.5], India: [67, 6.5, 98.5, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -46, 179, -9] };
+const PLACE = { Europe: [-26, 35.5, 32, 70.5], India: [67, 6.5, 98.5, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -46, 179, -9] };
 function fit([w, s, e, n], pad = 0) {
   const y0 = merc(s * RAD), y1 = merc(n * RAD), p = solve(merc, (y0 + y1) / 2), c = Math.cos(p) * R;
   return { l: ((w + e) / 2 - MIDDLE) * RAD, p, k: Math.min((W - pad * 2) / ((e - w) * RAD * c), (box.h - pad * 2) / ((y1 - y0) * c)), m: box.t + box.h / 2 };
@@ -250,14 +250,14 @@ function full(d) {
 // ---------- Hands on the map ----------
 // The gesture gives a pull and a stretch; the map answers by keeping the place under the fingers under them.
 let last = d3.zoomIdentity, k0 = 1;
-zoomer = d3.zoom().scaleExtent([1e-9, 1e9]).filter(e => step === LAST && !anim && (e.type === 'wheel' ? e.ctrlKey || e.metaKey : e.touches && e.touches.length < 2 ? now.k > kmin * 1.05 : !e.button))
-  .on('start', e => { last = e.transform; k0 = now.k; })
+zoomer = d3.zoom().scaleExtent([1e-9, 1e9]).filter(e => step === LAST && (e.type === 'wheel' ? e.ctrlKey || e.metaKey : e.touches && e.touches.length < 2 ? now.k > kmin * 1.05 : !e.button))
+  .on('start', e => { anim = null; last = e.transform; k0 = last.k; })
   .on('zoom', e => {
     if (!e.sourceEvent) return; const T = e.transform, b = cv.getBoundingClientRect(), q = e.sourceEvent.touches?.length ? [...e.sourceEvent.touches] : [e.sourceEvent];
     const x = d3.mean(q, t => t.clientX) - b.left, y = d3.mean(q, t => t.clientY) - b.top, [u, v] = last.apply(T.invert([x, y])), g = P(now).inv(u, v);
     now = pin({ ...now, k: Math.max(kmin * .92, Math.min(kw * 60, now.k * T.k / last.k)) }, g, x, y, true); last = T; draw();
   })
-  .on('end', e => { if (!e.sourceEvent) return; if (now.k < kmin * 1.05) { cv.classList.remove('free'); return go(home(), listed(), .1, 400); } cv.classList.add('free'); if (Math.abs(now.k / k0 - 1) > .02) go({ ...now }, listed(), .1, 260); });
+  .on('end', e => { if (!e.sourceEvent) return; if (now.k < kmin * 1.05) { cv.classList.remove('free'); return go(home(), listed(), .1, 400); } cv.classList.add('free'); if (Math.abs(e.transform.k / k0 - 1) > .02) go({ ...now }, listed(), .1, 260); });
 function by(f, x = W / 2, y = null) { // zooms about a point on screen, or the middle; a second press adds to the first
   const b = anim ? goal : now, k = Math.max(kmin, Math.min(kw * 60, b.k * f));
   go(k === kmin ? home() : pin({ ...b, k }, P(b).inv(x, y ?? b.m), x, y ?? b.m), listed(), .1, 420); cv.classList.toggle('free', k > kmin * 1.05);
