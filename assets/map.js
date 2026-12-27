@@ -13,6 +13,7 @@ const multi = d => d.layers_100_plus >= 2;
 const multiPlanned = d => !multi(d) && d.layers_100_plus + d.layers_planned.split(', ').filter(Boolean).length >= 2;
 // Omics from people aged 30 or younger to 80 or older, or a study built to cover that range.
 const span = d => d.adult_range === 'yes' || d.adult_range === 'planned';
+const ACCESS = { open: 'Some data open', request: 'On request', not_published: 'Not published yet', not_available: 'Not available', not_stated: 'No statement found' };
 const people = d => d.scope ? d.people : d.enrolled;
 const web = u => /^https?:\/\//.test(u);
 let all = [], wider = [], shown = [], picked = [], more = false, opened = null, sort = { key: 'people', dir: -1 };
@@ -107,6 +108,10 @@ function card(d) {
     dl.append(...row('Published omics', pub.length ? pub.map(([l, , n]) => `${n} ${typeof d[l + '_people'] === 'number' ? fmt(d[l + '_people']) : '(people not stated)'}`).join(', ') : 'None yet'));
     if (d.layers_planned) dl.append(...row('Planned, not published', d.layers_planned));
     dl.append(...row('Aging study', d.aging_study === 'yes' ? 'Yes' : ''), ...row('Ages', d.age_min === '' ? '' : d.age_max === '' ? `${d.age_min} and over` : `${d.age_min} to ${d.age_max}`), ...(d.omics_ages || d.adult_range === 'yes' || d.adult_range === 'planned' ? row('Ages with omics', (d.omics_ages ? `${d.omics_ages}, ${d.omics_ages_layer}${d.omics_ages_people === '' ? '' : ` (${fmt(d.omics_ages_people)} people)`}` : 'None yet'), d.omics_ages_note ? el('span', { className: 'sub', textContent: d.omics_ages_note }) : '', d.omics_ages_source ? el('span', { className: 'sub' }, link(d.omics_ages_source)) : '') : []), ...row('Visits', d.visits === 'repeated' ? 'Repeated' : d.visits === 'single' ? 'One' : ''));
+    dl.append(...row('Omics data access', el('span', { className: 'warn', textContent: ACCESS[d.access] }), d.access_details ? el('span', { className: 'sub', textContent: d.access_details }) : ''));
+    if (d.open_data.length) dl.append(...row('Free to download', ...d.open_data.map(o => el('span', { className: 'set' }, `${LAYERS.find(l => l[0] === o.layer)[2]}${o.people ? `, ${fmt(o.people)} people` : ''}: `, el('a', { href: o.url, target: '_blank', rel: 'noopener', textContent: `${o.repository} ${o.accession}`.slice(0, 70) }), el('span', { className: 'sub', textContent: o.contents + (o.terms === 'free download' || !o.terms ? '' : `. Needs a ${o.terms}`) })))));
+    if (d.access_route) dl.append(...row(d.access === 'open' ? 'Ask for the rest' : 'How to ask', d.access_url ? el('a', { href: d.access_url, target: '_blank', rel: 'noopener', textContent: d.access_route }) : d.access_route, ...[['Who can apply', d.access_who], ['Cost', d.access_cost], ['Use', d.access_where]].filter(x => x[1]).map(([k, v]) => el('span', { className: 'sub', textContent: `${k}: ${v}` }))));
+    dl.append(...row('Free summary data', d.access_free_summary), ...row('Access read at', d.access_source ? link(d.access_source) : ''));
     const s = d.sources.split(' ').filter(web); const box = el('span'); s.forEach((u, i) => box.append(i ? ', ' : '', link(u)));
     dl.append(...row('Sources', box), ...row('Checked', d.checked));
   }
@@ -135,7 +140,7 @@ function table() {
     const on = opened === d.id, tr = el('tr', {},
       el('td', {}, el('button', { type: 'button', textContent: d.acronym || d.name, ariaExpanded: String(on), onclick: () => { opened = on ? null : d.id; table(); const again = [...$('rows').querySelectorAll('button[aria-expanded]')].find(x => x.dataset.id === d.id); if (again) again.focus({ preventScroll: true }); } }), el('span', { className: 'sub', textContent: (d.acronym ? d.name + ', ' : '') + d.country + (kind(d) === 'ring' ? '. Counted separately' : kind(d) === 'open' ? '. Listed, not counted' : '') })),
       el('td', { className: 'n' }, d.enrolled === '' ? (kind(d) === 'open' ? 'Not published' : 'Unverified') : fmt(d.enrolled), d.enrolled !== '' && d.enrolled_check !== 'read at the source' ? el('span', { className: 'sub', textContent: 'Unverified' }) : ''),
-      el('td', {}, six(d)));
+      el('td', {}, six(d), el('span', { className: 'sub', textContent: ACCESS[d.access] })));
     const b = tr.querySelector('button'); b.dataset.id = d.id; b.setAttribute('aria-expanded', String(on));
     if (!on) return [tr];
     const cell = el('td', { colSpan: 3 }, card(d), d.lat === '' ? '' : el('button', { type: 'button', className: 'go', textContent: 'Show on the map', onclick: () => { pick([d], true); $('stage').scrollIntoView({ block: 'start' }); } }));
@@ -147,7 +152,9 @@ function table() {
     const place = $('r').value; $('tablehead').textContent = place === 'World' ? 'Cohorts worldwide' : `Cohorts in ${place === 'Middle East' ? 'the ' : ''}${place}`;
     const c = rows.filter(d => kind(d) === 'full'), m = c.filter(multi), p = rows.filter(multiPlanned);
     const plan = rows.filter(d => d.adult_range === 'planned').map(d => d.acronym || d.name);
-    $('count').textContent = $('f').value === 'span'
+    $('count').textContent = $('a').value === 'not_published'
+      ? `${rows.length} ${rows.length === 1 ? 'cohort is' : 'cohorts are'} listed here but not counted, because no omics data are out yet.`
+      : $('f').value === 'span'
       ? `${c.length} counted ${c.length === 1 ? 'cohort has' : 'cohorts have'} omics from people aged 30 or younger to 80 or older.` + (plan.length ? ` ${plan.join(', ')} is shown because it is built to cover that range, but has no omics published yet.` : '')
       : $('f').value.endsWith('multi')
       ? `${m.length} counted ${m.length === 1 ? 'cohort matches' : 'cohorts match'} on published layers.` + (p.length ? ` ${p.length} more ${p.length === 1 ? 'is' : 'are'} shown because of planned layers: ${p.slice(0, 3).map(d => d.acronym || d.name).join(', ')}${p.length > 3 ? ' and others' : ''}.` : '')
@@ -155,6 +162,7 @@ function table() {
   }
 }
 const inRegion = (d, r) => r === 'World' || d.region === r;
+const inAccess = (d, a) => a === 'any' || d.access === a;
 const inType = (d, f) => f === 'all' || (f === 'span' ? span(d) : (!f.startsWith('aging') || d.aging_study === 'yes') && (!f.endsWith('multi') || multi(d) || multiPlanned(d)));
 // Counted cohorts only, and for the two-layer views only those with two layers published.
 const tally = (list, f) => fmt(list.filter(d => kind(d) === 'full' && (!f.endsWith('multi') || multi(d))).length);
@@ -167,17 +175,18 @@ function chartLabels() {
   label(['cr'], v => tally(all.filter(d => inRegion(d, v) && inType(d, $('cs').value)), $('cs').value));
 }
 function filter() {
-  const q = INDIA ? '' : $('q').value.trim().toLowerCase(), f = INDIA ? 'all' : $('f').value, r = INDIA ? 'World' : $('r').value;
+  const q = INDIA ? '' : $('q').value.trim().toLowerCase(), f = INDIA ? 'all' : $('f').value, r = INDIA ? 'World' : $('r').value, a = INDIA ? 'any' : $('a').value;
   const country = all.some(d => d.country.toLowerCase() === q); // a country's own name lists only its cohorts
   const found = all.filter(d => (!q || (country ? [d.country] : [d.name, d.acronym, d.country, d.place]).join(' ').toLowerCase().includes(q)) && [...need].every(l => d[l + '_people'] !== ''));
-  shown = found.filter(d => inRegion(d, r) && inType(d, f));
+  shown = found.filter(d => inRegion(d, r) && inType(d, f) && inAccess(d, a));
   if (!INDIA) {
-    [['q', 'q2'], ['f', 'f2'], ['r', 'r2']].forEach(([a, b]) => { if ($(b).value !== $(a).value) $(b).value = $(a).value; });
+    [['q', 'q2'], ['f', 'f2'], ['r', 'r2'], ['a', 'a2']].forEach(([a, b]) => { if ($(b).value !== $(a).value) $(b).value = $(a).value; });
     document.querySelectorAll('[data-layer]').forEach(b => b.setAttribute('aria-pressed', String(need.has(b.dataset.layer))));
     // Each list says what its own options would give with the other filters as they are.
-    label(['r', 'r2'], v => tally(found.filter(d => inRegion(d, v) && inType(d, f)), f));
-    label(['f', 'f2'], v => { const l = found.filter(d => inRegion(d, r) && inType(d, v)), p = l.filter(d => v === 'span' ? d.adult_range === 'planned' : v.endsWith('multi') && multiPlanned(d)).length; return tally(l, v) + (p ? ` + ${p} planned` : ''); });
-    $('clear').hidden = !q && f === 'all' && r === 'World' && !need.size;
+    label(['r', 'r2'], v => tally(found.filter(d => inRegion(d, v) && inType(d, f) && inAccess(d, a)), f));
+    label(['f', 'f2'], v => { const l = found.filter(d => inRegion(d, r) && inType(d, v) && inAccess(d, a)), p = l.filter(d => v === 'span' ? d.adult_range === 'planned' : v.endsWith('multi') && multiPlanned(d)).length; return tally(l, v) + (p ? ` + ${p} planned` : ''); });
+    label(['a', 'a2'], v => { const l = found.filter(d => inRegion(d, r) && inType(d, f) && inAccess(d, v)); return v === 'not_published' ? `${l.length}, not counted` : tally(l, f); });
+    $('clear').hidden = !q && f === 'all' && r === 'World' && a === 'any' && !need.size;
   }
   if (INDIA && $('w').checked) shown = shown.concat(wider);
   place(); table(); document.dispatchEvent(new Event('cohortfilter'));
@@ -191,15 +200,16 @@ Promise.all([get('data/cohorts.json'), INDIA ? get('boundaries/india_states.geoj
     $('strip').replaceChildren(...wider.map(d => el('tr', {}, el('td', {}, el('button', { type: 'button', textContent: d.acronym || d.name, onclick: () => { pick([d]); $('stage').scrollIntoView({ block: 'start' }); } }), el('span', { className: 'sub', textContent: (d.acronym ? d.name + '. ' : '') + d.place })), el('td', { className: 'n', textContent: fmt(d.people) }), el('td', { className: 'hide', textContent: d.ages }))));
     $('w').onchange = filter;
   } else {
-    $('q').oninput = filter; $('f').onchange = filter; $('r').onchange = () => { filter(); region($('r').value); };
+    $('q').oninput = filter; $('f').onchange = filter; $('a').onchange = filter; $('r').onchange = () => { filter(); region($('r').value); };
     $('more').onclick = () => { more = true; table(); };
     chartLabels(); $('cs').addEventListener('change', chartLabels);
     // The filters over the table and over the map are one set: changing either changes both.
     $('q2').oninput = () => { $('q').value = $('q2').value; filter(); };
     $('f2').onchange = () => { $('f').value = $('f2').value; filter(); };
+    $('a2').onchange = () => { $('a').value = $('a2').value; filter(); };
     $('r2').onchange = () => { $('r').value = $('r2').value; $('r').onchange(); };
     document.querySelectorAll('[data-layer]').forEach(b => { b.onclick = () => { const l = b.dataset.layer; need.has(l) ? need.delete(l) : need.add(l); filter(); }; });
-    $('clear').onclick = () => { $('q').value = ''; $('f').value = 'all'; $('r').value = 'World'; need.clear(); $('r').onchange(); $('q2').focus(); };
+    $('clear').onclick = () => { $('q').value = ''; $('f').value = 'all'; $('r').value = 'World'; $('a').value = 'any'; need.clear(); $('r').onchange(); $('q2').focus(); };
   }
   document.querySelectorAll('th[data-sort] button').forEach(b => { b.onclick = () => { const k = b.parentNode.dataset.sort; sort = { key: k, dir: sort.key === k ? -sort.dir : k === 'name' ? 1 : -1 }; table(); }; });
   $('in').onclick = () => svg.call(zoom.scaleBy, 1.7); $('out').onclick = () => svg.call(zoom.scaleBy, 1 / 1.7); $('reset').onclick = () => svg.call(zoom.transform, d3.zoomIdentity);

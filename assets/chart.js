@@ -46,7 +46,7 @@ function draw() {
   $('quadinfo').textContent = cur ? `${cur.d.country}: ${pop(cur.d.population)} people, ${fmt(cur.d.n)} measured in ${cur.d[set].cohorts} ${cur.d[set].cohorts === 1 ? 'cohort' : 'cohorts'}, or ${per(cur.d.rate)} per million. Largest: ${cur.d[set].top.join(', ')}.` : 'Tap a dot to see its numbers and largest cohorts.';
   if (cur) {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = 'List its cohorts'; b.className = 'go';
-    b.onclick = () => { $('r').value = 'World'; $('f').value = set; $('q').value = cur.d.country; $('r').onchange(); $('tablehead').scrollIntoView({ block: 'start' }); };
+    b.onclick = () => { $('r').value = 'World'; $('a').value = 'any'; $('f').value = set; $('q').value = cur.d.country; $('r').onchange(); $('tablehead').scrollIntoView({ block: 'start' }); };
     $('quadinfo').append(document.createElement('br'), b);
   }
   const none = data.countries.filter(c => c.population >= BIG && !c[set].people).map(c => c.country);

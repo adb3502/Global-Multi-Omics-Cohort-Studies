@@ -68,3 +68,4 @@ th[aria-sort] button{color:var(--ink)}th[aria-sort=descending] button::after{con
 .more-row td{background:color-mix(in srgb,var(--land) 35%,var(--bg));padding:12px}.more-row dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 14px;margin:8px 0}.more-row dt{color:var(--soft)}.more-row dd{margin:0;overflow-wrap:anywhere}
 td .go,.go{border:1px solid var(--soft);padding:8px 12px;min-height:44px;text-decoration:none;margin-top:6px}
 @media(max-width:640px){.more-row dl{grid-template-columns:7em minmax(0,1fr)}}
+.set{display:block;margin-bottom:6px}
