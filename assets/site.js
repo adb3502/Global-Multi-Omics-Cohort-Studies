@@ -111,7 +111,9 @@ function aim(ms = 900) {
   const lit = listed(), r = $('r').value, l = nodes.filter(n => lit(n.d)); frame(3);
   let c = view('World');
   if (r !== 'World') c = view(r);
-  else if (picked && lit(picked)) { const n = nodes.find(m => m.d === picked); c = { x: n.x, y: n.y, k: Math.max(now.k, kw * 5) }; }
+  else if (picked && lit(picked)) { const n = nodes.find(m => m.d === picked); c = { x: n.x, y: n.y, k: Math.max(now.k, kw * 5) };
+    // Keep the dot in the part of the map that the card leaves open.
+    const p = $('card'), mid = box.t + box.h * box.up; if (!p.hidden) W < 760 ? c.y += (mid - Math.max(box.t + 24, (box.t + H - p.offsetHeight) / 2)) / c.k : c.x += Math.min(p.offsetWidth, W / 3) / 2 / c.k; }
   else if ($('q').value.trim() === 'India') c = view('India');
   else if (l.length && l.length < nodes.length) { const b = [d3.min(l, n => n.x) - 14, d3.min(l, n => n.y) - 14, d3.max(l, n => n.x) + 14, d3.max(l, n => n.y) + 14], f = fit(b, 24); c = f.k < kw * 1.4 ? c : { ...f, k: Math.min(f.k, kw * 9) }; }
   go(c, lit, .1, ms); cv.classList.toggle('free', c.k > kw * 1.2);
@@ -137,7 +139,7 @@ function filter(move = true) {
   document.querySelectorAll('[data-try]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.try === 'India' ? q === 'india' : b.dataset.try === 'aging' ? f === 'aging' : a === 'open')));
   const c = shown.filter(d => counted(d) && (!f.endsWith('multi') || multi(d))), shared = q && c.filter(d => parts(d).length > 1 && parts(d).some(p => p.toLowerCase() === q)).length, rest = shown.length - c.length;
   $('count').textContent = !shown.length ? 'Nothing matches. Try a country.' : shown.length === all.length ? 'Tap a dot. Hollow dots are listed but not counted.'
-    : `${plural(c.length - shared)}${shared ? `, ${shared} shared with another country` : ''}${rest ? `, and ${rest} not counted (hollow)` : ''}.`;
+    : !c.length ? `${plural(rest)}, listed but not counted.` : `${plural(c.length - shared)}${shared ? `, ${shared} shared with another country` : ''}${rest ? `, and ${rest} not counted (hollow)` : ''}.`;
   if (picked && !shown.includes(picked)) close(); more = false; table(); if (move && step === 3) aim();
   document.dispatchEvent(new Event('cohortfilter'));
 }
@@ -176,14 +178,15 @@ function pick(d, move) {
     ...row(pub.length ? 'What it measured' : 'What it plans to measure', pub.length ? cap(pub.map(p => p[1].toLowerCase()).join(', ')) : d.layers_planned ? cap(LAYERS.filter(l => d.layers_planned.includes(l[0])).map(l => l[1].toLowerCase()).join(', ')) : 'Nothing published yet'),
     ...row('Can you use the data?', ACCESS[d.access], d.access_route ? el('span', { className: 'sub' }, d.access === 'open' ? 'For the rest: ' : 'Ask through ', d.access_url ? el('a', { href: d.access_url, target: '_blank', rel: 'noopener', textContent: d.access_route }) : d.access_route) : ''));
   const src = d.sources.split(' ').filter(web), copy = el('button', { type: 'button', textContent: 'Copy link' });
-  copy.onclick = () => navigator.clipboard.writeText(location.href.replace(/#.*/, '') + '#study-' + d.id).then(() => copy.textContent = 'Copied', () => copy.textContent = 'Copy it from the address bar');
+  copy.onclick = () => navigator.clipboard.writeText((window.SHARE || location.href.replace(/#.*/, '')) + '#study-' + d.id).then(() => copy.textContent = 'Copied', () => copy.textContent = 'Copy it from the address bar');
   const h = el('h3', { id: 'cardname', tabIndex: -1, textContent: label(d) });
   c.replaceChildren(h, el('p', { className: 'where', textContent: [d.acronym && d.acronym !== d.name ? d.name : '', [d.place, d.country].filter((x, i, l) => x && l.indexOf(x) === i).join(', ')].filter(Boolean).join('. ') }),
     el('button', { type: 'button', className: 'x', ariaLabel: 'Close', textContent: '\u00d7', onclick: close }), dl,
     el('p', { className: 'acts' }, src[0] ? el('a', { href: src[0], target: '_blank', rel: 'noopener', textContent: 'Read the source' }) : '', copy), el('details', {}, el('summary', { textContent: 'More details' }), full(d)));
   c.hidden = false; c.scrollTop = 0; h.focus({ preventScroll: true });
   try { history.replaceState(null, '', '#study-' + d.id); } catch {}
-  if (move) { toFinder(); aim(); } else if (!anim) draw();
+  const n = nodes.find(m => m.d === d), hid = step === 3 && where() === 3 && n && (W < 760 ? n.sy > H - c.offsetHeight - 20 : n.sx > W - c.offsetWidth - 20);
+  if (move) { toFinder(); aim(); } else if (hid && !anim) aim(500); else if (!anim) draw();
 }
 function close() { if (!picked) return; picked = null; $('card').hidden = true; try { history.replaceState(null, '', location.pathname + location.search); } catch {} back?.focus?.({ preventScroll: true }); back = null; if (!anim) draw(); }
 function full(d) {
