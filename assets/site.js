@@ -124,7 +124,7 @@ function area(name) {
   const box = f ? [...f.main] : [Infinity, Infinity, -Infinity, -Infinity], more = [...box]; l.forEach(n => { const x = n.l / RAD + MIDDLE, y = n.p / RAD; more[0] = Math.min(more[0], x - .4); more[1] = Math.min(more[1], y - .4); more[2] = Math.max(more[2], x + .4); more[3] = Math.max(more[3], y + .4); });
   const wideView = fit(more, 14, HEAD), v = f && wideView.k < fit(box, 14, HEAD).k * .5 ? fit(box, 14, HEAD) : wideView; return lift({ ...v, k: Math.min(v.k, kw * 16) }, HEAD);
 }
-const base = () => Math.max(2.3, Math.min(4.2, 1.4 + W / 420)), rad = k => base() * Math.min(touch.matches ? 4 : 2.5, Math.pow(Math.max(1, k / kw), touch.matches ? .7 : .42));
+const base = () => Math.max(2.3, Math.min(4.2, 1.4 + W / 420)), rad = k => base() * (INDIA ? .8 : 1) * Math.min(touch.matches ? 4 : 2.5, Math.pow(Math.max(1, k / kw), touch.matches ? .7 : .42));
 const close2 = k => k > kw * 1.9; // close enough to one place for its dots to be told apart
 const dotsOn = k => mode === 'dots' || (INDIA ? k > kmin * 1.7 : close2(k));
 // Dots that share a spot are moved apart enough to see and tap each one.
