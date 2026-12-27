@@ -37,20 +37,20 @@ function P(v) {
   return { t, c, S, X0, Y0, xy: n => [W / 2 + S * (n.l * (n.f + (c - n.f) * t) - X0), v.m - S * (n.e + (c * n.m - n.e) * t - Y0)],
     inv: (x, y) => { const p = solve(high, Y0 - (y - v.m) / S), f = ee(p)[0]; return { p, l: ((x - W / 2) / S + X0) / (f + (c - f) * t) }; } };
 }
-const lat = p => Math.max(-.98, Math.min(1.3, p)), lon = l => Math.max(-3.05, Math.min(3.05, l));
+const lat = p => Math.max(-.98, Math.min(1.3, p)), lon = l => Math.max(-3.1, Math.min(3.1, l));
 // Moves view v so that place g lands on screen point x, y.
 function pin(v, g, x, y, keep) {
   const n = spot(g.l / RAD + MIDDLE, g.p / RAD), k = v.k, p0 = v.p;
   for (let i = 0; i < 5; i++) { const w = P(v), [a, b] = w.xy(n), q = w.inv(W / 2 + a - x, v.m + b - y); v.l = lon(q.l); v.p = lat(q.p); if (keep) v.k = k * Math.pow(Math.cos(p0) / Math.cos(v.p), w.t); }
   return v;
 }
-const PLACE = { Europe: [-26, 35.5, 32, 70.5], India: [67, 6.5, 98.5, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -46, 179, -9] };
+const PLACE = { Europe: [-26, 35.5, 32, 70.5], India: [67, 6.5, 98.5, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -47, 191, -9] };
 function fit([w, s, e, n], pad = 0) {
   const y0 = merc(s * RAD), y1 = merc(n * RAD), p = solve(merc, (y0 + y1) / 2), c = Math.cos(p) * R;
   return { l: ((w + e) / 2 - MIDDLE) * RAD, p, k: Math.min((W - pad * 2) / ((e - w) * RAD * c), (box.h - pad * 2) / ((y1 - y0) * c)), m: box.t + box.h / 2 };
 }
-// The world view reaches from the westernmost dot (Hawaii) to the easternmost (Fiji).
-const ENDS = [spot(-157.9, 21.3), spot(178.5, -18)];
+// The world view reaches from the westernmost dot (Hawaii) to the easternmost (Samoa, just past the date line).
+const ENDS = [spot(-157.9, 21.3), spot(188.3, -13.8)];
 function world() {
   const [a, b] = ENDS.map(n => n.l * n.f), hi = ee(77 * RAD)[1], lo = ee(-55 * RAD)[1], k = Math.min((W - base() * 2 - 8) / (b - a), (box.h - 6) / (hi - lo)) / R, p = solve(q => ee(q)[1], (hi + lo) / 2), tall = (hi - lo) * R * k;
   return { l: (a + b) / 2 / ee(p)[0], p, k, m: box.t + tall / 2 + Math.max(0, box.h - tall) * box.up };
@@ -282,7 +282,7 @@ Promise.all([get('data/cohorts.json'), get('boundaries/world.topojson'), INDIA ?
   all = shown = INDIA ? c.filter(d => d.country.includes('India')).concat(w.map(same)) : c;
   const f = topojson.feature(m, m.objects.countries).features, only = g => g.properties.name === 'India';
   land = shape(f.filter(g => g.properties.name !== 'Antarctica' && !only(g))); india = shape(f.filter(only)); if (st) states = shape(st.features);
-  nodes = all.filter(d => d.lat !== '').map(d => ({ d, ...spot(+d.lon, +d.lat), o: [0, 0], a: 0, sx: -99, sy: -99 }));
+  nodes = all.filter(d => d.lat !== '').map(d => ({ d, ...spot(+d.lon < MIDDLE - 180 ? +d.lon + 360 : +d.lon, +d.lat), o: [0, 0], a: 0, sx: -99, sy: -99 }));
   W = 0; size(); ready = true; d3.select(cv).call(zoomer).on('dblclick.zoom', null); filter(false); table();
   let t; $('q').oninput = () => { hits(); clearTimeout(t); t = setTimeout(filter, 260); }; $('q').onkeydown = e => { if (e.key === 'Enter') { $('hits').hidden = true; $('q').blur(); filter(); } if (e.key === 'Escape') $('hits').hidden = true; };
   $('q').onfocus = () => { toFinder(); $('filters').hidden = true; $('filt')?.setAttribute('aria-expanded', 'false'); hits(); };
