@@ -164,7 +164,7 @@ function filter() {
     $('clear').hidden = !q && f === 'all' && r === 'World' && !need.size;
   }
   if (INDIA && $('w').checked) shown = shown.concat(wider);
-  place(); table();
+  place(); table(); document.dispatchEvent(new Event('cohortfilter'));
 }
 const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 Promise.all([get('data/cohorts.json'), INDIA ? get('boundaries/india_states.geojson') : get('boundaries/world.topojson'), INDIA ? get('data/india_aging_studies_without_omics.json') : []]).then(([c, m, w]) => {

@@ -22,8 +22,9 @@
 <h2>Population against people measured</h2>
 <p>Each dot is a country. People measured are those with published omics data, taking the largest dataset from each counted cohort.</p>
 <div class="controls"><label for="cs">Cohorts<select id="cs"><option value="all">All counted</option><option value="multi">2+ layers published</option><option value="aging">Aging studies</option></select></label>
-<label for="cy">Scale<select id="cy"><option value="people">People measured</option><option value="rate">Per million residents</option></select></label></div>
-<div class="key"><span><svg width="14" height="14"><circle class="cd sa" cx="7" cy="7" r="6"/></svg>South Asia</span><span><svg width="14" height="14"><circle class="cd" cx="7" cy="7" r="6"/></svg>Other countries</span></div>
+<label for="cy">Scale<select id="cy"><option value="people">People measured</option><option value="rate">Per million residents</option></select></label>
+<label for="cr">Highlight a region<select id="cr"><option>World</option><option>North America</option><option>Latin America</option><option>Europe</option><option>Africa</option><option>Middle East</option><option>South Asia</option><option>East Asia</option><option>Southeast Asia</option><option>Oceania</option></select></label></div>
+<div class="key" id="quadkey" hidden><span><svg width="14" height="14"><circle class="cd sa" cx="7" cy="7" r="6"/></svg><span id="quadarea"></span></span><span><svg width="14" height="14"><circle class="cd" cx="7" cy="7" r="6"/></svg>Other countries</span></div>
 <svg id="quad" role="img" aria-label="Scatter chart of countries by population and people measured. The table under it has the same numbers."></svg>
 <p id="quadinfo" aria-live="polite"></p>
 <p class="small" id="quadnote"></p>

@@ -10,7 +10,7 @@ const per = n => n >= 10 ? fmt(n) : n.toFixed(1);
 let data, picked = null, pts = [];
 function draw() {
   const W = $('quad').clientWidth || 600, H = Math.round(Math.max(380, Math.min(560, W * .72))), m = { l: 44, r: 14, t: 24, b: 46 };
-  const set = $('cs').value, rate = $('cy').value === 'rate';
+  const area = $('r').value, set = $('cs').value, rate = $('cy').value === 'rate';
   const rows = data.countries.filter(c => c[set].people > 0).map(c => ({ ...c, n: c[set].people, rate: c[set].people / c.population * 1e6 }));
   const val = d => rate ? d.rate : d.n, avg = d3.sum(rows, d => d.n) / data.world * 1e6, cut = rate ? avg : CUT[set];
   const x = d3.scaleLog([1.5e5, 2.2e9], [m.l, W - m.r]);
@@ -29,10 +29,10 @@ function draw() {
   pts = rows.map(d => ({ d, x: x(d.population), y: y(val(d)) }));
   const R = W < 500 ? 4.5 : 5.5;
   pts.forEach(p => taken.push([p.x - R, p.y - R, p.x + R, p.y + R]));
-  pts.sort((a, b) => (a.d.region === 'South Asia') - (b.d.region === 'South Asia'));
-  svg.append('g').selectAll('circle').data(pts).join('circle').attr('class', p => 'cd' + (p.d.region === 'South Asia' ? ' sa' : '')).attr('cx', p => p.x).attr('cy', p => p.y).attr('r', R);
-  // South Asia is named first, then the most populous; a name that would cover something is left off.
-  [...pts].sort((a, b) => (b.d.region === 'South Asia') - (a.d.region === 'South Asia') || b.d.population - a.d.population).forEach(p => {
+  pts.sort((a, b) => (a.d.region === area) - (b.d.region === area));
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('class', p => 'cd' + (p.d.region === area ? ' sa' : '')).attr('cx', p => p.x).attr('cy', p => p.y).attr('r', R);
+  // The picked region is named first, then the most populous; a name that would cover something is left off.
+  [...pts].sort((a, b) => (b.d.region === area) - (a.d.region === area) || b.d.population - a.d.population).forEach(p => {
     const t = SHORT[p.d.country] || p.d.country, w = t.length * 6.9 + 2;
     for (const [dx, dy, a] of [[R + 3, 4, 'start'], [-R - 3, 4, 'end'], [0, -R - 4, 'middle'], [0, R + 13, 'middle']]) {
       const X = p.x + dx, Y = p.y + dy, l = a === 'start' ? X : a === 'end' ? X - w : X - w / 2, b = [l, Y - 11, l + w, Y + 3];
@@ -40,6 +40,7 @@ function draw() {
       taken.push(b); text('lab', X, Y, t, a); break;
     }
   });
+  $('quadkey').hidden = area === 'World'; $('quadarea').textContent = area; $('cr').value = area;
   const cur = picked && pts.find(p => p.d.country === picked);
   if (cur) svg.append('circle').attr('class', 'sel').attr('cx', cur.x).attr('cy', cur.y).attr('r', R + 4);
   $('quadinfo').textContent = cur ? `${cur.d.country}: ${pop(cur.d.population)} people, ${fmt(cur.d.n)} measured in ${cur.d[set].cohorts} ${cur.d[set].cohorts === 1 ? 'cohort' : 'cohorts'}, or ${per(cur.d.rate)} per million. Largest: ${cur.d[set].top.join(', ')}.` : 'Tap a dot to see its numbers and largest cohorts.';
@@ -54,6 +55,8 @@ function draw() {
 }
 fetch('data/countries.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
   data = d; draw(); $('cs').onchange = draw; $('cy').onchange = draw;
+  $('cr').onchange = () => { $('r').value = $('cr').value; $('r').onchange(); };
+  document.addEventListener('cohortfilter', draw);
   const near = e => { const [X, Y] = d3.pointer(e, $('quad')); const p = d3.least(pts, p => Math.hypot(p.x - X, p.y - Y)); return p && Math.hypot(p.x - X, p.y - Y) < 28 ? p.d.country : null; };
   $('quad').onclick = e => { picked = near(e); draw(); };
   $('quad').onpointermove = e => { if (e.pointerType !== 'mouse') return; const n = near(e); if (n && n !== picked) { picked = n; draw(); } };

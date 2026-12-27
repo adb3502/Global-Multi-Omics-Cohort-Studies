@@ -54,7 +54,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:18px 0 40px;font
 @media(min-width:1000px){.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 40px;align-items:start}.two #panel{margin-top:0;border-top:0;padding-top:0}}
 @media(max-width:640px){table{font-size:14px}.hide{display:none}td,th{padding-right:8px}#panel dl{grid-template-columns:7.2em minmax(0,1fr)}.controls label{flex:1 1 45%}.controls select{width:100%}.controls .search{flex-basis:100%}}
 #quad{display:block;width:100%;cursor:pointer}
-.cd{fill:var(--none);fill-opacity:.72;stroke:var(--halo);stroke-width:1}.cd.sa{fill:var(--l2);fill-opacity:1}
+.cd{fill:var(--none);fill-opacity:.72;stroke:var(--halo);stroke-width:1}.cd.sa{fill:var(--age);fill-opacity:1}
+[hidden]{display:none!important}
 .qx{stroke:var(--line);stroke-width:1}.ql{stroke:var(--none);stroke-width:1.2}
 .qt{font-size:12px;fill:var(--soft)}.qa{font-size:13px;fill:var(--ink)}.qq{font-size:13px;fill:var(--soft);font-weight:600}
 #quadinfo{min-height:3.1em;margin-top:10px}
