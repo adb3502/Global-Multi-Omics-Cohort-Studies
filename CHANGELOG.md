@@ -1,0 +1,30 @@
+# Change log
+
+## December 27, 2026
+
+Every row of the published table was checked against the cohort's own papers or site, and a wider search added missing cohorts.
+
+**Data**
+
+- The map now counts 226 cohorts: 55 from the published table and 171 added.
+- Of the other 47 rows in the published table, 12 are drawn as rings (hospital, case-control or similar recruitment), 9 have no published omics yet, 6 are inside another listed cohort and 20 are no longer drawn. `data/changes_since_paper.csv` gives the reason for each.
+- 29 enrollment figures changed by more than 10%. The usual reasons were a newer count, or a target, sample total or genotyped subset in place of people enrolled.
+- 47 pins moved by more than 100 km. Most now sit at the coordinating center instead of a country's midpoint.
+- The 0 to 5 omics score is replaced by a count of published layers. Planned layers are listed apart.
+- Every value has a source link and a check date. Totals that couldn't be confirmed are marked unverified.
+
+**India**
+
+- New India map with ten counted cohorts. Added since the paper: LASI-DAD, SANSCOG, the Tata Longitudinal Study of Aging, LoCARPoN, GARBH-Ini, cVEDA, the Pune Maternal Nutrition Study, Mumbai's SARAS KIDS and IndiGen.
+- 13 aging studies without published omics are shown apart.
+- BHARAT's enrollment target is now 6,000, the pilot target for Karnataka and Gujarat combined (study team, December 2026). The protocol paper said 5,000.
+
+**Map**
+
+- India is drawn with its official external boundary as published by the Survey of India.
+- New design with search, filters, region views and a table, and it works on a phone.
+- The published version moved to `published-2026/`. The map file itself is unchanged.
+
+## January 13, 2026
+
+Version published with the paper: 102 cohorts. Kept at `published-2026/`.
