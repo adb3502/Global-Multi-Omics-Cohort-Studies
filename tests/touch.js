@@ -2,7 +2,7 @@
 // It checks how the page answers those events. It can't check the browser's own scrolling, which needs a real phone.
 // Set window.TOUCH = { page, w, h, run } before this script, or use ?page=india.html&w=360&h=740&run=0 in the address.
 const q = new URLSearchParams(location.search), O = { page: q.get('page') || 'index.html', w: +(q.get('w') || 390), h: +(q.get('h') || 780), run: q.get('run') !== '0', ...(window.TOUCH || {}) };
-const f = document.getElementById('f'), out = document.getElementById('out'), log = []; f.width = O.w; f.height = O.h; let bad = 0, n = 0;
+const still = { matches: false }, f = document.getElementById('f'), out = document.getElementById('out'), log = []; f.width = O.w; f.height = O.h; let bad = 0, n = 0;
 const say = t => { log.push(t); out.textContent = log.join('\n'); }, ok = (t, v, more = '') => { n++; if (!v) bad++; say(`${v ? 'ok  ' : 'FAIL'} ${t} ${more}`); };
 const root = new URL('../', document.baseURI).href, text = u => fetch(new URL(u, root)).then(r => r.text()), wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
@@ -10,13 +10,13 @@ const root = new URL('../', document.baseURI).href, text = u => fetch(new URL(u,
   h = h.replace(css[0], '<style>' + await text(css[1]) + '</style>');
   const code = await Promise.all(js.map(m => text(m[1]))); js.forEach(m => h = h.replace(m[0], ''));
   h = h.replace('<head>', `<head><base href="${root}">`); const d = f.contentDocument; d.open(); d.write(h); d.close();
-  const w = f.contentWindow; Object.defineProperty(w.navigator, 'maxTouchPoints', { value: 5 }); const mm = w.matchMedia.bind(w); w.matchMedia = x => x.includes('pointer:coarse') ? { matches: true } : mm(x);
+  const w = f.contentWindow; Object.defineProperty(w.navigator, 'maxTouchPoints', { value: 5 }); const mm = w.matchMedia.bind(w); w.matchMedia = x => x.includes('pointer:coarse') ? { matches: true } : x.includes('reduced-motion') ? still : mm(x);
   code.forEach(c => { const s = d.createElement('script'); s.textContent = c; d.body.append(s); });
   for (let i = 0; i < 100 && !w.cohortMap; i++) await wait(100); await wait(600); say(`${O.page}, ${O.w} by ${O.h}`); if (O.run) await run(w, d); say(`${n} checks, ${bad} failed`);
 })().catch(e => say('ERROR ' + e.stack));
 
 async function run(w, d) {
-  const M = w.cohortMap, cv = d.getElementById('map'), $ = id => d.getElementById(id), box = () => cv.getBoundingClientRect(), rest = async () => { await wait(60); for (let i = 0; i < 60 && !M.still(); i++) await wait(50); };
+  const M = w.cohortMap, cv = d.getElementById('map'), $ = id => d.getElementById(id), box = () => cv.getBoundingClientRect(), rest = async () => { await wait(still.matches ? 0 : 60); for (let i = 0; i < 60 && !M.still(); i++) await wait(50); };
   const touch = (type, pts, all = pts) => { const b = box(), t = pts.map(([x, y], i) => new w.Touch({ identifier: i, target: cv, clientX: b.left + x, clientY: b.top + y })); cv.dispatchEvent(new w.TouchEvent(type, { bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : t, targetTouches: type === 'touchend' ? [] : t, changedTouches: t })); };
   const move = async (from, to, steps = 12) => { touch('touchstart', from); for (let i = 1; i <= steps; i++) { touch('touchmove', from.map((p, k) => p.map((v, j) => v + (to[k][j] - v) * i / steps))); await wait(8); } touch('touchend', to); await rest(); };
   const tap = async (x, y) => { touch('touchstart', [[x, y]]); touch('touchend', [[x, y]]); const b = box(); cv.dispatchEvent(new w.PointerEvent('click', { bubbles: true, cancelable: true, clientX: b.left + x, clientY: b.top + y, pointerType: 'touch' })); await rest(); };
@@ -31,9 +31,10 @@ async function run(w, d) {
   await move([[W / 2 - 80, H / 2], [W / 2 + 80, H / 2]], [[W / 2 - 30, H / 2], [W / 2 + 30, H / 2]]); ok('pinching in at the full view springs back', Math.abs(M.view().k - M.top()) < 1e-6);
   $('in').click(); await rest(); ok('+ doubles', Math.abs(M.view().k / M.top() - 2) < .02); $('out').click(); await rest(); ok('\u2212 goes back', Math.abs(M.view().k - M.top()) < 1e-6);
   // Every cohort: how many taps from the full view to its record?
+  still.matches = true; // no animation from here on, for speed
   const all = M.dots(), taps = [], wrong = []; for (const c of all) {
     await world(); let k = 0, open = false; while (k < 6 && !open) { const p = M.dots().find(x => x.id === c.id); if (!p || p.x < 0 || p.x > W || p.y < 0 || p.y > H) break; await tap(p.x, p.y); k++; open = !$('card').hidden; }
-    const got = $('card').dataset.id; if (open && got === c.id) taps.push(k); else wrong.push(`${c.id} (${open ? 'opened ' + got : 'not reached'}, ${k} taps)`); out.textContent = log.join('\n') + `\n${taps.length + wrong.length} of ${all.length}`;
+    const got = $('card').dataset.id; if (open && got === c.id) taps.push(k); else wrong.push(`${c.id} (${open ? 'opened ' + got : 'not reached'}, ${k} taps)`); if (all.indexOf(c) % 10 === 0) out.textContent = log.join('\n') + `\n${taps.length + wrong.length} of ${all.length}`;
   }
   const count = {}; taps.forEach(k => count[k] = (count[k] || 0) + 1); ok('every dot on the map can be opened by tapping it', !wrong.length, `taps needed: ${Object.entries(count).map(([k, c]) => `${k}: ${c}`).join(', ')}${wrong.length ? '. Missed ' + wrong.join('; ') : ''}`);
   await world(); if (!india) { const s = M.xy((78 - 11) * Math.PI / 180, 21 * Math.PI / 180); await tap(...s); ok('a tap on India filters to India', M.state().place === 'c:India', M.state().place); const s2 = M.dots().filter(x => x.x > 0 && x.x < W && x.y > 0 && x.y < H).length; ok('and its dots are in view', s2 >= 10, s2); await world(); }

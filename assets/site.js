@@ -103,23 +103,26 @@ function pin(v, g, x, y, keep) {
   for (let i = 0; i < 5; i++) { const w = P(v), [a, b] = w.xy(n), q = w.inv(W / 2 + a - x, H / 2 + b - y); v.l = lon(q.l); v.p = lat(q.p); if (keep) v.k = k * Math.pow(Math.cos(p0) / Math.cos(v.p), w.t); }
   return v;
 }
+// On a phone the buttons sit in a strip along the foot of the map, so places are fitted above it.
+let foot = 0;
+const lift = v => foot ? pin({ ...v }, { l: v.l, p: v.p }, W / 2, (H - foot) / 2, true) : v;
 const PLACE = { Europe: [-26, 35.5, 32, 70.5], India: [67, 6.5, 98.5, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -47, 191, -9] };
 function fit([w, s, e, n], pad = 10) {
   const y0 = merc(s * RAD), y1 = merc(n * RAD), p = solve(merc, (y0 + y1) / 2), c = Math.cos(p) * R;
-  return { l: ((w + e) / 2 - MIDDLE) * RAD, p, k: Math.min((W - pad * 2) / ((e - w) * RAD * c), (H - pad * 2) / ((y1 - y0) * c)) };
+  return { l: ((w + e) / 2 - MIDDLE) * RAD, p, k: Math.min((W - pad * 2) / ((e - w) * RAD * c), (H - foot - pad * 2) / ((y1 - y0) * c)) };
 }
 // The world view reaches from the westernmost dot (Hawaii) to the easternmost (Samoa, just past the date line).
 const ENDS = [spot(-157.9, 21.3), spot(188.3, -13.8)];
 function world() {
-  const [a, b] = ENDS.map(n => n.l * n.f), hi = ee(77 * RAD)[1], lo = ee(-55 * RAD)[1], k = Math.min((W - base() * 2 - 8) / (b - a), (H - 6) / (hi - lo)) / R, p = solve(q => ee(q)[1], (hi + lo) / 2);
+  const [a, b] = ENDS.map(n => n.l * n.f), hi = ee(77 * RAD)[1], lo = ee(-55 * RAD)[1], k = Math.min((W - base() * 2 - 8) / (b - a), (H - foot - 6) / (hi - lo)) / R, p = solve(q => ee(q)[1], (hi + lo) / 2);
   return { l: (a + b) / 2 / ee(p)[0], p, k };
 }
-const top = () => INDIA ? fit(PLACE.India, 6) : world();
+const top = () => lift(INDIA ? fit(PLACE.India, 6) : world());
 // A place fills the map: its largest piece of land, and its cohorts unless one sits far away.
 function area(name) {
   const f = areas.find(a => a.name === name), l = nodes.filter(n => INDIA ? n.d.state === name : F.parts(n.d).includes(name) && F.country(n.d) === name); if (!f && !l.length) return top();
   const box = f ? [...f.main] : [Infinity, Infinity, -Infinity, -Infinity], more = [...box]; l.forEach(n => { const x = n.l / RAD + MIDDLE, y = n.p / RAD; more[0] = Math.min(more[0], x - .4); more[1] = Math.min(more[1], y - .4); more[2] = Math.max(more[2], x + .4); more[3] = Math.max(more[3], y + .4); });
-  const wideView = fit(more, 18), v = f && wideView.k < fit(box, 18).k * .5 ? fit(box, 18) : wideView; return { ...v, k: Math.min(v.k, kw * 16) };
+  const wideView = fit(more, 18), v = f && wideView.k < fit(box, 18).k * .5 ? fit(box, 18) : wideView; return lift({ ...v, k: Math.min(v.k, kw * 16) });
 }
 const base = () => Math.max(2.3, Math.min(4.2, 1.4 + W / 420)), rad = k => base() * Math.min(touch.matches ? 4 : 2.5, Math.pow(Math.max(1, k / kw), touch.matches ? .7 : .42));
 const close2 = k => k > kw * 1.9; // close enough to one place for its dots to be told apart
@@ -150,13 +153,13 @@ function aim(move, ms) {
   const q = F.words(S.q), nation = nations?.has(q) && places().find(c => c.toLowerCase() === q); let c = now;
   if (picked) c = near(picked);
   else if (move) {
-    c = S.place.startsWith('r:') ? fit(PLACE[S.place.slice(2)]) : S.place !== 'World' ? area(S.place.slice(2)) : nation ? area(nation) : top();
+    c = S.place.startsWith('r:') ? lift(fit(PLACE[S.place.slice(2)])) : S.place !== 'World' ? area(S.place.slice(2)) : nation ? area(nation) : top();
     const s = new Set([...got.n, ...got.rest]), l = nodes.filter(n => s.has(n.d));
-    if (q && !nation && S.place === 'World' && l.length) { const x = l.map(n => n.l / RAD + MIDDLE), y = l.map(n => n.p / RAD), v = fit([d3.min(x) - 5, d3.min(y) - 5, d3.max(x) + 5, d3.max(y) + 5]); if (v.k > kmin * 1.4) c = { ...v, k: Math.min(v.k, kw * 8) }; }
+    if (q && !nation && S.place === 'World' && l.length) { const x = l.map(n => n.l / RAD + MIDDLE), y = l.map(n => n.p / RAD), v = fit([d3.min(x) - 5, d3.min(y) - 5, d3.max(x) + 5, d3.max(y) + 5]); if (v.k > kmin * 1.4) c = lift({ ...v, k: Math.min(v.k, kw * 8) }); }
   }
   go({ ...c }, ms);
 }
-function near(d) { const n = nodes.find(m => m.d === d); return n ? { l: n.l, p: n.p, k: Math.max(now.k, INDIA ? kmin * 1.8 : kw * 5) } : now; }
+function near(d) { const n = nodes.find(m => m.d === d); return n ? lift({ l: n.l, p: n.p, k: Math.max(now.k, INDIA ? kmin * 1.8 : kw * 5) }) : now; }
 // Outlines are kept as coordinates and turned into a path for the mix of projections in use.
 function shape(name, features) {
   const rings = features.flatMap(g => (g.geometry.type === 'Polygon' ? [g.geometry.coordinates] : g.geometry.coordinates).flat()).map(c => {
@@ -270,7 +273,7 @@ function hover(e) {
 }
 function size() {
   const w = $('mapbox').clientWidth, h = $('mapbox').clientHeight; if (!w || !h || (w === W && h === H)) return; const first = !W, stay = goal.k > kmin * 1.05;
-  W = w; H = h; dpr = Math.min(2.5, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; if (!areas.length) return; const r0 = kmin; kw = world().k; kmin = top().k;
+  W = w; H = h; dpr = Math.min(2.5, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; if (!areas.length) return; const r0 = kmin; foot = split() ? 0 : 48; kw = world().k; kmin = top().k;
   if (!first && stay && S.place === 'World' && !S.q) go({ ...goal, k: goal.k * kmin / r0 }, 0); else aim(true, 0); if (picked) seat();
 }
 
