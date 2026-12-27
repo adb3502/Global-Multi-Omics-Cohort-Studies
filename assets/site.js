@@ -30,7 +30,8 @@ const bounds = (a, b, c, d) => { // west, south, east, north
 };
 const fit = ([x0, y0, x1, y1], pad = 0) => { const k = Math.min((W - pad * 2) / (x1 - x0), (box.h - pad * 2) / (y1 - y0)); return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k }; };
 const PLACE = { World: [-158, -50, 180, 74], Europe: [-23, 35.5, 32, 70.5], India: [66, 5, 99, 37.5], 'North America': [-128, 15, -58, 58], 'Latin America': [-108, -40, -34, 26], Africa: [-19, -36, 52, 37], 'Middle East': [28, 11, 64, 42], 'South Asia': [61, 4, 97, 37], 'East Asia': [98, 19, 146, 47], 'Southeast Asia': [92, -11, 128, 22], Oceania: [111, -46, 179, -9] };
-const view = n => fit(bounds(...PLACE[n]), n === 'World' ? 8 : 0);
+// The world view reaches from the westernmost dot (Hawaii) to the easternmost (Fiji).
+const view = n => { const b = bounds(...PLACE[n]); if (n === 'World' && nodes.length) { b[0] = d3.min(nodes, d => d.x) - 4; b[2] = d3.max(nodes, d => d.x) + 4; } return fit(b, n === 'World' ? 8 : 0); };
 const base = () => Math.max(2.3, Math.min(4.6, 1.4 + W / 420)), rad = k => base() * Math.min(2.6, Math.pow(Math.max(1, k / kw), .4));
 const sx = (x, c = now) => (x - c.x) * c.k + W / 2, sy = (y, c = now) => (y - c.y) * c.k + box.t + box.h * (box.up ?? .5);
 
