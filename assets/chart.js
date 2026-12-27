@@ -50,7 +50,7 @@ function draw() {
     $('quadinfo').append(document.createElement('br'), b);
   }
   const none = data.countries.filter(c => c.population >= BIG && !c[set].people).map(c => c.country);
-  $('quadnote').textContent = `The upright line is at 50 million people. The level line is ${rate ? `the world average, ${fmt(avg)} per million` : `at ${fmt(cut)} people measured`}. Both scales go up in steps of ten. Countries over 50 million with nothing to plot in this view: ${none.join(', ')}. EPIC, which covers ten European countries, and five cohorts that don't state a number are left out. Population: World Bank, 2025; Taiwan, Ministry of the Interior, end of 2025.`;
+  $('quadnote').textContent = `The upright line is at 50 million people. The level line is ${rate ? `the world average, ${fmt(avg)} per million` : `at ${fmt(cut)} people measured`}. Both scales go up in steps of ten. Countries over 50 million with nothing to plot in this view: ${none.join(', ')}. EPIC is left out, because it covers ten European countries. Population: World Bank, 2025; Taiwan, Ministry of the Interior, end of 2025.`;
   const body = $('quadrows'); body.replaceChildren(...rows.sort((a, b) => b.population - a.population).map(d => { const tr = document.createElement('tr'); [d.country, fmt(d.population), fmt(d.n), per(d.rate)].forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i) td.className = 'n'; tr.append(td); }); return tr; }));
 }
 fetch('data/countries.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
