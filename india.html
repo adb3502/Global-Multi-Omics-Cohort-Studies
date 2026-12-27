@@ -1,29 +1,41 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studies of healthy populations in India</title>
-<meta name="claude:search" content="A map of India showing cohorts that have published omics data on healthy or population-based volunteers, and, set apart as blue squares, aging studies without published omics. Tapping a mark opens its size, layers and source.">
-<link rel="stylesheet" href="assets/map.css"></head>
-<body data-page="india"><div class="wrap"><nav aria-label="Pages"><a href="index.html">World map</a><a href="india.html" aria-current=page>India map</a><a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies" target=_blank rel=noopener>Data on GitHub</a></nav>
-<h1>Studies of healthy populations in India</h1>
-<p>Circles are studies that have published omics or plan to. Blue squares are aging studies with no published omics that we could find.</p>
-<div class="two"><div><div id="stage"><p id="wait">Loading the map</p><svg id="map" role="img" aria-label="Map of cohorts in India. The tables below list the same studies."></svg><div id="zoom"><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button><button id="reset" type="button">All</button></div></div>
-<div class="key">
-<span><svg width="14" height="14"><circle class="dot l1" cx="7" cy="7" r="6"/></svg>1 omics layer published</span>
-<span><svg width="14" height="14"><circle class="dot l2" cx="7" cy="7" r="6"/></svg>2 or 3</span>
-<span><svg width="14" height="14"><circle class="dot l4" cx="7" cy="7" r="6"/></svg>4 to 6</span>
-<span><svg width="14" height="14"><circle class="dot ring l2" cx="7" cy="7" r="5.5"/></svg>Ring: hospital, case-control or similar recruitment, counted separately</span>
-<span><svg width="14" height="14"><circle class="dot open" cx="7" cy="7" r="6"/></svg>No omics published yet, not counted</span>
-<span><svg width="14" height="14"><rect class="dot age" x="2" y="2" width="10" height="10"/></svg>Aging study without omics</span><span><svg width="14" height="14"><circle class="dot l2" cx="7" cy="7" r="6"/><circle class="pip" cx="7" cy="7" r="1.8"/></svg>Enrollment unverified</span>
-<span>Bigger dot, more people enrolled</span></div>
-<p><label style="display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink);min-height:44px" for="w"><input id="w" type="checkbox" checked style="width:22px;height:22px;min-height:0">Show aging studies without omics</label></p></div>
-<div><div id="panel" aria-live="polite"><p class="small">Tap a mark, or a name in the tables, to see its details here. Marks that share a city are spread apart a little.</p></div>
-<h2>Cohorts with omics, published or planned</h2>
-<p class="small">Ten are counted, and four of those are aging studies: LASI-DAD, SANSCOG, the Tata Longitudinal Study of Aging and LoCARPoN. G genomics, E epigenomics, T transcriptomics, P proteomics, M metabolomics, B microbiome. Filled means published, dashed means planned.</p>
-<table class="cohorts"><thead><tr><th data-sort="name"><button type="button">Cohort</button></th><th class="n" data-sort="people"><button type="button">People enrolled</button></th><th data-sort="layers"><button type="button">Omics layers, data access</button></th></tr></thead><tbody id="rows"></tbody></table><p id="empty" hidden></p><button id="more" type="button" hidden></button>
-<p class="small" style="margin-top:10px">CARRS covers Delhi, Chennai and Karachi. Its published metabolomics comes from Karachi, so it isn't one of the ten.</p></div></div>
-<h2>Aging studies without published omics</h2>
-<p>These interviewed or examined older adults. LASI, SAGE, BKPAI and SMRUTHI span several states, so they have no single place on the map. LASI is here because its omics come from LASI-DAD, its dementia substudy, which is on the map. The list is a selection: one-off surveys are left out.</p>
-<table><thead><tr><th>Study</th><th class="n">People</th><th class="hide">Ages</th></tr></thead><tbody id="strip"></tbody></table>
-<p class="small" style="margin-top:14px">Files: <a href="data/india_aging_studies_without_omics.csv">aging studies without omics</a> and <a href="data/india_cohorts_by_state_bharatviz.csv">cohorts by state</a>. The second one opens in <a href="https://github.com/saketlab/bharatviz" target="_blank" rel="noopener">BharatViz</a>, Saket Choudhary's open-source India map tool (MIT license).</p>
+<title>Studies of healthy people in India</title>
+<meta name="claude:search" content="A plain map of India where each blue dot is a study that has published the genes, proteins or other molecules of healthy people. Two short screens to scroll, then a search box over the same map. Squares are aging studies with no published molecules. Tap a mark to see who took part and whether the data can be used.">
+<link rel="preload" href="assets/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anek Latin";font-weight:100 800;src:url(assets/anek-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF;font-display:swap}
+@font-face{font-family:"Anek Latin";font-weight:100 800;src:url(assets/anek-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF,U+2212;font-display:swap}
+</style>
+<link rel="stylesheet" href="assets/site.css"></head>
+<body data-page="india">
+<main id="story" style="--n:3">
+<div id="stage">
+<canvas id="map" role="img" aria-label="Map of India with a mark for each study. The list further down has the same studies."></canvas>
+<div class="say on" data-view="India"><h1>Ten studies of healthy people in India</h1><p>Each dot is one that has published genes, proteins or other molecules.</p></div>
+<div class="say" data-view="India" data-lit="all"><h2>Others studied aging, but not the molecules</h2><p>The squares are studies that interviewed or examined older adults.</p></div>
+<div class="say" id="finder"><h2>Find a study in India</h2>
+<div class="search"><label for="q" class="hush">City or study name</label><input id="q" type="search" autocomplete="off" placeholder="City or study name"><ul id="hits" hidden></ul></div>
+<div class="quick"><button type="button" data-try="aging">Studies of aging</button><button type="button" data-try="open">Data you can download</button><button type="button" id="clear" hidden>Clear</button></div>
+<div id="filters" hidden><select id="r"><option value="World">World</option><option value="North America">North America</option><option value="Latin America">Latin America</option><option value="Europe">Europe</option><option value="Africa">Africa</option><option value="Middle East">Middle East</option><option value="South Asia">South Asia</option><option value="East Asia">East Asia</option><option value="Southeast Asia">Southeast Asia</option><option value="Oceania">Oceania</option></select><select id="f"><option value="all">All studies</option><option value="multi">2+ layers</option><option value="aging">Aging studies</option><option value="agingmulti">Aging, 2+ layers</option><option value="span">Omics at all adult ages</option></select><select id="a"><option value="any">Any</option><option value="open">Some data open</option><option value="request">On request</option><option value="not_published">Not published yet</option><option value="not_available">Not available</option><option value="not_stated">No statement found</option></select></div>
+<p id="count" aria-live="polite" data-all="Tap a mark. Hollow dots are left out of our count, and each says why.">Loading the studies</p></div>
+<div id="zoom" hidden><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button><button id="reset" type="button" aria-label="All of India">India</button></div>
+<a href="#find" id="skip">Find a study</a>
+</div>
+<i id="find"></i>
+</main>
+<div class="wrap">
+<section id="list"><h2 id="tablehead">All studies</h2>
+<table><thead><tr><th data-sort="name"><button type="button">Study</button></th><th class="n" data-sort="people"><button type="button">People</button></th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden>No study matches. Clear the search and try a city.</p>
+<p><button id="more" type="button" hidden>Show all</button></p></section>
+<details><summary>Which ten do we count?</summary><p>They recruited healthy volunteers or a population sample and have published at least one broad omics dataset. Four of them are aging studies: LASI-DAD, SANSCOG, the Tata Longitudinal Study of Aging and LoCARPoN. The <a href="index.html">world map</a> has the full rules.</p>
+<p>CARRS covers Delhi, Chennai and Karachi. Its published metabolomics comes from Karachi, so it isn't one of the ten.</p></details>
+<details><summary>What are the squares?</summary><p>Aging studies with no published omics that we could find. LASI, SAGE, BKPAI and SMRUTHI span several states, so they have no single place on the map and appear only in the list. LASI is here because its omics come from LASI-DAD, its dementia substudy, which is on the map. The list is a selection: one-off surveys are left out.</p></details>
+<details><summary>Where can I get the data?</summary><p>Files: <a href="data/india_aging_studies_without_omics.csv">aging studies without omics</a> and <a href="data/india_cohorts_by_state_bharatviz.csv">cohorts by state</a>. The second one opens in <a href="https://github.com/saketlab/bharatviz" target="_blank" rel="noopener">BharatViz</a>, Saket Choudhary's open-source India map tool (MIT license).</p></details>
+<p class="next"><a href="index.html">See the whole world</a></p>
 <footer><p>Checked December 27, 2026. India is drawn with its official external boundary as published by the Survey of India, via <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0). Other countries: Natural Earth. A dot marks the coordinating center for studies with several sites.</p>
-<p>First published with Asthana et al., <a href="https://aging-us.com/article/206373/text" target="_blank" rel="noopener">The BHARAT study</a>, Aging, 2026. Found a mistake or a missing cohort? <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/issues/new?template=correction.yml" target="_blank" rel="noopener">Report it on GitHub</a>.</p></footer></div><script src="assets/d3-7.min.js"></script><script src="assets/topojson-client-3.min.js"></script><script src="assets/map.js"></script></body></html>
+<p>First published with Asthana et al., <a href="https://aging-us.com/article/206373/text" target="_blank" rel="noopener">The BHARAT study</a>, Aging, 2026. Found a mistake or a missing cohort? <a href="https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/issues/new?template=correction.yml" target="_blank" rel="noopener">Report it on GitHub</a>.</p></footer></div>
+<aside id="card" aria-labelledby="cardname" hidden></aside>
+<noscript><p class="wrap">The map needs JavaScript. The same studies are in <a href="data/cohorts.csv">this file</a>.</p></noscript>
+<script src="assets/d3-7.min.js"></script><script src="assets/topojson-client-3.min.js"></script><script src="assets/site.js"></script></body></html>

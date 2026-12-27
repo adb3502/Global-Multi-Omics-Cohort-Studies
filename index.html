@@ -8,13 +8,13 @@
 @font-face{font-family:"Anek Latin";font-weight:100 800;src:url(assets/anek-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF,U+2212;font-display:swap}
 </style>
 <link rel="stylesheet" href="assets/site.css"></head>
-<body>
-<main id="story">
+<body data-page="world">
+<main id="story" style="--n:4">
 <div id="stage">
 <canvas id="map" role="img" aria-label="World map with a dot for each study. The list further down has the same studies."></canvas>
-<div class="say on"><h1>Where the world studies healthy people</h1><p>Each dot is a study of the genes, proteins or other molecules in their bodies.</p></div>
-<div class="say"><h2>A third of the studies are in Europe</h2><p>The United Kingdom alone has 21.</p></div>
-<div class="say"><h2>India has ten studies</h2><p>One in six people on Earth lives here.</p></div>
+<div class="say on" data-view="World"><h1>Where the world studies healthy people</h1><p>Each dot is a study of the genes, proteins or other molecules in their bodies.</p></div>
+<div class="say" data-view="Europe"><h2>A third of the studies are in Europe</h2><p>The United Kingdom alone has 21.</p></div>
+<div class="say" data-view="India"><h2>India has ten studies</h2><p>One in six people on Earth lives here.</p></div>
 <div class="say" id="finder"><h2>Find a study</h2>
 <div class="search"><label for="q" class="hush">Country, city or study name</label><input id="q" type="search" autocomplete="off" placeholder="Country, city or study name"><ul id="hits" hidden></ul></div>
 <div class="quick"><button type="button" data-try="India">India</button><button type="button" data-try="aging">Studies of aging</button><button type="button" data-try="open">Data you can download</button><button type="button" id="filt" aria-expanded="false" aria-controls="filters">Filters</button><button type="button" id="clear" hidden>Clear</button></div>
@@ -24,7 +24,7 @@
 <label for="a">Can the data be used?<select id="a"><option value="any">Any</option><option value="open">Some data open</option><option value="request">On request</option><option value="not_published">Not published yet</option><option value="not_available">Not available</option><option value="not_stated">No statement found</option></select></label>
 <fieldset><legend>Must have measured</legend><button type="button" data-layer="genomics" aria-pressed="false">Genes</button><button type="button" data-layer="epigenomics" aria-pressed="false">Marks on genes</button><button type="button" data-layer="transcriptomics" aria-pressed="false">Active genes</button><button type="button" data-layer="proteomics" aria-pressed="false">Proteins</button><button type="button" data-layer="metabolomics" aria-pressed="false">Small molecules</button><button type="button" data-layer="microbiome" aria-pressed="false">Microbes</button></fieldset>
 <button type="button" id="done">Show on the map</button></div>
-<p id="count" aria-live="polite">Loading the studies</p></div>
+<p id="count" aria-live="polite" data-all="Tap a dot. The hollow ones are left out of our count, and each says why.">Loading the studies</p></div>
 <div id="zoom" hidden><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button><button id="reset" type="button" aria-label="Whole world">World</button></div>
 <a href="#find" id="skip">Find a study</a>
 </div>
