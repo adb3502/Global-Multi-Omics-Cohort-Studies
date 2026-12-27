@@ -28,7 +28,7 @@ People are counted once. A study inside a larger listed cohort is recorded in th
 | Region | Counted cohorts | Multi-omics |
 |---|---:|---:|
 | Europe | 77 | 60 |
-| North America | 38 | 32 |
+| North America | 38 | 31 |
 | East Asia | 28 | 15 |
 | South Asia | 20 | 6 |
 | Latin America | 19 | 7 |
@@ -36,13 +36,14 @@ People are counted once. A study inside a larger listed cohort is recorded in th
 | Africa | 11 | 4 |
 | Middle East | 10 | 2 |
 | Southeast Asia | 10 | 6 |
-| **All** | **226** | **136** |
+| **All** | **226** | **135** |
 
 ## Definitions
 
 - **Enrolled** is people who joined, not the target and not the number of samples.
 - **Published layers** is how many of six omics layers have published data: genomics, epigenomics, transcriptomics, proteomics, metabolomics and microbiome.
-- **Multi-omics** means two or more published layers with at least 100 people each. 136 cohorts qualify.
+- **Multi-omics** means two or more published layers with at least 100 people each. 135 cohorts qualify.
+- **Patient samples** are listed on the card and never counted. So far that covers breast tumor gene expression in NHS (835 women) and BWHS (417).
 - **Planned layers** are listed separately and never added to the published count. The same rule applies to every cohort, including BHARAT.
 - **Aging study** means aging, longevity or late-life health is a main aim. 70 cohorts qualify, and 47 of them are multi-omics.
 - **Omics at all adult ages** means the people behind at least one broad omics dataset run from 30 or younger to 80 or older. 28 counted cohorts and one ring show it, seven of them aging studies. 82 likely cohorts were read for this, and 30 of those don't state the ages of the people with omics, so 28 is a minimum. No South Asian cohort could be confirmed. BHARAT is marked as planned.

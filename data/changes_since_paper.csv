@@ -59,8 +59,8 @@ row,name_in_paper,name_now,size_in_paper,enrolled_now,why_size_changed,category_
 58,Framingham Heart Study,Framingham Heart Study,15000,15448,,counted,,0,2/5,6,,https://www.bu.edu/articles/2026/heart-healthcare-framingham-heart-study/
 59,Jackson Heart Study,Jackson Heart Study,5306,5306,,counted,,567,2/5,5,,https://pmc.ncbi.nlm.nih.gov/articles/PMC10033249
 60,Women’s Health Initiative,Women's Health Initiative,161808,161808,,counted,,3639,1/5,6,,https://pmc.ncbi.nlm.nih.gov/articles/PMC10415314
-61,Nurses’ Health Study,"Nurses' Health Studies (NHS, NHS II and NHS3)",280000,291000,,counted,,2133,1/5,5,,https://hsph.harvard.edu/news/long-running-nurses-health-study-at-risk-of-shutting-down/
-62,Black Women’s Health Study,Black Women's Health Study,59000,59000,,counted,,2409,1/5,3,,https://www.bu.edu/slone/research/studies/bwhs
+61,Nurses’ Health Study,"Nurses' Health Studies (NHS, NHS II and NHS3)",280000,291000,,counted,,2133,1/5,4,,https://hsph.harvard.edu/news/long-running-nurses-health-study-at-risk-of-shutting-down/
+62,Black Women’s Health Study,Black Women's Health Study,59000,59000,,counted,,2409,1/5,2,,https://www.bu.edu/slone/research/studies/bwhs
 63,Hispanic Community Health Study,Hispanic Community Health Study / Study of Latinos,16415,16415,,counted,,575,2/5,5,proteomics,https://sites9.cscc.unc.edu/hchs/overview
 64,Strong Heart Study,Strong Heart Study (with the Strong Heart Family Study),4549,4549,,counted,,2159,1/5,3,,https://pmc.ncbi.nlm.nih.gov/articles/PMC8340006
 65,PAGE Study,Population Architecture using Genomics and Epidemiology,50000,,,not drawn,"A consortium whose people belong to other cohorts, several of them listed here",,2/5,1,,https://pmc.ncbi.nlm.nih.gov/articles/PMC6785182

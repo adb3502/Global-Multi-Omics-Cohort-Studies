@@ -13,6 +13,8 @@ Every row of the published table was checked against the cohort's own papers or 
 - The 0 to 5 omics score is replaced by a count of published layers. Planned layers are listed apart.
 - Every value has a source link and a check date. Totals that couldn't be confirmed are marked unverified.
 
+- Gene expression from breast tumors no longer counts as omics of healthy people, in NHS (835 women) and BWHS (417). Both cards still list it as patient samples. NHS moves from "some data open" to "on request", and BWHS no longer counts as multi-omics, because its genotyped total isn't stated.
+
 **India**
 
 - New India map with ten counted cohorts. Added since the paper: LASI-DAD, SANSCOG, the Tata Longitudinal Study of Aging, LoCARPoN, GARBH-Ini, cVEDA, the Pune Maternal Nutrition Study, Mumbai's SARAS KIDS and IndiGen.
