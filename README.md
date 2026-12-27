@@ -58,6 +58,8 @@ The paper scored omics coverage from 0 to 5. This version uses the plain count o
 |---|---|
 | `data/cohorts.csv` | Every cohort, with place, size, layers, category, sources and the date checked |
 | `data/omics_layers.csv` | One row per cohort and layer, with people measured and the source |
+| `data/data_access.csv` | How outside researchers can get each cohort's omics data: route, who can apply, cost, free summary data and the source |
+| `data/open_datasets.csv` | Omics datasets that anyone can download: accession, link, people and what the files hold |
 | `data/countries.csv` | Population and people measured per country, for the chart on the world page |
 | `data/omics_age_ranges.csv` | Ages of the people with omics in the cohorts checked, with layer, people, note and source |
 | `data/changes_since_paper.csv` | The 102 rows of the published table beside their current values |

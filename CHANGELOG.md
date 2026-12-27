@@ -33,3 +33,4 @@ Every row of the published table was checked against the cohort's own papers or 
 ## January 13, 2026
 
 Version published with the paper: 102 cohorts. Kept at `published-2026/`.
+- Every cohort now says how its omics data can be obtained: some data open, on request, not available, or no statement found. `data/data_access.csv` has the route, cost and source for each, and `data/open_datasets.csv` lists the datasets anyone can download.
