@@ -27,27 +27,29 @@ People are counted once. A study inside a larger listed cohort is recorded in th
 
 | Region | Counted cohorts | Multi-omics |
 |---|---:|---:|
-| Europe | 77 | 60 |
-| North America | 38 | 31 |
-| East Asia | 28 | 15 |
-| South Asia | 20 | 6 |
-| Latin America | 19 | 7 |
-| Oceania | 13 | 4 |
-| Africa | 11 | 4 |
-| Middle East | 10 | 2 |
-| Southeast Asia | 10 | 6 |
-| **All** | **226** | **135** |
+| Europe | 77 | 71 |
+| North America | 38 | 34 |
+| East Asia | 28 | 23 |
+| South Asia | 20 | 7 |
+| Latin America | 19 | 11 |
+| Oceania | 13 | 8 |
+| Africa | 11 | 8 |
+| Middle East | 10 | 3 |
+| Southeast Asia | 10 | 7 |
+| **All** | **226** | **172** |
 
 ## Definitions
 
 - **Enrolled** is people who joined, not the target and not the number of samples.
 - **Published layers** is how many of six omics layers have published data: genomics, epigenomics, transcriptomics, proteomics, metabolomics and microbiome.
-- **Multi-omics** means two or more published layers with at least 100 people each. 135 cohorts qualify.
-- **Patient samples** are listed on the card and never counted. So far that covers breast tumor gene expression in NHS (835 women) and BWHS (417).
+- **Multi-omics** means two or more published layers with at least 100 people each. 172 cohorts qualify.
+- **Who counts towards a layer.** People picked because they were already ill when the sample was taken don't count. Where a study compared patients with people without the illness, only the comparison group counts. The patients are listed on the card as patient samples, and in `data/omics_layers.csv`. Blood taken before anyone was diagnosed counts, and is marked as such.
+- **Brain donors:** three of ROSMAP's layers were measured in brain tissue after death, from people with and without dementia. They are counted for now.
+- **How broad a layer has to be.** Panels of about 50 proteins or fewer, and sets of fewer than 20 people, weren't added in the December 27 recheck.
 - **Planned layers** are listed separately and never added to the published count. The same rule applies to every cohort, including BHARAT.
-- **Aging study** means aging, longevity or late-life health is a main aim. 70 cohorts qualify, and 47 of them are multi-omics.
+- **Aging study** means aging, longevity or late-life health is a main aim. 70 cohorts qualify, and 57 of them are multi-omics.
 - **Omics at all adult ages** means the people behind at least one broad omics dataset run from 30 or younger to 80 or older. 28 counted cohorts and one ring show it, seven of them aging studies. 82 likely cohorts were read for this, and 30 of those don't state the ages of the people with omics, so 28 is a minimum. No South Asian cohort could be confirmed. BHARAT is marked as planned.
-- **People measured**, in the country chart, is the largest single omics dataset of each counted cohort, added up by country. Rings are not included. A cohort in two countries sits where its people with omics were recruited: CARRS in Pakistan, ASPREE in Australia, home to 12,343 of its 12,978. EPIC and five cohorts that state no number are left out. Population is the World Bank's figure for 2025 (SP.POP.TOTL, CC BY 4.0), read through the [datasets/population](https://github.com/datasets/population) copy; Taiwan's is from its Ministry of the Interior, end of 2025. The chart's dividing lines are round numbers, except the world average in the per million view.
+- **People measured**, in the country chart, is the largest single omics dataset of each counted cohort, added up by country. Rings are not included. A cohort in two countries sits where its people with omics were recruited: CARRS in Pakistan, ASPREE in Australia, home to 12,343 of its 12,978. EPIC is left out, because its people are in several countries. Some datasets are larger than the number shown, where a source gave only the part it analyzed. Population is the World Bank's figure for 2025 (SP.POP.TOTL, CC BY 4.0), read through the [datasets/population](https://github.com/datasets/population) copy; Taiwan's is from its Ministry of the Interior, end of 2025. The chart's dividing lines are round numbers, except the world average in the per million view.
 - **Region** is where the cohort is based. South Asian participants in cohorts elsewhere aren't in the South Asia count.
 - **Unverified** on the map means the enrolled total wasn't read in the paper itself, or none could be confirmed. The `enrolled_check` column says which.
 

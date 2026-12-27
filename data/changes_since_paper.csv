@@ -5,17 +5,17 @@ row,name_in_paper,name_now,size_in_paper,enrolled_now,why_size_changed,category_
 4,China Kadoorie Biobank,China Kadoorie Biobank,512000,512726,,counted,,1143,3/5,4,,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10435379/
 5,Tohoku Medical Megabank,Tohoku Medical Megabank Project (CommCohort Study and BirThree Cohort Study),157602,157602,,counted,,326,5/5,6,,https://pmc.ncbi.nlm.nih.gov/articles/PMC8510329
 6,Genome India Project,GenomeIndia Project,10000,20459,The earlier figure was the sequencing goal,counted,,855,2/5,1,,https://home.iitm.ac.in/sinha/pdf/Bhattacharyya_2025_NatGenet.pdf
-7,FinnGen,FinnGen,500348,500348,,"counted separately: hospital, case-control or similar recruitment",About 63% are hospital biobank patients,200,3/5,4,,https://www.finngen.fi/en/results-based-full-finngen-cohort-500000-participants-released
-8,Singapore NPM (PRECISE),Singapore National Precision Medicine programme; phase II cohort PRECISE-SG100K,10000,100000,The earlier figure was the first phase,counted,,7,3/5,4,,https://www.npm.sg/phase-ii-precise-sg100k/
+7,FinnGen,FinnGen,500348,500348,,"counted separately: hospital, case-control or similar recruitment",About 63% are hospital biobank patients,200,3/5,5,,https://www.finngen.fi/en/results-based-full-finngen-cohort-500000-participants-released
+8,Singapore NPM (PRECISE),Singapore National Precision Medicine programme; phase II cohort PRECISE-SG100K,10000,100000,The earlier figure was the first phase,counted,,7,3/5,6,,https://www.npm.sg/phase-ii-precise-sg100k/
 9,Taiwan Biobank,Taiwan Biobank,151406,197029,Newer count,counted,,163,4/5,3,,https://www.biobank.org.tw/
 10,CanPath,Canadian Partnership for Tomorrow's Health (formerly Canadian Partnership for Tomorrow Project),330000,331359,,counted,,2352,4/5,5,,https://canpath.ca/
 11,Lifelines,Lifelines Cohort Study and Biobank,167729,167729,,counted,,7102,4/5,6,,https://pmc.ncbi.nlm.nih.gov/articles/PMC9558073
 12,Estonian Biobank,Estonian Biobank,210000,211971,,counted,,103,2/5,6,,https://catalogues.ema.europa.eu/node/950/quantitative-descriptors
-13,HUNT Study,The Trøndelag Health Study,240000,250000,,counted,,393,3/5,4,,https://ntnu.edu/hunt
+13,HUNT Study,The Trøndelag Health Study,240000,250000,,counted,,393,3/5,5,,https://ntnu.edu/hunt
 14,NAKO German National Cohort,German National Cohort (NAKO Gesundheitsstudie),205415,205415,,counted,,232,4/5,1,"genomics, metabolomics",https://pmc.ncbi.nlm.nih.gov/articles/PMC9581448
 15,deCODE genetics,deCODE genetics Icelandic study population,160000,160000,,"counted separately: hospital, case-control or similar recruitment","Mostly recruited through disease projects, now most of the population",167,2/5,4,,https://www.decode.com/research/
 16,Korean Genome Epidemiology Study (KoGES),Korean Genome and Epidemiology Study,72298,223473,The earlier figure was the genotyped part of the cohort,counted,,90,2/5,3,,https://pmc.ncbi.nlm.nih.gov/articles/PMC5837648
-17,Qatar Biobank,Qatar Biobank (now part of Qatar Precision Health Institute),60000,50000,The earlier figure was the target,counted,,36,4/5,5,,https://www.qphi.org.qa/join-study
+17,Qatar Biobank,Qatar Biobank (now part of Qatar Precision Health Institute),60000,50000,The earlier figure was the target,counted,,36,4/5,6,,https://www.qphi.org.qa/join-study
 18,Australian 45 and Up Study,45 and Up Study,267000,267357,,counted,,428,1/5,1,,https://pmc.ncbi.nlm.nih.gov/articles/PMC9908035/
 19,Israel Psifas Virtual Biobank,Psifas (Mosaic) Initiative for Precision Medicine,70000,57000,No dated source for the earlier figure; latest dated count used,"counted separately: hospital, case-control or similar recruitment",Recruits through health funds and hospitals,115,2/5,1,,https://presidentreport.biu.ac.il/2025/?p=1126
 20,Saudi Human Genome Program,Saudi Genome Program (formerly Saudi Human Genome Program),100000,,,not drawn,"Recruits mainly for rare disease; 100,000 is a target and only samples (61,177 in 2020) are reported",,2/5,1,,https://saudipedia.com/en/saudi-genome-program
@@ -29,12 +29,12 @@ row,name_in_paper,name_now,size_in_paper,enrolled_now,why_size_changed,category_
 28,Together for CHANGE,Together for CHANGE (Changing Healthcare for People of African Ancestry through an InterNational Genomics and Equity initiative); its cohort is the GREAT Health Study,20000,,,listed: no omics data published yet,A US arm opened in October 2025; no enrolled count published,11509,3/5,0,genomics,https://investor.regeneron.com/news-releases/news-release-details/together-change-genomics-and-equity-initiative-launched
 29,Generation Scotland,Generation Scotland (Scottish Family Health Study and NextGenScot),24000,41211,"Newer count, with later waves",counted,,87,2/5,4,,https://genscot.ed.ac.uk/for-researchers/generation-scotland
 30,Norwegian Mother Father Child Cohort (MoBa),"Norwegian Mother, Father and Child Cohort Study",114500,283695,The earlier figure was children only; parents are participants too,counted,,133,2/5,3,,https://pmc.ncbi.nlm.nih.gov/articles/PMC12367290
-31,EPIC (European Prospective Investigation into Cancer),European Prospective Investigation into Cancer and Nutrition,521000,519978,,counted,,608,1/5,4,,https://pubmed.ncbi.nlm.nih.gov/12639222/
+31,EPIC (European Prospective Investigation into Cancer),European Prospective Investigation into Cancer and Nutrition,521000,519978,,counted,,608,1/5,5,,https://pubmed.ncbi.nlm.nih.gov/12639222/
 32,CoLaus,CoLaus|PsyCoLaus,6738,6738,,counted,,0,2/5,3,,https://pmc.ncbi.nlm.nih.gov/articles/PMC2311269
 33,KORA,Cooperative Health Research in the Region of Augsburg,18000,17602,,counted,,6,2/5,6,,https://www.helmholtz-munich.de/en/epi/cohort/kora
 34,Rotterdam Study,The Rotterdam Study,14926,17931,"Newer count, with the fourth group",counted,,1,2/5,6,,https://pubmed.ncbi.nlm.nih.gov/38324224/
 35,TwinsUK,TwinsUK (UK Adult Twin Registry),15000,16000,,counted,,111,3/5,6,,https://twinsuk.ac.uk/wp-content/uploads/2025/08/DTR_DataAccessPolicy_August2025-1.pdf
-36,Danish National Biobank,Danish National Biobank (Danmarks Nationale Biobank),900000,,It holds samples from about 5 million people and has no single enrolled total,"counted separately: hospital, case-control or similar recruitment","A national sample store, not one cohort",204,1/5,2,,https://pmc.ncbi.nlm.nih.gov/articles/PMC9960719/
+36,Danish National Biobank,Danish National Biobank (Danmarks Nationale Biobank),900000,,It holds samples from about 5 million people and has no single enrolled total,"counted separately: hospital, case-control or similar recruitment","A national sample store, not one cohort",204,1/5,3,,https://pmc.ncbi.nlm.nih.gov/articles/PMC9960719/
 37,Swedish CArdioPulmonary bioImage Study (SCAPIS),Swedish CArdioPulmonary bioImage Study,30154,30154,,counted,,468,2/5,4,,https://pmc.ncbi.nlm.nih.gov/articles/8448414
 38,Airwave Health Monitoring Study,Airwave Health Monitoring Study,40000,53114,Final enrollment,counted,,469,1/5,4,,https://pmc.ncbi.nlm.nih.gov/articles/PMC7660485
 39,Northern Sweden Health Disease Cohort,Northern Sweden Health and Disease Study,160000,143000,Exact count from the cohort profile and university page,counted,,596,2/5,4,,https://www.umu.se/en/brs/provsamlingar-och-register/nshds
@@ -59,10 +59,10 @@ row,name_in_paper,name_now,size_in_paper,enrolled_now,why_size_changed,category_
 58,Framingham Heart Study,Framingham Heart Study,15000,15448,,counted,,0,2/5,6,,https://www.bu.edu/articles/2026/heart-healthcare-framingham-heart-study/
 59,Jackson Heart Study,Jackson Heart Study,5306,5306,,counted,,567,2/5,5,,https://pmc.ncbi.nlm.nih.gov/articles/PMC10033249
 60,Women’s Health Initiative,Women's Health Initiative,161808,161808,,counted,,3639,1/5,6,,https://pmc.ncbi.nlm.nih.gov/articles/PMC10415314
-61,Nurses’ Health Study,"Nurses' Health Studies (NHS, NHS II and NHS3)",280000,291000,,counted,,2133,1/5,4,,https://hsph.harvard.edu/news/long-running-nurses-health-study-at-risk-of-shutting-down/
+61,Nurses’ Health Study,"Nurses' Health Studies (NHS, NHS II and NHS3)",280000,291000,,counted,,2133,1/5,5,,https://hsph.harvard.edu/news/long-running-nurses-health-study-at-risk-of-shutting-down/
 62,Black Women’s Health Study,Black Women's Health Study,59000,59000,,counted,,2409,1/5,2,,https://www.bu.edu/slone/research/studies/bwhs
 63,Hispanic Community Health Study,Hispanic Community Health Study / Study of Latinos,16415,16415,,counted,,575,2/5,5,proteomics,https://sites9.cscc.unc.edu/hchs/overview
-64,Strong Heart Study,Strong Heart Study (with the Strong Heart Family Study),4549,4549,,counted,,2159,1/5,3,,https://pmc.ncbi.nlm.nih.gov/articles/PMC8340006
+64,Strong Heart Study,Strong Heart Study (with the Strong Heart Family Study),4549,4549,,counted,,2159,1/5,4,,https://pmc.ncbi.nlm.nih.gov/articles/PMC8340006
 65,PAGE Study,Population Architecture using Genomics and Epidemiology,50000,,,not drawn,"A consortium whose people belong to other cohorts, several of them listed here",,2/5,1,,https://pmc.ncbi.nlm.nih.gov/articles/PMC6785182
 66,BioMe Biobank,BioMe Biobank (since 2022 the Mount Sinai Million Health Discoveries Program),55000,65000,Newer count,"counted separately: hospital, case-control or similar recruitment","Hospital, health-system or case-control recruitment",10,2/5,2,,https://icahn.mssm.edu/research/resources/garc/standardized-language/institutes
 67,UCLA ATLAS Community Health,UCLA ATLAS Community Health Initiative (UCLA Precision Health Biobank),150000,250000,The earlier figure was the target,"counted separately: hospital, case-control or similar recruitment","Hospital, health-system or case-control recruitment",18,2/5,1,,https://www.uclahealth.org/precision-health/researchers/available-data-and-biosamples
@@ -82,7 +82,7 @@ row,name_in_paper,name_now,size_in_paper,enrolled_now,why_size_changed,category_
 81,PI-Hub China,π-HuB: Proteomic Navigator of the Human Body,200000,,,not drawn,"The China-led pi-HuB program maps the human proteome using samples from existing cohorts such as the China Kadoorie Biobank; no 200,000-person cohort of its own found",,3/5,0,proteomics,https://pmc.ncbi.nlm.nih.gov/articles/PMC12933382
 82,Biobank Thailand,"National Biobank of Thailand, with Genomics Thailand",50000,,,not drawn,"The National Biobank of Thailand manages the human data of Genomics Thailand, which sequenced 50,000 people in five disease programs at 41 hospitals",,2/5,1,,https://www.matichon.co.th/local/innovation/news_5823152
 83,Vietnam Biobank Initiative,Vietnam National Biobank,30000,,,not drawn,No source found in English or Vietnamese searches,,2/5,0,,https://www.nature.com/articles/s41467-026-75375-0
-84,Malaysian Cohort,The Malaysian Cohort project,106000,106527,,counted,,126,2/5,2,,https://pmc.ncbi.nlm.nih.gov/articles/PMC4469794/
+84,Malaysian Cohort,The Malaysian Cohort project,106000,106527,,counted,,126,2/5,1,,https://pmc.ncbi.nlm.nih.gov/articles/PMC4469794/
 85,Indonesia Biobank,Biomedical and Genome Science Initiative,50000,20573,Matched to Indonesia's national genome initiative; latest count used,"counted separately: hospital, case-control or similar recruitment","Recruited mostly at hospitals, controls under half; a general-population pilot began in 2025",989,2/5,1,,https://indonesianscienceaffairs.substack.com/p/genomics-at-home
 86,iPOP (Integrative Personal Omics Profile),Integrated Personal Omics Profiling (iPOP) longitudinal cohort,100,109,,"counted separately: hospital, case-control or similar recruitment",Volunteers enriched for prediabetes risk,0,5/5,5,,https://pmc.ncbi.nlm.nih.gov/articles/PMC6713274/
 87,1000 Immunomes Project (1KIP),Stanford 1000 Immunomes Project,1001,1001,,counted,,229,3/5,2,,https://pmc.ncbi.nlm.nih.gov/articles/PMC8654267/
