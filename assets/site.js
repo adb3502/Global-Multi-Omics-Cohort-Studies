@@ -31,7 +31,7 @@ function controls() {
   each('[data-layer]', b => { const l = b.dataset.layer, on = S.layers.includes(l); b.setAttribute('aria-pressed', on); b.lastChild.replaceChildren(...brief(run(on ? S : { ...S, layers: [...S.layers, l] }))); });
   each('[data-mode]', b => { const m = b.dataset.mode; b.setAttribute('aria-pressed', S.mode === m); b.replaceChildren(m === 'all' ? 'All selected ' : 'Any selected ', S.layers.length ? el('i', {}, ...brief(run({ ...S, mode: m }))) : ''); });
   $('unpub').setAttribute('aria-checked', S.unpub);
-  const set = active().length; $('filt').textContent = set ? `Filters (${set})` : 'Filters'; $('filt').classList.toggle('on', set > 0); $('done').textContent = `Show ${sum(got)}`;
+  const set = active().length; $('filt').textContent = set ? `Filters (${set})` : 'Filters'; $('filt').classList.toggle('on', set > 0); $('done').textContent = `Show ${got.n.length}${got.open.length ? ` + ${got.open.length}` : ''}`;
 }
 const layerNames = () => S.layers.map(l => LAYERS[KEYS.indexOf(l)][2]);
 const active = () => [S.place === 'World' ? '' : S.place.slice(2), S.num === 'any' ? '' : S.num.startsWith('ge') ? `\u2265${S.num[2]} layers` : `${S.num[2]} layer${S.num[2] === '1' ? '' : 's'}`,
@@ -206,7 +206,7 @@ function shade() {
   lands.forEach(f => f.fill = INDIA ? (f.name === 'India' ? (m ? PALE : PICK) : m ? '#fcf8f0' : '#f6efe0') : paint(f)); if (INDIA) areas.forEach(f => f.fill = paint(f));
   const k = $('key'), sw = (c, t) => el('span', {}, el('u', { className: c === 'hatch' ? 'hatch' : '', style: c === 'hatch' ? '' : `background:${c}` }), t); k.replaceChildren();
   each('[data-show]', b => b.setAttribute('aria-pressed', b.dataset.show === mode));
-  if (!m) return k.append(el('span', {}, el('i', { className: 'dot' }), 'published'), S.unpub ? el('span', {}, el('i', { className: 'dot o' }), 'with unpublished layers') : '', el('span', {}, el('i', { className: 'dot g' }), 'not included'), INDIA ? el('span', {}, el('i', { className: 'dot w' }), 'aging study, no omics data') : '', el('span', { textContent: 'approximate location' }));
+  if (!m) return k.append(el('span', {}, el('i', { className: 'dot' }), 'published'), S.unpub ? el('span', {}, el('i', { className: 'dot o' }), 'unpublished') : '', el('span', {}, el('i', { className: 'dot g' }), 'not included'), INDIA ? el('span', {}, el('i', { className: 'dot w' }), 'aging study, no omics data') : '', el('span', { textContent: 'approximate location' }));
   const inMap = got.n.length - tot.nowhere, pl = S.layers.length ? ` (${layerNames().join(', ').toLowerCase()})` : '';
   const title = { studies: INDIA ? 'Studies with published omics data, by state of coordinating center' : 'Studies with published omics data', people: `Participants with omics data${pl}`, rate: `Participants with omics data per million population${pl}`, layers: 'Number of omics layers' }[mode];
   k.append(el('b', { textContent: `${title}, n=${inMap}` }), el('span', { className: 'ramp' }, ...m.text.map((t, i) => { const e = el('i', { className: i > 2 ? 'd' : '', textContent: t }); e.style.background = RAMP[i]; return e; })), used.hatch ? sw('hatch', 'n not stated') : '', used.zero ? sw('#eadcc2', '0 included') : '', used.none ? sw(PALE, 'no study identified') : '',
