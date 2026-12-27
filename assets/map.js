@@ -13,7 +13,7 @@ const multi = d => d.layers_100_plus >= 2;
 const multiPlanned = d => !multi(d) && d.layers_100_plus + d.layers_planned.split(', ').filter(Boolean).length >= 2;
 // Omics from people aged 30 or younger to 80 or older, or a study built to cover that range.
 const span = d => d.adult_range === 'yes' || d.adult_range === 'planned';
-const ACCESS = { open: 'Some data open', request: 'On request', not_available: 'Not available', not_stated: 'No statement found' };
+const ACCESS = { open: 'Some data open', request: 'On request', not_published: 'Not published yet', not_available: 'Not available', not_stated: 'No statement found' };
 const people = d => d.scope ? d.people : d.enrolled;
 const web = u => /^https?:\/\//.test(u);
 let all = [], wider = [], shown = [], picked = [], more = false, opened = null, sort = { key: 'people', dir: -1 };
@@ -152,7 +152,9 @@ function table() {
     const place = $('r').value; $('tablehead').textContent = place === 'World' ? 'Cohorts worldwide' : `Cohorts in ${place === 'Middle East' ? 'the ' : ''}${place}`;
     const c = rows.filter(d => kind(d) === 'full'), m = c.filter(multi), p = rows.filter(multiPlanned);
     const plan = rows.filter(d => d.adult_range === 'planned').map(d => d.acronym || d.name);
-    $('count').textContent = $('f').value === 'span'
+    $('count').textContent = $('a').value === 'not_published'
+      ? `${rows.length} ${rows.length === 1 ? 'cohort is' : 'cohorts are'} listed here but not counted, because no omics data are out yet.`
+      : $('f').value === 'span'
       ? `${c.length} counted ${c.length === 1 ? 'cohort has' : 'cohorts have'} omics from people aged 30 or younger to 80 or older.` + (plan.length ? ` ${plan.join(', ')} is shown because it is built to cover that range, but has no omics published yet.` : '')
       : $('f').value.endsWith('multi')
       ? `${m.length} counted ${m.length === 1 ? 'cohort matches' : 'cohorts match'} on published layers.` + (p.length ? ` ${p.length} more ${p.length === 1 ? 'is' : 'are'} shown because of planned layers: ${p.slice(0, 3).map(d => d.acronym || d.name).join(', ')}${p.length > 3 ? ' and others' : ''}.` : '')
@@ -183,7 +185,7 @@ function filter() {
     // Each list says what its own options would give with the other filters as they are.
     label(['r', 'r2'], v => tally(found.filter(d => inRegion(d, v) && inType(d, f) && inAccess(d, a)), f));
     label(['f', 'f2'], v => { const l = found.filter(d => inRegion(d, r) && inType(d, v) && inAccess(d, a)), p = l.filter(d => v === 'span' ? d.adult_range === 'planned' : v.endsWith('multi') && multiPlanned(d)).length; return tally(l, v) + (p ? ` + ${p} planned` : ''); });
-    label(['a', 'a2'], v => tally(found.filter(d => inRegion(d, r) && inType(d, f) && inAccess(d, v)), f));
+    label(['a', 'a2'], v => { const l = found.filter(d => inRegion(d, r) && inType(d, f) && inAccess(d, v)); return v === 'not_published' ? `${l.length}, not counted` : tally(l, f); });
     $('clear').hidden = !q && f === 'all' && r === 'World' && a === 'any' && !need.size;
   }
   if (INDIA && $('w').checked) shown = shown.concat(wider);
