@@ -13,7 +13,9 @@ Every row of the published table was checked against the cohort's own papers or 
 - The 0 to 5 omics score is replaced by a count of published layers. Planned layers are listed apart.
 - Every value has a source link and a check date. Totals that couldn't be confirmed are marked unverified.
 
-- Gene expression from breast tumors no longer counts as omics of healthy people, in NHS (835 women) and BWHS (417). Both cards still list it as patient samples. NHS moves from "some data open" to "on request", and BWHS no longer counts as multi-omics, because its genotyped total isn't stated.
+- Omics layers were rechecked at their sources: 118 missing layers were added in 90 cohorts, and 24 layers that had no head count now have one. Cohorts with two or more layers go from 135 to 172.
+- People who were already ill when sampled no longer count towards a layer. Where a study compared patients with others, only the comparison group counts. This changes Kailuan, NAKO, Qatar Biobank, the Malaysian Cohort, CanPath, Sydney MAS, the Tromso Study, the Drakenstein study and BWHS.
+- Gene expression from breast tumors no longer counts as omics of healthy people, in NHS (835 women) and BWHS (417). Both cards still list it as patient samples. NHS moves from "some data open" to "on request".
 
 **India**
 
