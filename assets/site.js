@@ -211,7 +211,7 @@ function shade() {
 const plural = (n, w) => `${fmt(n)} ${w}${n === 1 ? '' : 's'}`;
 function facts(name) {
   const a = tot.by.get(name); if (!a) return listedIn.has(name) ? 'n=0' : 'no study identified'; const r = pop.get(name) && a.stated ? a.people / pop.get(name) * 1e6 : null;
-  return INDIA ? `n=${a.studies}` : `n=${a.studies}, ${a.stated ? `${plural(a.people, 'participant')}` : 'participants not stated'}${r === null ? '' : `, ${r >= 10 ? fmt(r) : r.toFixed(1)} per million`}, ${plural(a.layers.size, 'layer')}`;
+  return INDIA ? `n=${a.studies}` : `n=${a.studies}, ${a.stated ? `${plural(a.people, 'participant')}` : 'participants not stated'}${r === null ? '' : `, ${r >= 10 ? fmt(r) : r.toFixed(1)} per million`}`;
 }
 function info() { const h = $('here'), n = S.place.slice(2); h.hidden = S.place === 'World' || S.place[0] === 'r'; if (!h.hidden) h.replaceChildren(el('b', { textContent: n }), ' ' + facts(n)); }
 

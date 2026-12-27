@@ -1,5 +1,13 @@
 # Change log
 
+## December 28, 2026
+
+- Records are called studies, since not all of them are cohorts. New field for study design in `data/cohorts.csv` (`design`, `design_note`, `design_source`), with a filter and a chart. Counts are unchanged: 226 studies included.
+- Pages rebuilt: search, filters, study table and map on one screen; map shading by number of studies, participants with omics data, participants per million population or number of omics layers; number of studies beside each filter option.
+- Omics filters: exact or minimum number of layers, and all or any of the selected layers. Correction: the filter for two or more layers also returned studies with planned layers.
+- Data access notes and other free-text notes reworded. Values unchanged.
+- Tests for the filters and pages in `tests/`.
+
 ## December 27, 2026
 
 Every row of the published table was checked against the cohort's own papers or site, and a wider search added missing cohorts.

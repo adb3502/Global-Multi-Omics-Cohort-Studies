@@ -1,31 +1,24 @@
-# Global multi-omics cohort studies
+# Omics studies of healthy populations
 
-An interactive map of cohorts that have published omics data on healthy or population-based volunteers, with the data behind it.
+Studies with published omics data on healthy or population-based participants: searchable table, maps and data files.
 
-- [World map](https://adb3502.github.io/Global-Multi-Omics-Cohort-Studies/)
-- [India map](https://adb3502.github.io/Global-Multi-Omics-Cohort-Studies/india.html)
-- [Version published with the paper](https://adb3502.github.io/Global-Multi-Omics-Cohort-Studies/published-2026/), kept unchanged
+- [World](https://adb3502.github.io/Global-Multi-Omics-Cohort-Studies/)
+- [India](https://adb3502.github.io/Global-Multi-Omics-Cohort-Studies/india.html)
+- [Version published with the paper](https://adb3502.github.io/Global-Multi-Omics-Cohort-Studies/published-2026/), unchanged
 
-The map first appeared as Figure 3 of Asthana et al., "The BHARAT study: a multi-modal, multi-omics investigation of aging signatures in the Indian population", Aging, 2026, [doi:10.18632/aging.206373](https://doi.org/10.18632/aging.206373). This version was checked on December 27, 2026. [CHANGELOG.md](CHANGELOG.md) lists what changed.
+First published as Figure 3 of Asthana et al., "The BHARAT study: a multi-modal, multi-omics investigation of aging signatures in the Indian population", Aging, 2026, [doi:10.18632/aging.206373](https://doi.org/10.18632/aging.206373). Data last checked December 27, 2026. Changes: [CHANGELOG.md](CHANGELOG.md).
 
-## What the map counts
+## Inclusion criteria
 
-**226 cohorts are counted.** Each one meets all five of the paper's inclusion criteria:
+1. Healthy volunteers or a population-based sample.
+2. At least one published omics dataset. Candidate-gene assays and small marker panels are excluded.
+3. Description in a peer-reviewed paper, a preprint or on an official website.
+4. At least 100 participants.
+5. Enrollment under way or complete.
 
-1. It recruited healthy volunteers or a population-based sample, not only people with a disease.
-2. It has generated at least one omics dataset from biological specimens. Here that means a published genome-wide or similarly broad dataset. A handful of candidate genes or a small marker panel doesn't count.
-3. It is described in a peer-reviewed paper, a preprint or an official website.
-4. It has at least 100 participants.
-5. Enrollment is under way or finished.
+226 studies are included. A further 33 are listed as not included: 24 with hospital-based, health-system, case-control or paid-service recruitment, and 9 with no published omics data. Sub-studies of a listed study, consortia, pooled reference panels, biorepositories without a reported enrollment, and microbiome surveys with a single visit are not listed.
 
-Two groups are drawn but not counted:
-
-- **24 rings:** cohorts with omics whose people came through hospitals, health systems, case-control studies or a paid service.
-- **9 dashed circles:** real cohorts with no published omics data yet.
-
-People are counted once. A study inside a larger listed cohort is recorded in the data file but not drawn. Networks, catalogs, pooled panels and sample stores with no enrolled total are left out, and so are microbiome-only surveys with a single visit.
-
-| Region | Counted cohorts | Multi-omics |
+| Region | Studies | Two or more layers, n ≥ 100 each |
 |---|---:|---:|
 | Europe | 77 | 71 |
 | North America | 38 | 34 |
@@ -38,57 +31,71 @@ People are counted once. A study inside a larger listed cohort is recorded in th
 | Southeast Asia | 10 | 7 |
 | **All** | **226** | **172** |
 
+## Study design
+
+| Design | Definition | Included studies |
+|---|---|---:|
+| Longitudinal cohort | Participants followed over time by repeat examination, questionnaire, or linkage to registries or health records | 207 |
+| Cross-sectional | One assessment per participant, no planned follow-up | 25 |
+| Trial-based | Participants recruited to an intervention trial, including post-trial cohorts | 15 |
+| Biobank | Samples and data stored for unspecified future research | 12 |
+| Case-control | Participants selected by disease status, with controls without the disease | 0 |
+| Not stated | Design not reported, or participants pooled from studies of different designs | 3 |
+
+Studies with two or more designs (35 of 226) are counted under each.
+
 ## Definitions
 
-- **Enrolled** is people who joined, not the target and not the number of samples.
-- **Published layers** is how many of six omics layers have published data: genomics, epigenomics, transcriptomics, proteomics, metabolomics and microbiome.
-- **Multi-omics** means two or more published layers with at least 100 people each. 172 cohorts qualify.
-- **Who counts towards a layer.** People picked because they were already ill when the sample was taken don't count. Where a study compared patients with people without the illness, only the comparison group counts. The patients are listed on the card as patient samples, and in `data/omics_layers.csv`. Blood taken before anyone was diagnosed counts, and is marked as such.
-- **Brain donors:** three of ROSMAP's layers were measured in brain tissue after death, from people with and without dementia. They are counted for now.
-- **Unclear layers:** ROSMAP's three and five others, whose sources don't say enough about who was measured, are counted and marked "Counted, but unclear" on the card. The `sampled` column of `data/omics_layers.csv` gives the reason.
-- **How broad a layer has to be.** Panels of about 50 proteins or fewer, and sets of fewer than 20 people, weren't added in the December 27 recheck.
-- **Planned layers** are listed separately and never added to the published count. The same rule applies to every cohort, including BHARAT.
-- **Aging study** means aging, longevity or late-life health is a main aim. 70 cohorts qualify, and 57 of them are multi-omics.
-- **Omics at all adult ages** means the people behind at least one broad omics dataset run from 30 or younger to 80 or older. 28 counted cohorts and one ring show it, seven of them aging studies. 82 likely cohorts were read for this, and 30 of those don't state the ages of the people with omics, so 28 is a minimum. No South Asian cohort could be confirmed. BHARAT is marked as planned.
-- **People measured**, in the country chart, is the largest single omics dataset of each counted cohort, added up by country. Rings are not included. A cohort in two countries sits where its people with omics were recruited: CARRS in Pakistan, ASPREE in Australia, home to 12,343 of its 12,978. EPIC is left out, because its people are in several countries. Some datasets are larger than the number shown, where a source gave only the part it analyzed. Population is the World Bank's figure for 2025 (SP.POP.TOTL, CC BY 4.0), read through the [datasets/population](https://github.com/datasets/population) copy; Taiwan's is from its Ministry of the Interior, end of 2025. The chart's dividing lines are round numbers, except the world average in the per million view.
-- **Region** is where the cohort is based. South Asian participants in cohorts elsewhere aren't in the South Asia count.
-- **Unverified** on the map means the enrolled total wasn't read in the paper itself, or none could be confirmed. The `enrolled_check` column says which.
+- **Enrolled:** most recent reported number of participants enrolled.
+- **Omics layers:** genomics, epigenomics, transcriptomics, proteomics, metabolomics, microbiome. A layer is counted when data on healthy or population-based participants have been published. Planned layers are recorded separately.
+- **n per layer:** participants recruited as patients are excluded; for case-control datasets, n is the number of controls. Patient samples are listed in `data/omics_layers.csv`. Samples taken before diagnosis are counted and marked.
+- **Participant selection not reported:** eight layers, three of them from ROSMAP (post-mortem brain tissue, donors with and without dementia), are counted. Reasons are in the `sampled` column of `data/omics_layers.csv`.
+- **Panel size:** panels of about 50 proteins or fewer and datasets of fewer than 20 participants were not added in the December 27 recheck.
+- **Aging study:** aging, longevity or late-life health as a main aim (70 studies).
+- **Omics at ages ≤30 to ≥80:** youngest participant aged 30 or younger and oldest aged 80 or older in at least one omics dataset. 82 studies were assessed, 28 included studies qualify, and 30 of the 82 do not report the ages of the participants with omics data.
+- **Participants with omics data:** sum over studies of the n of the largest omics layer. Layers without a reported n are excluded.
+- **Country:** country of recruitment of the participants with omics data (ASPREE, Australia, 12,343 of 12,978; CARRS, Pakistan). EPIC, with ten countries, is counted in the world and Europe totals.
+- **Population:** World Bank, 2025 (SP.POP.TOTL, CC BY 4.0), through [datasets/population](https://github.com/datasets/population); Ministry of the Interior for Taiwan, end of 2025.
 
-The paper scored omics coverage from 0 to 5. This version uses the plain count of published layers instead, because anyone can recheck it. The earlier score is kept in `data/changes_since_paper.csv`.
+The omics score of 0 to 5 in the published table is replaced by the number of published layers. Earlier scores are in `data/changes_since_paper.csv`.
 
 ## Files
 
-| File | What it holds |
+| File | Content |
 |---|---|
-| `data/cohorts.csv` | Every cohort, with place, size, layers, category, sources and the date checked |
-| `data/omics_layers.csv` | One row per cohort and layer, with people measured and the source |
-| `data/data_access.csv` | How outside researchers can get each cohort's omics data: route, who can apply, cost, free summary data and the source |
-| `data/open_datasets.csv` | Omics datasets that anyone can download: accession, link, people and what the files hold |
-| `data/countries.csv` | Population and people measured per country, for the chart on the world page |
-| `data/omics_age_ranges.csv` | Ages of the people with omics in the cohorts checked, with layer, people, note and source |
-| `data/changes_since_paper.csv` | The 102 rows of the published table beside their current values |
-| `data/published_table.csv` | The published table as it was |
-| `data/india_aging_studies_without_omics.csv` | Indian aging studies with no published omics found |
-| `data/india_cohorts_by_state_bharatviz.csv` | Counted cohorts by the state of their coordinating site, ready to load in BharatViz |
-| `boundaries/` | Map outlines, with sources and licenses |
+| `data/cohorts.csv` | One row per study: place, design, enrollment, omics layers, category, sources, date checked |
+| `data/omics_layers.csv` | One row per study and layer: n and source |
+| `data/data_access.csv` | Access route, eligible applicants, fee, conditions, summary statistics and source |
+| `data/open_datasets.csv` | Open datasets: accession, link, n and contents |
+| `data/countries.csv` | Population and participants with omics data by country |
+| `data/omics_age_ranges.csv` | Age range of participants with omics data: layer, n, note and source |
+| `data/changes_since_paper.csv` | The 102 rows of the published table beside current values |
+| `data/published_table.csv` | The published table |
+| `data/india_aging_studies_without_omics.csv` | Aging studies in India with no published omics data found |
+| `data/india_cohorts_by_state_bharatviz.csv` | Included studies by state of the coordinating center, BharatViz format |
+| `boundaries/` | Map boundaries, with sources and licenses |
 
-`data/cohorts.json` and `data/india_aging_studies_without_omics.json` are what the pages read.
+`data/cohorts.json` and `data/india_aging_studies_without_omics.json` hold the same data for the web pages. File names and the column `cohort_id` are unchanged from the earlier version.
 
-## Limits
+## Tests
 
-- 39 of the 259 cohorts drawn have no confirmed enrolled total, and 62 more have a total that wasn't double-checked. Both are marked unverified.
-- Cohorts were found through literature and web searches, so some are missing, most likely in countries that publish less in English.
-- A dot marks the coordinating center or main site, even when a study recruits nationwide.
-- The Indian aging studies without omics are a selection. One-off surveys are left out.
+`node tests/filters.test.js` compares the filters with the CSV files (`--all` for every combination). `tests/page.test.js` checks both pages and needs `jsdom`. `tests/touch.html` runs touch events in a browser.
 
-## Report a correction
+## Limitations
 
-Open a [correction](https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/issues/new?template=correction.yml) with a link to the source. Missing cohorts are welcome there too.
+- Enrollment could not be confirmed for 39 of the 259 studies, and 62 totals come from one unrepeated reading. The `enrolled_check` column records this.
+- Studies were identified through literature and web searches. Coverage is likely lower for countries that publish less in English.
+- Sites are the coordinating center or main recruitment site, including for national studies.
+- The list of aging studies in India without omics data is not exhaustive.
+
+## Corrections
+
+[Report a correction or a missing study](https://github.com/adb3502/Global-Multi-Omics-Cohort-Studies/issues/new?template=correction.yml), with a link to the source.
 
 ## Credits
 
-- India's external boundary: Survey of India, via [DataMeet](https://github.com/datameet/maps) (CC BY 4.0). Details in [boundaries/README.md](boundaries/README.md).
-- Other countries: [Natural Earth](https://www.naturalearthdata.com/), public domain.
-- The India state file follows the format of [BharatViz](https://github.com/saketlab/bharatviz) by Saket Choudhary (MIT license).
-- [D3](https://d3js.org/) and [TopoJSON](https://github.com/topojson/topojson-client) (ISC license), and [IBM Plex Sans](https://github.com/IBM/plex) (SIL Open Font License).
-- Many cohort records were found through PubMed and OpenAlex.
+- India boundary: Survey of India, via [DataMeet](https://github.com/datameet/maps) (CC BY 4.0). Details in [boundaries/README.md](boundaries/README.md).
+- Other boundaries: [Natural Earth](https://www.naturalearthdata.com/), public domain.
+- State file format: [BharatViz](https://github.com/saketlab/bharatviz) by Saket Choudhary (MIT license).
+- [D3](https://d3js.org/) and [TopoJSON](https://github.com/topojson/topojson-client) (ISC license); [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) (SIL Open Font License).
+- Literature search: PubMed and OpenAlex.
