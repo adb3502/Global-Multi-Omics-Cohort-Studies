@@ -13,7 +13,8 @@ async function load(page) {
 // The two counts of a label: 'n=22 + 8 unpublished' or, in a button, 'n=22' and a second element '+8'.
 const n = t => { const m = t.match(/n=(\d+)(?: ?\+ ?(\d+))?/); return m ? m[1] + ' ' + (m[2] || 0) : t; };
 (async () => {
-  for (const page of ['index.html', 'india.html']) for (const on of [true, false]) {
+  const [only, state] = process.argv.slice(2); // for example: node tests/page.test.js index.html on
+  for (const page of only ? [only] : ['index.html', 'india.html']) for (const on of state ? [state === 'on'] : [true, false]) {
     const w = await load(page), $ = i => w.document.getElementById(i), all = q => [...w.document.querySelectorAll(q)], data = new Map(JSON.parse(read('data/cohorts.json')).map(d => [d.id, d]));
     const rows = () => { if (!$('more').hidden) $('more').click(); return all('#rows tr[data-id]').map(r => r.dataset.id); }, rest = () => all('#rest tr[data-id]').map(r => r.dataset.id), open = () => all('#openrows tr[data-id]').map(r => r.dataset.id), two = () => rows().length + ' ' + open().length, head = () => { const t = $('count').textContent; return t.match(/n = (\d+)/)[1] + ' ' + (t.match(/(\d+) with unpublished/)?.[1] || 0); };
     const layers = id => data.has(id) ? ['genomics', 'epigenomics', 'transcriptomics', 'proteomics', 'metabolomics', 'microbiome'].filter(l => data.get(id)[l + '_people'] !== '') : [];

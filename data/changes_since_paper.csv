@@ -1,7 +1,7 @@
 row,name_in_paper,name_now,size_in_paper,enrolled_now,why_size_changed,category_now,reason,pin_moved_km,omics_score_in_paper,layers_published_now,layers_unpublished_now,source
 1,All of Us Research Program,All of Us Research Program,330000,883000,Newer count,counted,,1641,3/5,3,metabolomics,https://www.nih.gov/news-events/news-releases/nihs-all-us-research-program-now-largest-integrated-genomics-health-database-world
 2,Human Phenome Project,Human Phenotype Project,28000,28000,,counted,,1,5/5,4,,https://pubmed.ncbi.nlm.nih.gov/40665053/
-3,UK Biobank,UK Biobank,500000,500000,,counted,,69,5/5,3,"epigenomics, transcriptomics",https://www.ukbiobank.ac.uk/wp-content/uploads/2026/01/UK-Biobank-annual-report-2025.pdf
+3,UK Biobank,UK Biobank,500000,500000,,counted,,69,5/5,4,epigenomics,https://www.ukbiobank.ac.uk/wp-content/uploads/2026/01/UK-Biobank-annual-report-2025.pdf
 4,China Kadoorie Biobank,China Kadoorie Biobank,512000,512726,,counted,,1143,3/5,4,,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10435379/
 5,Tohoku Medical Megabank,Tohoku Medical Megabank Project (CommCohort Study and BirThree Cohort Study),157602,157602,,counted,,326,5/5,6,,https://pmc.ncbi.nlm.nih.gov/articles/PMC8510329
 6,Genome India Project,GenomeIndia Project,10000,20459,The earlier figure was the sequencing goal,counted,,855,2/5,1,,https://home.iitm.ac.in/sinha/pdf/Bhattacharyya_2025_NatGenet.pdf

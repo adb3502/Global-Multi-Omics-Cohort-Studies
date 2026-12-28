@@ -6,7 +6,7 @@ Studies with published omics data on healthy or population-based participants: s
 - [India](https://adb3502.github.io/Global-Multi-Omics-Cohort-Studies/india.html)
 - [Version published with the paper](https://adb3502.github.io/Global-Multi-Omics-Cohort-Studies/published-2026/), unchanged
 
-First published as Figure 3 of Asthana et al., "The BHARAT study: a multi-modal, multi-omics investigation of aging signatures in the Indian population", Aging, 2026, [doi:10.18632/aging.206373](https://doi.org/10.18632/aging.206373). Data last checked December 27, 2026. Changes: [CHANGELOG.md](CHANGELOG.md).
+First published as Figure 3 of Asthana et al., "The BHARAT study: a multi-modal, multi-omics investigation of aging signatures in the Indian population", Aging, 2026, [doi:10.18632/aging.206373](https://doi.org/10.18632/aging.206373). Data last checked December 28, 2026. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Inclusion criteria
 
@@ -47,10 +47,10 @@ Studies with two or more designs (35 of 226) are counted under each.
 ## Definitions
 
 - **Enrolled:** most recent reported number of participants enrolled.
-- **Omics layers:** genomics, epigenomics, transcriptomics, proteomics, metabolomics, microbiome. A layer is counted when data on healthy or population-based participants have been published. Layers in the protocol, collected, assayed or scheduled, with no data published, are recorded as unpublished (`layers_unpublished`; 20 studies on the map).
-- **Study status:** ongoing (recruitment, follow-up or sample collection in progress), enrollment complete, or not stated. Recorded for studies with unpublished layers, with source and date.
+- **Omics layers:** genomics, epigenomics, transcriptomics, proteomics, metabolomics, microbiome. A layer is counted when data on healthy or population-based participants have been published. Layers in the protocol, collected, assayed or scheduled, with no data published, are recorded as unpublished (`layers_unpublished`; 19 studies on the map).
+- **Study status:** ongoing (recruitment, follow-up or sample collection in progress), enrollment complete, or not stated. Recorded for 20 studies, with source and date.
 - **n per layer:** participants recruited as patients are excluded; for case-control datasets, n is the number of controls. Patient samples are listed in `data/omics_layers.csv`. Samples taken before diagnosis are counted and marked.
-- **Participant selection not reported:** eight layers, three of them from ROSMAP (post-mortem brain tissue, donors with and without dementia), are counted. Reasons are in the `sampled` column of `data/omics_layers.csv`.
+- **Participant selection not reported:** ten layers, three of them from ROSMAP (post-mortem brain tissue, donors with and without dementia), are counted. Reasons are in the `sampled` column of `data/omics_layers.csv`.
 - **Panel size:** panels of about 50 proteins or fewer and datasets of fewer than 20 participants were not added in the December 27 recheck.
 - **Aging study:** aging, longevity or late-life health as a main aim (70 studies).
 - **Omics at ages ≤30 to ≥80:** youngest participant aged 30 or younger and oldest aged 80 or older in at least one omics dataset. 82 studies were assessed, 28 included studies qualify, and 30 of the 82 do not report the ages of the participants with omics data.

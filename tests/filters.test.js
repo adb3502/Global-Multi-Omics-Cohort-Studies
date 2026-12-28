@@ -43,7 +43,9 @@ const okAccess = a => r => a === 'any' || r.access === a;
 
 // 1. Every combination of region, number of layers, layers picked (any, all), smallest n, type and access.
 const vec = p => rec.map(p), t0 = Date.now(), ALL = process.argv.includes('--all'); let combos = 0;
-for (const min of MIN) {
+// --min=0 (or 100, 1000, 10000) runs one smallest n, so that --all can be split over several processes.
+const part = process.argv.find(a => a.startsWith('--min='))?.slice(6);
+for (const min of part ? [+part] : MIN) {
   const m = vec(r => has(r, min)), u = vec(r => hasBoth(r, min));
   for (const num of NUM) for (let set = 0; set < 64; set++) for (const mode of set ? ['all', 'any'] : ['all']) {
     const fits = x => x > 0 && okNum(bits(x), num) && (!set || (mode === 'all' ? (x & set) === set : (x & set) !== 0)), plain = !min && num === 'any' && !set;
@@ -77,7 +79,7 @@ for (const num of NUM.slice(1)) for (const unpub of [true, false]) {
   for (const d of o.n) same(num + ' ' + d.id, okNum(pub(d), num), true); for (const d of o.open) same(num + ' open ' + d.id, !okNum(pub(d), num) && okNum(both(d), num) && info.get(d.id).open.size > 0, true); for (const d of o.rest) same(num + ' rest ' + d.id, okNum(pub(d), num) || (unpub && okNum(both(d), num)), true);
   same(num + ' n is the same on and off', o.n.length, F.run(all, { ...F.START, num, unpub: !unpub }).n.length);
 }
-for (const d of all) { const r = info.get(d.id); same('unpublished layers ' + d.id, F.unpublished(d).filter(l => L.includes(l)).sort().join(), [...r.open].sort().join()); same('no layer both ways ' + d.id, F.unpublished(d).some(l => r.pub[l] !== undefined), false); same('study status ' + d.id, !!d.study_status, r.open.size > 0); if (d.study_status) same('status source ' + d.id, /^https?:/.test(d.study_status_source) && !!d.study_status_date && !!d.study_status_detail, true); }
+for (const d of all) { const r = info.get(d.id); same('unpublished layers ' + d.id, F.unpublished(d).filter(l => L.includes(l)).sort().join(), [...r.open].sort().join()); same('no layer both ways ' + d.id, F.unpublished(d).some(l => r.pub[l] !== undefined), false); if (r.open.size) same('study status ' + d.id, !!d.study_status, true); if (d.study_status) same('status source ' + d.id, /^https?:/.test(d.study_status_source) && !!d.study_status_date && !!d.study_status_detail, true); }
 // 3. Countries: the page's totals against countries.csv, which was made by another script.
 const nations = csv('countries.csv'), name = Object.keys(nations[0]);
 for (const [s, a, b] of [[{}, 'counted_cohorts', 'people_with_omics'], [{ num: 'ge2', min: 100 }, 'multi_omics_cohorts', 'people_in_multi_omics_cohorts'], [{ type: 'aging' }, 'aging_cohorts', 'people_in_aging_cohorts']]) {
