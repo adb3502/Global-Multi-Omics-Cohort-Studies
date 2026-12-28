@@ -1,25 +1,25 @@
-name: Correction or missing cohort
-description: Fix a value on the map, or suggest a cohort to add
+name: Correction or missing study
+description: Correct a value or suggest a study
 title: "Correction: "
 body:
   - type: input
-    id: cohort
+    id: study
     attributes:
-      label: Cohort
-      description: Name as shown on the map, or the name of the missing cohort
+      label: Study
+      description: Name as listed, or the name of the missing study
     validations:
       required: true
   - type: textarea
     id: change
     attributes:
       label: What should change?
-      description: For a missing cohort, give the country, people enrolled and omics layers published
+      description: For a missing study: country, design, participants enrolled, published omics layers
     validations:
       required: true
   - type: input
     id: source
     attributes:
       label: Source
-      description: Link to the paper or the cohort's official page
+      description: Link to the paper or the study's official page
     validations:
       required: true
